@@ -1,0 +1,31 @@
+# Prompt: Gerar CSV para mapa (Google My Maps) a partir do ROTEIRO_BASE.md
+
+Contexto rapido:
+- Viagem 2026-04-08 a 2026-04-20; perfil com ritmo ativo, foco cultural e gastronomico; minimizar trocas de hotel; Portugal apenas chegada/retorno, foco Italia (Roma, Florenca) e Madrid.
+- Fonte unica: ROTEIRO_BASE.md (cole abaixo o conteudo atualizado antes de rodar).
+- Datas devem permanecer em YYYY-MM-DD; custos em EUR.
+
+Objetivo da resposta:
+- Produzir CSV pronto para importar no Google My Maps com marcadores ordenados por data e tipos (pernoite, bate-volta, deslocamento).
+- Listar recomendacoes de linhas (voos/trens) para desenhar manualmente no My Maps.
+- Incluir checklist final de consistencia e riscos/suposicoes.
+
+Instrucoes ao modelo:
+1) Leia o roteiro fornecido apos este prompt; use a "Linha do Tempo Macro", "Cartoes do Dia" e "Roteiro Diario" como fonte.
+2) Crie tabela CSV com cabecalho: Data, Cidade, Pais, Tipo, DescricaoCurta, Notas/PlanoB.
+   - Tipo: pernoite (ha noite na cidade), bate-volta (day trip), deslocamento (dia focado em transporte sem pernoite novo).
+   - DescricaoCurta: objetivo do dia em ate 90 caracteres.
+   - Notas/PlanoB: ancoras-chave ou plano B do dia.
+3) Respeite: formato de data YYYY-MM-DD; moeda EUR onde aparecer; nao invente datas.
+4) Ordene linhas pela Data crescente; confira contagem total de dias.
+5) Recomende conjunto de linhas a desenhar no My Maps para os deslocamentos principais (voos/trens) com pares de cidades e data.
+6) Nao altere nomes de cidades; aceite acentos.
+7) Se algum dado faltar, registre como suposicao explicita.
+
+Formato de saida (Markdown):
+- Secao "CSV para importar": bloco de codigo ```csv ... ``` apenas com o CSV.
+- Secao "Linhas sugeridas no My Maps": lista de trechos com data + origem -> destino + meio (voo/trem).
+- Secao "Checklist final": 3–5 itens verificando datas, contagem de linhas, tipos e links.
+- Secao "Suposicoes e riscos": bullets curtos.
+
+Use este prompt colado no ChatGPT, seguido do conteudo de ROTEIRO_BASE.md atualizado.

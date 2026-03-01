@@ -1,0 +1,9 @@
+# LibreOffice lock files
+.~lock.*#
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Temporários
+tmp/

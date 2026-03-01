@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Roteiro 2026-04-13</name>
+    <Style id="pernoite">
+      <IconStyle><color>ff3366ff</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/blu-circle.png</href></Icon></IconStyle>
+    </Style>
+    <Style id="batevolta">
+      <IconStyle><color>ff00a5ff</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/orange-stars.png</href></Icon></IconStyle>
+    </Style>
+    <Style id="deslocamento">
+      <IconStyle><color>ff9e9e9e</color><scale>1.0</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle>
+    </Style>
+    <Style id="path">
+      <LineStyle><color>ff3399ff</color><width>3</width></LineStyle>
+    </Style>
+
+    <Placemark>
+      <name>manhã - Coliseu + Foro</name>
+      <styleUrl>#pernoite</styleUrl>
+      <Point><coordinates>12.49223,41.89020,0</coordinates></Point>
+      <description><![CDATA[Slot 09:00; levar água/chapéu.]]></description>
+    </Placemark>
+    <Placemark>
+      <name>tarde - Trevi + Piazza di Spagna</name>
+      <styleUrl>#pernoite</styleUrl>
+      <Point><coordinates>12.48331,41.90093,0</coordinates></Point>
+      <description><![CDATA[Passeio a pé.]]></description>
+    </Placemark>
+    <Placemark>
+      <name>noite - Jantar Monti/Trastevere</name>
+      <styleUrl>#pernoite</styleUrl>
+      <Point><coordinates>12.49190,41.89570,0</coordinates></Point>
+      <description><![CDATA[Gelato Giolitti/Fatamorgana.]]></description>
+    </Placemark>
+    <Placemark>
+      <name>Rota recomendada (2026-04-13)</name>
+      <styleUrl>#path</styleUrl>
+      <LineString><tessellate>1</tessellate><coordinates>12.49223,41.8902,0 12.48331,41.90093,0 12.4919,41.8957,0</coordinates></LineString>
+    </Placemark>
+  </Document>
+</kml>

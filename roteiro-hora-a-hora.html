@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roteiro Hora a Hora — Portugal, Madrid & Itália 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #f5f5f0;
+    color: #2d2d2d;
+    line-height: 1.5;
+    padding: 0;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: white;
+    padding: 48px 24px 36px;
+    text-align: center;
+  }
+  .header h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .header .subtitle { font-size: 15px; font-weight: 300; opacity: 0.8; }
+  .header .dates { font-size: 13px; font-weight: 500; opacity: 0.6; margin-top: 6px; letter-spacing: 1px; text-transform: uppercase; }
+
+  .timeline-bar {
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .timeline-bar a {
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    transition: all 0.2s;
+  }
+  .timeline-bar a:hover { transform: scale(1.05); }
+  .timeline-bar a.pt { background: #e8f5e9; color: #2e7d32; }
+  .timeline-bar a.es { background: #fff3e0; color: #e65100; }
+  .timeline-bar a.it { background: #e3f2fd; color: #1565c0; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 16px 80px; }
+
+  .day-card {
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+
+  .day-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .day-number {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 700; color: white;
+    flex-shrink: 0;
+  }
+  .day-number.pt { background: linear-gradient(135deg, #43a047, #2e7d32); }
+  .day-number.es { background: linear-gradient(135deg, #fb8c00, #e65100); }
+  .day-number.it { background: linear-gradient(135deg, #42a5f5, #1565c0); }
+
+  .day-info h2 { font-size: 17px; font-weight: 700; color: #1a1a1a; }
+  .day-info .city { font-size: 13px; color: #666; font-weight: 500; margin-top: 2px; }
+  .day-info .objetivo { font-size: 12px; color: #999; margin-top: 4px; font-style: italic; }
+
+  .day-meta {
+    display: flex; gap: 12px; padding: 8px 24px 12px;
+    flex-wrap: wrap;
+  }
+  .meta-tag {
+    font-size: 11px; font-weight: 600; padding: 3px 10px;
+    border-radius: 8px; background: #f5f5f5; color: #666;
+  }
+  .meta-tag.custo { background: #e8f5e9; color: #2e7d32; }
+  .meta-tag.atencao { background: #fff3e0; color: #e65100; }
+  .meta-tag.hospedagem { background: #e3f2fd; color: #1565c0; }
+
+  .schedule { padding: 0 12px 16px; }
+
+  .time-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border-radius: 10px;
+    transition: background 0.15s;
+    gap: 12px;
+  }
+  .time-row:hover { background: #fafafa; }
+
+  .time-col {
+    width: 52px;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a1a;
+    padding-top: 1px;
+  }
+
+  .icon-col {
+    width: 28px;
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 16px;
+    padding-top: 1px;
+  }
+
+  .detail-col { flex: 1; min-width: 0; }
+  .detail-col .activity { font-size: 14px; font-weight: 600; color: #1a1a1a; }
+  .detail-col .sub { font-size: 12px; color: #888; margin-top: 2px; }
+  .detail-col .nota { font-size: 11px; color: #b08000; margin-top: 3px; font-style: italic; }
+
+  .cost-col {
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #2e7d32;
+    min-width: 70px;
+    padding-top: 2px;
+  }
+  .cost-col.gratis { color: #999; }
+
+  .divider {
+    height: 1px;
+    background: #f0f0f0;
+    margin: 0 24px;
+  }
+
+  .day-total {
+    padding: 12px 24px;
+    text-align: right;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+    border-top: 2px solid #f0f0f0;
+    background: #fafafa;
+  }
+  .day-total span { color: #2e7d32; }
+
+  .status-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .status-badge.pago { background: #c8e6c9; color: #2e7d32; }
+  .status-badge.pendente { background: #fff9c4; color: #f57f17; }
+  .status-badge.obrigatorio { background: #ffcdd2; color: #c62828; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 14px;
+    padding: 16px 24px;
+    background: #fff;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    font-size: 12px;
+    color: #666;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .legend span { white-space: nowrap; }
+
+  .summary-box {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .summary-box h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .summary-item {
+    background: #f8f8f8;
+    padding: 14px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .summary-item .label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.5px; }
+  .summary-item .value { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-top: 4px; }
+  .summary-item .sub-val { font-size: 12px; color: #666; }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 22px; }
+    .time-row { padding: 8px 6px; gap: 8px; }
+    .time-col { width: 44px; font-size: 12px; }
+    .detail-col .activity { font-size: 13px; }
+    .cost-col { min-width: 55px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Roteiro Hora a Hora</h1>
+  <div class="subtitle">Portugal · Madrid · Itália</div>
+  <div class="dates">08 Abr – 20 Abr 2026 · 3 Adultos</div>
+</div>
+
+<div class="timeline-bar">
+  <a href="#dia01" class="pt">08 Lisboa</a>
+  <a href="#dia02" class="pt">09 LIS→MAD</a>
+  <a href="#dia03" class="es">10 Madrid</a>
+  <a href="#dia04" class="es">11 Madrid</a>
+  <a href="#dia05" class="es">12 MAD→ROM</a>
+  <a href="#dia06" class="it">13 Roma</a>
+  <a href="#dia07" class="it">14 Roma</a>
+  <a href="#dia08" class="it">15 ROM→FLR</a>
+  <a href="#dia09" class="it">16 Florença</a>
+  <a href="#dia10" class="it">17 VCE→VRN→MIL</a>
+  <a href="#dia11" class="it">18 MIL→LIS</a>
+  <a href="#dia12" class="pt">19 Lisboa</a>
+  <a href="#dia13" class="pt">20 Saída</a>
+</div>
+
+<div class="container">
+
+  <div class="legend">
+    <span>🚶 A pé</span>
+    <span>🚇 Metrô</span>
+    <span>🚆 Trem</span>
+    <span>✈️ Voo</span>
+    <span>🚤 Vaporetto</span>
+    <span>🚕 Táxi/VTC</span>
+    <span>🚋 Elétrico</span>
+  </div>
+
+  <div class="summary-box">
+    <h3>Resumo Geral</h3>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <div class="label">Duração</div>
+        <div class="value">13 dias</div>
+        <div class="sub-val">12 noites</div>
+      </div>
+      <div class="summary-item">
+        <div class="label">Custo Total (3p)</div>
+        <div class="value">~€5.445</div>
+        <div class="sub-val">~R$ 33.051</div>
+      </div>
+      <div class="summary-item">
+        <div class="label">Cidades</div>
+        <div class="value">7</div>
+        <div class="sub-val">LIS · MAD · ROM · FLR · VCE · VRN · MIL</div>
+      </div>
+      <div class="summary-item">
+        <div class="label">Hospedagens Pagas</div>
+        <div class="value">2</div>
+        <div class="sub-val">Madrid ✅ Roma ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DIA 01 ============ -->
+  <div class="day-card" id="dia01">
+    <div class="day-header">
+      <div class="day-number pt">01</div>
+      <div class="day-info">
+        <h2>Quarta, 08 de Abril</h2>
+        <div class="city">🇵🇹 Lisboa — Chegada</div>
+        <div class="objetivo">Ajustar fuso e descansar</div>
+      </div>
+    </div>
+    <div class="day-meta">
+      <span class="meta-tag custo">~€60/pessoa · R$ 364</span>
+      <span class="meta-tag atencao">⚠ Hospedagem não confirmada</span>
+    </div>
+    <div class="schedule">
+      <div class="time-row">
+        <div class="time-col">11:45</div>
+        <div class="icon-col">✈️</div>
+        <div class="detail-col">
+          <div class="activity">Chegada em Lisboa (LIS)</div>
+          <div class="sub">Metrô ou VTC para hotel · 30–45 min</div>
+        </div>
+        <div class="cost-col">€6–15</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">14:00</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Almoço leve no Chiado</div>
+          <div class="sub">1h · restaurante casual</div>
+        </div>
+        <div class="cost-col">€15/p</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">16:00</div>
+        <div class="icon-col">🚶</div>
+        <div class="detail-col">
+          <div class="activity">Baixa & Praça do Comércio</div>
+          <div class="sub">1h · passeio leve</div>
+          <div class="nota">Encerrar cedo se jet lag</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">20:00</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Jantar Time Out / Alfama</div>
+          <div class="sub">1h · opção fado leve</div>
+          <div class="nota">Plano B: comer perto do hotel</div>
+        </div>
+        <div class="cost-col">€25/p</div>
+      </div>
+    </div>
+    <div class="day-total">Total estimado (3p): <span>~€120 / R$ 728</span></div>
+  </div>
+
+  <!-- ============ DIA 02 ============ -->
+  <div class="day-card" id="dia02">
+    <div class="day-header">
+      <div class="day-number es">02</div>
+      <div class="day-info">
+        <h2>Quinta, 09 de Abril</h2>
+        <div class="city">🇵🇹 Lisboa → 🇪🇸 Madrid</div>
+        <div class="objetivo">Transferir base para Madrid sem cansar</div>
+      </div>
+    </div>
+    <div class="day-meta">
+      <span class="meta-tag custo">~€160 (3p) · R$ 971</span>
+      <span class="meta-tag atencao">⚠ Voo pendente</span>
+      <span class="meta-tag hospedagem">🏠 Madrid Numancia ✅</span>
+    </div>
+    <div class="schedule">
+      <div class="time-row">
+        <div class="time-col">06:30</div>
+        <div class="icon-col">🚇</div>
+        <div class="detail-col">
+          <div class="activity">Saída hotel → Aeroporto LIS</div>
+          <div class="sub">30–45 min · metrô ou VTC</div>
+          <div class="nota">3h de antecedência</div>
+        </div>
+        <div class="cost-col">€6–45</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">~09:00</div>
+        <div class="icon-col">✈️</div>
+        <div class="detail-col">
+          <div class="activity">Voo LIS → MAD</div>
+          <div class="sub">~1h20 · check-in online · só mala de mão</div>
+        </div>
+        <div class="cost-col">Pendente <span class="status-badge pendente">COMPRAR</span></div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">12:00</div>
+        <div class="icon-col">🚇</div>
+        <div class="detail-col">
+          <div class="activity">Aeroporto MAD → Madrid Numancia</div>
+          <div class="sub">L8 → troca Nuevos Ministerios → L1 Puente de Vallecas · ~37 min</div>
+          <div class="nota">Check-in só às 15h — deixar malas e passear</div>
+        </div>
+        <div class="cost-col">€9–15</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">13:30</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Almoço rápido</div>
+          <div class="sub">1h · zona Vallecas ou centro</div>
+        </div>
+        <div class="cost-col">€36–45</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">15:00</div>
+        <div class="icon-col">🏠</div>
+        <div class="detail-col">
+          <div class="activity">Check-in Madrid Numancia <span class="status-badge obrigatorio">OBRIGATÓRIO</span></div>
+          <div class="sub">Registro webapp + depósito €250 no cartão + documento</div>
+          <div class="nota">Ter smartphone com internet + cartão de crédito</div>
+        </div>
+        <div class="cost-col">€0*</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">16:00</div>
+        <div class="icon-col">🚶</div>
+        <div class="detail-col">
+          <div class="activity">Passeio Gran Vía / Puerta del Sol</div>
+          <div class="sub">1h · metrô L1 até Sol</div>
+          <div class="nota">Se cansado, descansar no apartamento</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">20:00</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Tapas em Sol / Gran Vía</div>
+          <div class="sub">1h</div>
+        </div>
+        <div class="cost-col">€45–60</div>
+      </div>
+    </div>
+    <div class="day-total">Total estimado (3p): <span>~€160 / R$ 971</span></div>
+  </div>
+
+  <!-- ============ DIA 03 ============ -->
+  <div class="day-card" id="dia03">
+    <div class="day-header">
+      <div class="day-number es">03</div>
+      <div class="day-info">
+        <h2>Sexta, 10 de Abril</h2>
+        <div class="city">🇪🇸 Madrid — Centro + Prado + Flamenco</div>
+        <div class="objetivo">Eixo histórico + Prado + noite flamenca</div>
+      </div>
+    </div>
+    <div class="day-meta">
+      <span class="meta-tag custo">~€280 (3p) · R$ 1.700</span>
+      <span class="meta-tag atencao">⚠ Ingressos pendentes</span>
+    </div>
+    <div class="schedule">
+      <div class="time-row">
+        <div class="time-col">09:00</div>
+        <div class="icon-col">🏛️</div>
+        <div class="detail-col">
+          <div class="activity">Palácio Real <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">1h30 · chegar 08:45</div>
+        </div>
+        <div class="cost-col">€45 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">10:45</div>
+        <div class="icon-col">⛪</div>
+        <div class="detail-col">
+          <div class="activity">Catedral de la Almudena</div>
+          <div class="sub">30–40 min · em frente ao Palácio</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">12:00</div>
+        <div class="icon-col">🚶</div>
+        <div class="detail-col">
+          <div class="activity">Plaza Mayor</div>
+          <div class="sub">30–45 min</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">13:00</div>
+        <div class="icon-col">🍢</div>
+        <div class="detail-col">
+          <div class="activity">Mercado de San Miguel (petisco)</div>
+          <div class="sub">30 min · não fazer refeição principal</div>
+        </div>
+        <div class="cost-col">€30–45</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">14:00</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Almoço — menú del día</div>
+          <div class="sub">1h · Casa Toni / La Campana / El Sur</div>
+        </div>
+        <div class="cost-col">€36–54</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">16:00</div>
+        <div class="icon-col">🎨</div>
+        <div class="detail-col">
+          <div class="activity">Museu do Prado <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">2h · foco: Velázquez, Goya, Rubens</div>
+        </div>
+        <div class="cost-col">€45 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">18:30</div>
+        <div class="icon-col">🚶</div>
+        <div class="detail-col">
+          <div class="activity">Paseo del Prado → Cibeles</div>
+          <div class="sub">45 min · passeio ao entardecer</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">20:45</div>
+        <div class="icon-col">💃</div>
+        <div class="detail-col">
+          <div class="activity">Combo Tapas + Flamenco — Cardamomo <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">21:00–23:00 · jantar incluído no combo · chegar 15–20 min antes</div>
+          <div class="nota">Civitatis · último metrô ~01:30 — tempo OK</div>
+        </div>
+        <div class="cost-col">~€195 (3x)</div>
+      </div>
+    </div>
+    <div class="day-total">Total estimado (3p): <span>~€280 / R$ 1.700</span></div>
+  </div>
+
+  <!-- ============ DIA 04 ============ -->
+  <div class="day-card" id="dia04">
+    <div class="day-header">
+      <div class="day-number es">04</div>
+      <div class="day-info">
+        <h2>Sábado, 11 de Abril</h2>
+        <div class="city">🇪🇸 Madrid — Retiro + Reina Sofia + Debod</div>
+        <div class="objetivo">Arte moderna e pôr do sol</div>
+      </div>
+    </div>
+    <div class="day-meta">
+      <span class="meta-tag custo">~€140 (3p) · R$ 850</span>
+    </div>
+    <div class="schedule">
+      <div class="time-row">
+        <div class="time-col">09:00</div>
+        <div class="icon-col">🌳</div>
+        <div class="detail-col">
+          <div class="activity">Parque do Retiro</div>
+          <div class="sub">1h30 · Palácio de Cristal + Lago</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">11:00</div>
+        <div class="icon-col">🎨</div>
+        <div class="detail-col">
+          <div class="activity">Museu Reina Sofia <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">1h30 · Guernica</div>
+        </div>
+        <div class="cost-col">€36 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">13:30</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Almoço em La Latina</div>
+          <div class="sub">1h · Juana La Loca / Almería / Casa Lucas</div>
+        </div>
+        <div class="cost-col">€45–66</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">15:00</div>
+        <div class="icon-col">🚶</div>
+        <div class="detail-col">
+          <div class="activity">Passeio por La Latina</div>
+          <div class="sub">1h · bairro histórico</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">17:30</div>
+        <div class="icon-col">🚇</div>
+        <div class="detail-col">
+          <div class="activity">Metrô La Latina → Plaza de España</div>
+          <div class="sub">15 min</div>
+        </div>
+        <div class="cost-col">€4,50</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">18:30</div>
+        <div class="icon-col">🌅</div>
+        <div class="detail-col">
+          <div class="activity">Templo de Debod (pôr do sol)</div>
+          <div class="sub">45 min · chegar cedo para bom lugar</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">20:30</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Jantar / Bar em Chueca</div>
+          <div class="sub">1h</div>
+        </div>
+        <div class="cost-col">€60–90</div>
+      </div>
+    </div>
+    <div class="day-total">Total estimado (3p): <span>~€140 / R$ 850</span></div>
+  </div>
+
+  <!-- ============ DIA 05 ============ -->
+  <div class="day-card" id="dia05">
+    <div class="day-header">
+      <div class="day-number it">05</div>
+      <div class="day-info">
+        <h2>Domingo, 12 de Abril</h2>
+        <div class="city">🇪🇸 Madrid → 🇮🇹 Roma</div>
+        <div class="objetivo">Chegar a Roma descansado</div>
+      </div>
+    </div>
+    <div class="day-meta">
+      <span class="meta-tag custo">~€210 (3p) · R$ 1.275</span>
+      <span class="meta-tag atencao">⚠ Voo pendente · Chegar hotel &lt;23:30!</span>
+      <span class="meta-tag hospedagem">🏨 Beauty Palace ✅</span>
+    </div>
+    <div class="schedule">
+      <div class="time-row">
+        <div class="time-col">06:00</div>
+        <div class="icon-col">🚇</div>
+        <div class="detail-col">
+          <div class="activity">Check-out Madrid Numancia → Aeroporto MAD</div>
+          <div class="sub">L1→L8 ~37 min ou táxi ~17 min (€30–40)</div>
+        </div>
+        <div class="cost-col">€9–40</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">~09:00</div>
+        <div class="icon-col">✈️</div>
+        <div class="detail-col">
+          <div class="activity">Voo MAD → FCO <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">~2h</div>
+        </div>
+        <div class="cost-col">Pendente</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">11:45</div>
+        <div class="icon-col">🚆</div>
+        <div class="detail-col">
+          <div class="activity">FCO → Roma Termini (Leonardo Express)</div>
+          <div class="sub">32 min · máquina amarela no aeroporto</div>
+        </div>
+        <div class="cost-col">€42 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">12:30</div>
+        <div class="icon-col">🏨</div>
+        <div class="detail-col">
+          <div class="activity">Termini → Hotel Beauty Palace (350m a pé)</div>
+          <div class="sub">Via Principe Amedeo 79 · check-in a partir das 14:00</div>
+          <div class="nota">Se cedo, deixar mala no depósito de bagagens</div>
+        </div>
+        <div class="cost-col">€0</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">13:30</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Almoço leve perto do hotel</div>
+          <div class="sub">Trattoria Cecio (20m) · La Mensa do Bacco (20m)</div>
+        </div>
+        <div class="cost-col">€45–60</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">17:00</div>
+        <div class="icon-col">🚶</div>
+        <div class="detail-col">
+          <div class="activity">Passeio por Trastevere</div>
+          <div class="sub">1h30</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">19:30</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Jantar em Trastevere</div>
+          <div class="sub">1h · reservar com antecedência</div>
+          <div class="nota">Plano B: jantar perto do hotel</div>
+        </div>
+        <div class="cost-col">€75–90</div>
+      </div>
+    </div>
+    <div class="day-total">Total estimado (3p): <span>~€210 / R$ 1.275</span></div>
+  </div>
+
+  <!-- ============ DIA 06 ============ -->
+  <div class="day-card" id="dia06">
+    <div class="day-header">
+      <div class="day-number it">06</div>
+      <div class="day-info">
+        <h2>Segunda, 13 de Abril</h2>
+        <div class="city">🇮🇹 Roma — Coliseu + Foro Romano</div>
+        <div class="objetivo">Circuito clássico romano</div>
+      </div>
+    </div>
+    <div class="day-meta">
+      <span class="meta-tag custo">~€300 (3p) · R$ 1.821</span>
+      <span class="meta-tag atencao">⚠ Tour guiado pendente</span>
+    </div>
+    <div class="schedule">
+      <div class="time-row">
+        <div class="time-col">08:15</div>
+        <div class="icon-col">🚇</div>
+        <div class="detail-col">
+          <div class="activity">Metrô B → Colosseo</div>
+          <div class="sub">15 min</div>
+        </div>
+        <div class="cost-col">€4,50</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">09:00</div>
+        <div class="icon-col">🏛️</div>
+        <div class="detail-col">
+          <div class="activity">Coliseu + Foro + Palatino (guiado) <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">3h · tour guiado Civitatis</div>
+          <div class="nota">Chegar 30 min antes · sem mochilas grandes</div>
+        </div>
+        <div class="cost-col">~€174 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">12:30</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Almoço em Monti</div>
+          <div class="sub">1h30</div>
+        </div>
+        <div class="cost-col">€45–60</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">14:30</div>
+        <div class="icon-col">🚶</div>
+        <div class="detail-col">
+          <div class="activity">Fontana di Trevi → Piazza di Spagna</div>
+          <div class="sub">1h · caminhada</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">19:30</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Jantar Monti / Trastevere</div>
+          <div class="sub">1h · reservar</div>
+        </div>
+        <div class="cost-col">€60–90</div>
+      </div>
+    </div>
+    <div class="day-total">Total estimado (3p): <span>~€300 / R$ 1.821</span></div>
+  </div>
+
+  <!-- ============ DIA 07 ============ -->
+  <div class="day-card" id="dia07">
+    <div class="day-header">
+      <div class="day-number it">07</div>
+      <div class="day-info">
+        <h2>Terça, 14 de Abril</h2>
+        <div class="city">🇮🇹 Roma — Vaticano</div>
+        <div class="objetivo">Vaticano sem fila longa</div>
+      </div>
+    </div>
+    <div class="day-meta">
+      <span class="meta-tag custo">~€310 (3p) · R$ 1.882</span>
+      <span class="meta-tag atencao">⚠ Tour guiado pendente · Dress code!</span>
+    </div>
+    <div class="schedule">
+      <div class="time-row">
+        <div class="time-col">08:00</div>
+        <div class="icon-col">🚇</div>
+        <div class="detail-col">
+          <div class="activity">Saída para o Vaticano</div>
+          <div class="sub">20 min · metrô ou táxi</div>
+        </div>
+        <div class="cost-col">€4,50</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">08:30</div>
+        <div class="icon-col">🏛️</div>
+        <div class="detail-col">
+          <div class="activity">Museus Vaticanos + Sistina (guiado) <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">3h · Civitatis · slot cedo</div>
+          <div class="nota">Ombros e joelhos cobertos para a Basílica</div>
+        </div>
+        <div class="cost-col">~€165–180 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">12:30</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Almoço em Prati</div>
+          <div class="sub">1h</div>
+        </div>
+        <div class="cost-col">€45–60</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">15:00</div>
+        <div class="icon-col">🏰</div>
+        <div class="detail-col">
+          <div class="activity">Castel Sant'Angelo (opcional)</div>
+          <div class="sub">1h</div>
+        </div>
+        <div class="cost-col">€36 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">19:30</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Jantar Navona / Pantheon</div>
+          <div class="sub">1h · passear pela praça iluminada</div>
+        </div>
+        <div class="cost-col">€60–90</div>
+      </div>
+    </div>
+    <div class="day-total">Total estimado (3p): <span>~€310 / R$ 1.882</span></div>
+  </div>
+
+  <!-- ============ DIA 08 ============ -->
+  <div class="day-card" id="dia08">
+    <div class="day-header">
+      <div class="day-number it">08</div>
+      <div class="day-info">
+        <h2>Quarta, 15 de Abril</h2>
+        <div class="city">🇮🇹 Roma → Florença</div>
+        <div class="objetivo">Transferir para Florença e conhecer o centro</div>
+      </div>
+    </div>
+    <div class="day-meta">
+      <span class="meta-tag custo">~€190 (3p) · R$ 1.153</span>
+      <span class="meta-tag atencao">⚠ Trem AV pendente · Hospedagem pendente</span>
+    </div>
+    <div class="schedule">
+      <div class="time-row">
+        <div class="time-col">08:30</div>
+        <div class="icon-col">🚆</div>
+        <div class="detail-col">
+          <div class="activity">Trem AV Roma → Florença <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">~1h35 · Trenitalia/Italo · assento reservado</div>
+          <div class="nota">Check-out Beauty Palace até 10:00 · depósito bagagens disponível</div>
+        </div>
+        <div class="cost-col">€90–180 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">12:00</div>
+        <div class="icon-col">🏠</div>
+        <div class="detail-col">
+          <div class="activity">Check-in hotel + Duomo (exterior)</div>
+          <div class="sub">1h · perto da estação SMN</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">13:00</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Almoço Mercato San Lorenzo</div>
+          <div class="sub">1h</div>
+        </div>
+        <div class="cost-col">€36–54</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">17:00</div>
+        <div class="icon-col">🚶</div>
+        <div class="detail-col">
+          <div class="activity">Passeio por Oltrarno</div>
+          <div class="sub">1h30 · bairro artesão</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">20:00</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Jantar Oltrarno / Trattoria Mario</div>
+          <div class="sub">1h · reservar</div>
+        </div>
+        <div class="cost-col">€60–90</div>
+      </div>
+    </div>
+    <div class="day-total">Total estimado (3p): <span>~€190 / R$ 1.153</span></div>
+  </div>
+
+  <!-- ============ DIA 09 ============ -->
+  <div class="day-card" id="dia09">
+    <div class="day-header">
+      <div class="day-number it">09</div>
+      <div class="day-info">
+        <h2>Quinta, 16 de Abril</h2>
+        <div class="city">🇮🇹 Florença — Uffizi + Accademia</div>
+        <div class="objetivo">Arte renascentista com ritmo equilibrado</div>
+      </div>
+    </div>
+    <div class="day-meta">
+      <span class="meta-tag custo">~€230 (3p) · R$ 1.396</span>
+      <span class="meta-tag atencao">⚠ Ingressos pendentes</span>
+    </div>
+    <div class="schedule">
+      <div class="time-row">
+        <div class="time-col">08:45</div>
+        <div class="icon-col">🚶</div>
+        <div class="detail-col">
+          <div class="activity">Caminhada para Uffizi</div>
+          <div class="sub">15 min</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">09:00</div>
+        <div class="icon-col">🎨</div>
+        <div class="detail-col">
+          <div class="activity">Galleria degli Uffizi <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">2h · chegar 15 min antes</div>
+        </div>
+        <div class="cost-col">~€75 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">12:30</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Almoço no centro</div>
+          <div class="sub">1h</div>
+        </div>
+        <div class="cost-col">€36–54</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">14:00</div>
+        <div class="icon-col">🎨</div>
+        <div class="detail-col">
+          <div class="activity">Galleria dell'Accademia <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">1–1h30 · Davi de Michelangelo</div>
+        </div>
+        <div class="cost-col">~€51 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">18:30</div>
+        <div class="icon-col">🌅</div>
+        <div class="detail-col">
+          <div class="activity">Piazzale Michelangelo</div>
+          <div class="sub">1h · melhor pôr do sol de Florença</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">20:00</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Jantar Oltrarno</div>
+          <div class="sub">1h · reservar</div>
+        </div>
+        <div class="cost-col">€60–90</div>
+      </div>
+    </div>
+    <div class="day-total">Total estimado (3p): <span>~€230 / R$ 1.396</span></div>
+  </div>
+
+  <!-- ============ DIA 10 ============ -->
+  <div class="day-card" id="dia10">
+    <div class="day-header">
+      <div class="day-number it">10</div>
+      <div class="day-info">
+        <h2>Sexta, 17 de Abril</h2>
+        <div class="city">🇮🇹 Florença → Veneza → Verona → Milão</div>
+        <div class="objetivo">3 cidades em 1 dia — ritmo intenso</div>
+      </div>
+    </div>
+    <div class="day-meta">
+      <span class="meta-tag custo">~€350–450 (3p) · R$ 2.125–2.732</span>
+      <span class="meta-tag atencao">⚠ 3 trens pendentes · Dia mais corrido</span>
+    </div>
+    <div class="schedule">
+      <div class="time-row">
+        <div class="time-col">06:15</div>
+        <div class="icon-col">🚶</div>
+        <div class="detail-col">
+          <div class="activity">Saída para estação SMN</div>
+          <div class="sub">15 min a pé</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">06:30</div>
+        <div class="icon-col">🚆</div>
+        <div class="detail-col">
+          <div class="activity">Trem AV Florença → Veneza <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">2h05 · chegada ~08:35</div>
+        </div>
+        <div class="cost-col">€120–210 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">09:30</div>
+        <div class="icon-col">🚤</div>
+        <div class="detail-col">
+          <div class="activity">Vaporetto linha 1/2 → San Marco</div>
+          <div class="sub">30 min · passe 24h</div>
+        </div>
+        <div class="cost-col">€75 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">10:00</div>
+        <div class="icon-col">🚶</div>
+        <div class="detail-col">
+          <div class="activity">Caminhada San Marco ↔ Rialto</div>
+          <div class="sub">1h · free tour opcional às 11:00</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">10:30</div>
+        <div class="icon-col">⛪</div>
+        <div class="detail-col">
+          <div class="activity">Basílica de San Marco</div>
+          <div class="sub">45–60 min · fast-track se fila</div>
+        </div>
+        <div class="cost-col">€0–18</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">12:30</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Almoço próximo ao Rialto</div>
+          <div class="sub">1h</div>
+        </div>
+        <div class="cost-col">€54–75</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">15:00</div>
+        <div class="icon-col">🚆</div>
+        <div class="detail-col">
+          <div class="activity">Trem Veneza → Verona <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">1h15 · chegada ~16:15</div>
+        </div>
+        <div class="cost-col">€60–105 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">17:00</div>
+        <div class="icon-col">🚶</div>
+        <div class="detail-col">
+          <div class="activity">Piazza delle Erbe + Arena (externa)</div>
+          <div class="sub">1h · locker na estação</div>
+        </div>
+        <div class="cost-col gratis">Grátis</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">18:30</div>
+        <div class="icon-col">🚆</div>
+        <div class="detail-col">
+          <div class="activity">Trem Verona → Milão <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">1h20 · chegada ~19:50 Milano Centrale</div>
+        </div>
+        <div class="cost-col">€60–120 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">21:00</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Jantar em Brera</div>
+          <div class="sub">1h</div>
+        </div>
+        <div class="cost-col">€75–105</div>
+      </div>
+    </div>
+    <div class="day-total">Total estimado (3p): <span>~€350–450 / R$ 2.125–2.732</span></div>
+  </div>
+
+  <!-- ============ DIA 11 ============ -->
+  <div class="day-card" id="dia11">
+    <div class="day-header">
+      <div class="day-number it">11</div>
+      <div class="day-info">
+        <h2>Sábado, 18 de Abril</h2>
+        <div class="city">🇮🇹 Milão → 🇵🇹 Lisboa</div>
+        <div class="objetivo">Meio dia em Milão + voo noturno</div>
+      </div>
+    </div>
+    <div class="day-meta">
+      <span class="meta-tag custo">~€280–350 (3p) · R$ 1.700–2.125</span>
+      <span class="meta-tag atencao">⚠ Voo pendente · Hospedagem MIL + LIS pendentes</span>
+    </div>
+    <div class="schedule">
+      <div class="time-row">
+        <div class="time-col">09:00</div>
+        <div class="icon-col">🚶</div>
+        <div class="detail-col">
+          <div class="activity">Free Walking Tour (Civitatis)</div>
+          <div class="sub">2h30 · ponto de encontro: Duomo · chegar 08:50</div>
+        </div>
+        <div class="cost-col">Gorjeta €30–45</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">12:00</div>
+        <div class="icon-col">⛪</div>
+        <div class="detail-col">
+          <div class="activity">Duomo + Rooftop <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">1h30 · vista panorâmica · chegar 15 min antes</div>
+        </div>
+        <div class="cost-col">~€45 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">13:30</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Almoço centro / Brera</div>
+          <div class="sub">1h</div>
+        </div>
+        <div class="cost-col">€45–75</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">15:00</div>
+        <div class="icon-col">🏰</div>
+        <div class="detail-col">
+          <div class="activity">Castello Sforzesco + Parco Sempione</div>
+          <div class="sub">2h</div>
+        </div>
+        <div class="cost-col">~€15 (3x)</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">17:30</div>
+        <div class="icon-col">🚆</div>
+        <div class="detail-col">
+          <div class="activity">Hotel → Aeroporto LIN/MXP</div>
+          <div class="sub">40–60 min · Malpensa Express ou metrô</div>
+          <div class="nota">Sair 17:30 — margem de 3h</div>
+        </div>
+        <div class="cost-col">€30–120</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">~20:00</div>
+        <div class="icon-col">✈️</div>
+        <div class="detail-col">
+          <div class="activity">Voo MIL → LIS (noite) <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">~3h</div>
+        </div>
+        <div class="cost-col">Pendente</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">~23:00</div>
+        <div class="icon-col">🚇</div>
+        <div class="detail-col">
+          <div class="activity">Chegada LIS → Hotel</div>
+          <div class="sub">30–45 min · metrô ou VTC</div>
+        </div>
+        <div class="cost-col">€6–45</div>
+      </div>
+    </div>
+    <div class="day-total">Total estimado (3p): <span>~€280–350 / R$ 1.700–2.125</span></div>
+  </div>
+
+  <!-- ============ DIA 12 ============ -->
+  <div class="day-card" id="dia12">
+    <div class="day-header">
+      <div class="day-number pt">12</div>
+      <div class="day-info">
+        <h2>Domingo, 19 de Abril</h2>
+        <div class="city">🇵🇹 Lisboa — Belém + Fado</div>
+        <div class="objetivo">Fechar Portugal com Belém e fado leve</div>
+      </div>
+    </div>
+    <div class="day-meta">
+      <span class="meta-tag custo">~€170 (3p) · R$ 1.032</span>
+    </div>
+    <div class="schedule">
+      <div class="time-row">
+        <div class="time-col">09:00</div>
+        <div class="icon-col">🚋</div>
+        <div class="detail-col">
+          <div class="activity">Belém (Mosteiro dos Jerónimos + Torre + Pastéis)</div>
+          <div class="sub">3h · tram 15 ou Uber</div>
+        </div>
+        <div class="cost-col">€0–30</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">13:00</div>
+        <div class="icon-col">🍽️</div>
+        <div class="detail-col">
+          <div class="activity">Almoço Belém / LX Factory</div>
+          <div class="sub">1h</div>
+        </div>
+        <div class="cost-col">€45–60</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">15:00</div>
+        <div class="icon-col">🎨</div>
+        <div class="detail-col">
+          <div class="activity">MAAT / LX Factory</div>
+          <div class="sub">2h</div>
+        </div>
+        <div class="cost-col">€0–30</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">19:30</div>
+        <div class="icon-col">🎶</div>
+        <div class="detail-col">
+          <div class="activity">Alfama + Fado leve</div>
+          <div class="sub">2h · restaurante com fado · reservar com antecedência</div>
+        </div>
+        <div class="cost-col">€75–105</div>
+      </div>
+    </div>
+    <div class="day-total">Total estimado (3p): <span>~€170 / R$ 1.032</span></div>
+  </div>
+
+  <!-- ============ DIA 13 ============ -->
+  <div class="day-card" id="dia13">
+    <div class="day-header">
+      <div class="day-number pt">13</div>
+      <div class="day-info">
+        <h2>Segunda, 20 de Abril</h2>
+        <div class="city">🇵🇹 Lisboa — Saída</div>
+        <div class="objetivo">Saída tranquila</div>
+      </div>
+    </div>
+    <div class="day-meta">
+      <span class="meta-tag custo">~€35 (3p) · R$ 212</span>
+    </div>
+    <div class="schedule">
+      <div class="time-row">
+        <div class="time-col">07:00</div>
+        <div class="icon-col">☕</div>
+        <div class="detail-col">
+          <div class="activity">Café da manhã rápido</div>
+          <div class="sub">30 min</div>
+        </div>
+        <div class="cost-col">~€15</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">08:00</div>
+        <div class="icon-col">🚇</div>
+        <div class="detail-col">
+          <div class="activity">Saída hotel → Aeroporto LIS</div>
+          <div class="sub">30–45 min · metrô ou VTC</div>
+          <div class="nota">3h de antecedência</div>
+        </div>
+        <div class="cost-col">€6–45</div>
+      </div>
+      <div class="time-row">
+        <div class="time-col">11:00</div>
+        <div class="icon-col">✈️</div>
+        <div class="detail-col">
+          <div class="activity">Voo de retorno <span class="status-badge pendente">COMPRAR</span></div>
+          <div class="sub">Confirmação pendente</div>
+        </div>
+        <div class="cost-col">Pendente</div>
+      </div>
+    </div>
+    <div class="day-total">Total estimado (3p): <span>~€35 / R$ 212</span></div>
+  </div>
+
+  <!-- PENDÊNCIAS -->
+  <div class="summary-box" style="border-left: 4px solid #e65100;">
+    <h3 style="color: #e65100;">Pendências de Compra</h3>
+    <div style="margin-top: 12px; font-size: 14px; line-height: 2;">
+      <strong>Voos:</strong> LIS→MAD (09/abr) · MAD→FCO (12/abr) · MIL→LIS (18/abr) · LIS→Origem (20/abr)<br>
+      <strong>Trens:</strong> ROM→FLR (15/abr) · FLR→VCE (17/abr) · VCE→VRN (17/abr) · VRN→MIL (17/abr)<br>
+      <strong>Ingressos:</strong> Palácio Real · Prado · Reina Sofia · Flamenco Cardamomo · Coliseu guiado · Vaticano guiado · Uffizi · Accademia · Duomo rooftop<br>
+      <strong>Hospedagem:</strong> Lisboa (08/abr) · Florença (15–17/abr) · Milão (17–18/abr) · Lisboa (18–20/abr)<br>
+      <strong>Admin:</strong> Contrato Madrid Numancia · Registro hóspedes webapp · Cartão com limite €250
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
