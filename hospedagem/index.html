@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospedagens — Europa Abril 2026</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+<!-- ============================================================
+     CABEÇALHO
+     ============================================================ -->
+<header>
+  <div>
+    <h1>🏨 Comparador de Hospedagens — Europa Abril 2026</h1>
+    <p>Lisboa · Madrid · Roma · Florença · Milão · Lisboa</p>
+  </div>
+</header>
+
+<!-- ============================================================
+     NAVEGAÇÃO
+     ============================================================ -->
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="painel">🏠 Painel</button>
+  <button class="tab-btn"        data-tab="adicionar">➕ Adicionar</button>
+  <button class="tab-btn"        data-tab="comparar">⚖️ Comparar</button>
+  <button class="tab-btn"        data-tab="mapa">🗺️ Mapa</button>
+  <button class="tab-btn"        data-tab="roteiro">📋 Roteiro</button>
+</nav>
+
+<!-- ============================================================
+     CONTEÚDO PRINCIPAL
+     ============================================================ -->
+<main>
+
+  <!-- ── ABA 1: PAINEL ── -->
+  <section id="tab-painel" class="tab-section active">
+    <div id="painel-content"></div>
+  </section>
+
+  <!-- ── ABA 2: ADICIONAR ── -->
+  <section id="tab-adicionar" class="tab-section">
+    <h3>Adicionar Hotel</h3>
+
+    <div class="sub-tabs">
+      <button class="sub-tab-btn active" data-sub-tab="html">📋 Colar HTML do Booking</button>
+      <button class="sub-tab-btn"        data-sub-tab="manual">✏️ Entrada Manual</button>
+    </div>
+
+    <!-- Sub-aba: HTML do Booking -->
+    <div id="subTab-html" class="sub-tab-content active">
+      <div class="form-group">
+        <label>HTML da página do hotel no Booking.com</label>
+        <textarea id="html-input"
+          placeholder="1. Abra o hotel no Booking.com&#10;2. Pressione Ctrl+U (ou Cmd+U) para ver o código fonte&#10;3. Copie tudo (Ctrl+A → Ctrl+C) e cole aqui&#10;&#10;O parser extrai nome, endereço, nota, preço, coordenadas e comodidades automaticamente."></textarea>
+      </div>
+      <button class="btn btn-primary" id="btn-parsear">🔍 Analisar HTML</button>
+      <div id="parse-preview"></div>
+    </div>
+
+    <!-- Sub-aba: Manual -->
+    <div id="subTab-manual" class="sub-tab-content">
+      <form id="form-manual" class="form-section" onsubmit="return false">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Cidade *</label>
+            <select id="form-cidade"></select>
+          </div>
+          <div class="form-group">
+            <label>Nome do Hotel *</label>
+            <input type="text" id="form-nome" placeholder="ex: Hotel Central Lisboa" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Endereço</label>
+          <div style="display:flex;gap:8px;align-items:flex-end">
+            <input type="text" id="form-endereco" placeholder="ex: Rua Augusta 45, Lisboa">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-geocodar" style="white-space:nowrap;flex-shrink:0">📍 Geocodificar</button>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Latitude</label>
+            <input type="number" id="form-lat" step="0.000001" placeholder="ex: 38.722300">
+          </div>
+          <div class="form-group">
+            <label>Longitude</label>
+            <input type="number" id="form-lng" step="0.000001" placeholder="ex: -9.139300">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nota Booking (0–10)</label>
+            <input type="number" id="form-nota" step="0.1" min="0" max="10" placeholder="ex: 8.5">
+          </div>
+          <div class="form-group">
+            <label>Número de Avaliações</label>
+            <input type="number" id="form-reviews" placeholder="ex: 1234">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preço Total (€)</label>
+            <input type="number" id="form-preco-total" step="0.01" min="0" placeholder="ex: 280.00">
+          </div>
+          <div class="form-group">
+            <label>Preço / noite (€)</label>
+            <input type="number" id="form-preco-noite" step="0.01" min="0" placeholder="ex: 93.33">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Taxa Municipal (€ total)</label>
+            <input type="number" id="form-taxa" step="0.01" min="0" placeholder="ex: 15.00">
+          </div>
+          <div class="form-group">
+            <label>Caução (€)</label>
+            <input type="number" id="form-caucao" step="0.01" min="0" placeholder="ex: 200.00">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Booking Reference</label>
+            <input type="text" id="form-booking-ref" placeholder="ex: 5982852411">
+          </div>
+          <div class="form-group">
+            <label>PIN</label>
+            <input type="text" id="form-pin" placeholder="ex: 1234">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Comodidades</label>
+          <div class="comodidades-grid">
+            <div class="comodidade-check"><label><input type="checkbox" id="form-comodo-banheiroPrive"> 🚿 Banheiro Privativo</label></div>
+            <div class="comodidade-check"><label><input type="checkbox" id="form-comodo-cozinha"> 🍳 Cozinha</label></div>
+            <div class="comodidade-check"><label><input type="checkbox" id="form-comodo-wifi"> 📶 Wi-Fi</label></div>
+            <div class="comodidade-check"><label><input type="checkbox" id="form-comodo-cafe"> ☕ Café da Manhã</label></div>
+            <div class="comodidade-check"><label><input type="checkbox" id="form-comodo-ar"> ❄️ Ar-condicionado</label></div>
+            <div class="comodidade-check"><label><input type="checkbox" id="form-comodo-elevador"> 🛗 Elevador</label></div>
+            <div class="comodidade-check"><label><input type="checkbox" id="form-comodo-estacionamento"> 🅿️ Estacionamento</label></div>
+            <div class="comodidade-check"><label><input type="checkbox" id="form-comodo-piscina"> 🏊 Piscina</label></div>
+            <div class="comodidade-check"><label><input type="checkbox" id="form-comodo-academia"> 💪 Academia/Gym</label></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Notas / Observações</label>
+          <textarea id="form-notas" style="min-height:70px" placeholder="Informações adicionais, alertas importantes…"></textarea>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btn-salvar-manual">💾 Salvar Hotel</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── ABA 3: COMPARAR ── -->
+  <section id="tab-comparar" class="tab-section">
+    <div class="comp-header">
+      <h3>Comparar Hotéis</h3>
+      <select id="comp-cidade-sel">
+        <option value="">— Selecionar cidade —</option>
+      </select>
+    </div>
+    <div id="comp-content">
+      <p class="empty-msg">Selecione uma cidade para ver a tabela comparativa.</p>
+    </div>
+  </section>
+
+  <!-- ── ABA 4: MAPA ── -->
+  <section id="tab-mapa" class="tab-section">
+    <div class="map-header">
+      <h3>Mapa de Hotéis</h3>
+      <select id="map-cidade-sel">
+        <option value="">— Selecionar cidade —</option>
+      </select>
+      <div class="map-legend">
+        <span>🔵 Confirmado</span>
+        <span>🟢 Candidato</span>
+        <span>🟠 Ponto turístico</span>
+      </div>
+    </div>
+    <div id="map-container"></div>
+    <div id="dist-table-container"></div>
+  </section>
+
+  <!-- ── ABA 5: ROTEIRO ── -->
+  <section id="tab-roteiro" class="tab-section">
+    <h3>Roteiro de Hospedagem</h3>
+    <div id="roteiro-content"></div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     MODAL
+     ============================================================ -->
+<div id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-titulo">Detalhes</h3>
+      <button class="modal-close" id="modal-close" aria-label="Fechar">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     TOAST
+     ============================================================ -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="parser.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

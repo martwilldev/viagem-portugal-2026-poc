@@ -1,54 +1,40 @@
-# Guia do Repositorio de Roteiro
+# Guia do Repositorio — Viagem Portugal/Espanha/Italia 2026
 
-## Objetivo
-Este repositorio organiza um roteiro de viagem para Portugal, Madrid e Espanha com atualizacao continua, clareza operacional e historico de decisoes.
+## Arquivos Principais (fonte da verdade)
 
-## Estrutura Obrigatoria
-- `ROTEIRO_BASE.md`: fonte unica da verdade do roteiro consolidado.
-- `complementos/portugal.md`: detalhes por regiao/cidade de Portugal.
-- `complementos/madrid.md`: roteiro urbano e ajustes finos para Madrid.
-- `complementos/espanha.md`: cidades e rotas na Espanha fora Madrid.
-- `complementos/logistica.md`: voos, trens, deslocamentos, seguro, checklist.
-- `complementos/orcamento.md`: custos por categoria e cenarios.
+| Arquivo | Conteudo |
+|---|---|
+| `FINANCEIRO.xlsx` | Ja Pago, Orcamento, Gastos, Balanco, Por Cidade |
+| `ROTEIRO.xlsx` | Roteiro diario estruturado por dia/cidade |
+| `CHECKLISTS.xlsx` | Documentos, Mala, Compras, Pre-Viagem |
+| `RESERVAS.docx` | Guia de campo offline com reservas e emergencias |
 
-Complementos podem repetir informacoes do base quando isso melhorar leitura e execucao.
+Estes sao os arquivos que devem ser consultados, editados e impressos.
 
-## Comportamento Esperado do Agente (Especialista)
-- Entregar recomendacoes objetivas com alternativa economica, equilibrada e premium.
-- Explicitar trade-offs (tempo x custo x conforto).
-- Priorizar viabilidade real de deslocamento e sequencia geografica.
-- Registrar hipoteses quando faltarem dados (ex.: horario de voo ainda nao definido).
+## Scripts
 
-## Processo de Atualizacao
-1. Atualizar primeiro o `ROTEIRO_BASE.md`.
-2. Propagar o detalhe para os arquivos em `complementos/`.
-3. Revisar consistencia entre datas, cidades, deslocamentos e custos.
-4. Registrar no topo do `ROTEIRO_BASE.md` o resumo da mudanca (data + impacto).
+A pasta `scripts/` contem os arquivos `.py` que geram os arquivos principais acima.
 
-## Padrao de Conteudo
-- Datas em `YYYY-MM-DD`.
-- Valores com moeda (`EUR`).
-- Cada dia deve conter:
-  - objetivo do dia
-  - manha, tarde e noite
-  - deslocamento principal
-  - custo estimado
-  - plano B (chuva/cansaco/atraso)
+**Regra:** os scripts podem ser consultados e usados como referencia, mas devem sempre estar alinhados com o output correspondente.
+- O arquivo de saida (xlsx/docx) e o ponto de validacao do usuario — e ele que vale.
+- Qualquer mudanca feita no script deve ser refletida no output apos execucao.
+- Em caso de divergencia entre script e output, o output prevalece.
 
-## Boas Praticas de Engenharia de Prompt
-Sempre incluir no prompt:
-- contexto da viagem (perfil, ritmo, interesses)
-- restricoes (orcamento, mobilidade, datas fixas)
-- objetivo da resposta (otimizar custo, reduzir trocas de hotel, etc.)
-- formato de saida em Markdown com secoes fixas
-- pedido explicito de suposicoes e riscos
+Scripts disponiveis:
+- `scripts/create_financeiro.py` → gera `FINANCEIRO.xlsx`
+- `scripts/create_roteiro.py` → gera `ROTEIRO.xlsx`
+- `scripts/create_checklists.py` → gera `CHECKLISTS.xlsx`
+- `scripts/create_reservas.py` → gera `RESERVAS.docx`
 
-Prompt recomendado:
-`Atualize o roteiro base e os complementos de Portugal, Madrid e Espanha. Mantenha datas em YYYY-MM-DD, custos em EUR, destaque trade-offs e inclua plano B por dia.`
+## Comportamento Esperado do Agente
 
-## Checklist de Qualidade Antes de Fechar
-- O `ROTEIRO_BASE.md` reflete a versao mais atual.
-- Complementos estao alinhados com o base.
-- Nao ha conflito de datas, cidades ou transporte.
-- Custos estao coerentes com o estilo da viagem.
-- Entrega final em arquivos `.md`.
+- Consultar os arquivos de output para informacoes de viagem.
+- Usar scripts apenas para aplicar mudancas em lote ou regenerar tabelas.
+- Manter os outputs sempre sincronizados apos qualquer alteracao via script.
+- Registrar decisoes importantes no AGENTS.md.
+
+## Boas Praticas
+
+- Datas em `DD/MM/YYYY` (padrao viagem).
+- Valores em EUR com cambio referencia EUR 1 = BRL 6,07.
+- Ao atualizar via script: rodar, verificar output, depois considerar commit.
