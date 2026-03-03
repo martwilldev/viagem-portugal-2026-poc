@@ -1460,6 +1460,7 @@ const CHECKLISTS = {
         { item: 'Beauty Palace Roma — informar chegada ~11:00 (voo UX1043 aterra FCO 09:30 + Leonardo Express→Termini ~32 min + taxi/walk)',                            prazo: 'Enviar 2 dias antes (10/abr) via Booking.com → #6549088429', resp: 'Todos' },
         { item: 'B&B Dante Alighieri Florença — check-in 14:00–21:00 · confirmar hora exata após comprar trem Roma→Florença (15/abr)',                                 prazo: 'Enviar 2 dias antes (13/abr) via Booking.com → #5785284108', resp: 'Todos' },
         { item: 'Il giardino di Anna Veneza — check-in 15:00–23:00 · chegada estimada ~19:00–21:00 (Uffizi 10:00 + trem Florença→Veneza noite 16/abr)',                prazo: 'Enviar 2 dias antes (14/abr) via Booking.com → #6553218442', resp: 'Todos' },
+        { item: 'Perguntar a CADA hospedagem ao comunicar chegada: "Oferecem transfer/táxi gratuito do aeroporto ou estação?" — se sim, solicitar e confirmar horário', prazo: 'Ao enviar cada mensagem de chegada', resp: 'Todos' },
       ],
     },
     {
