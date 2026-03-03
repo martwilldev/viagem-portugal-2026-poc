@@ -44,6 +44,20 @@
 - Para atualizar: modificar `diario/data.js` → rodar `/sync-docs`
 - Scripts: `scripts/create_roteiro.py` → `ROTEIRO.docx`, `scripts/create_financeiro.py` → `FINANCEIRO.xlsx`, `scripts/create_checklists.py` → `CHECKLISTS.xlsx`, `scripts/create_reservas.py` → `RESERVAS.docx`
 
+### ⚠️ Seções hardcoded em create_roteiro.py — atualizar junto com data.js
+
+`create_roteiro.py` tem seções que **não leem `diario/data.js`** — os dados estão fixos no próprio script. Quando uma reserva for confirmada, é obrigatório atualizar **os dois lugares**:
+
+| Seção no ROTEIRO.docx | O que está hardcoded | Onde editar no script |
+|---|---|---|
+| **3. HOSPEDAGEM CONFIRMADA** | Dados de cada hotel (nome, booking, PIN, endereço, check-in/out, preço, alertas) | Bloco `# MADRID`, `# ROMA`, `# FLORENÇA`, `# VENEZA` em `create_roteiro.py` |
+| **4. HOSPEDAGEM SEM RESERVA FORMAL** | Lisboa (irmã) e Milão (sem hotel) | Bloco `# LISBOA E MILÃO` em `create_roteiro.py` |
+| **5. TRANSPORTE INTERCIDADES** | Lista `TRANSPORTE_IC` — todos os voos e trens com status/código | Variável `TRANSPORTE_IC` em `create_roteiro.py` |
+
+**Por que o primeiro `/sync-docs` não funcionou:** `data.js` foi atualizado mas o script ignorou esses dados — as seções hardcoded continuaram mostrando o hotel Numancia (errado), hospedagens pendentes (já confirmadas) e voos sem código (já pagos). Apenas editar `data.js` não basta para essas seções.
+
+**Regra:** ao confirmar hotel ou voo → atualizar `data.js` **E** `create_roteiro.py` (seção correspondente) → rodar `/sync-docs`.
+
 ## Sites Estáticos
 
 | Site | Como abrir | localStorage prefix |
