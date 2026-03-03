@@ -2,7 +2,7 @@
 
 ## Contexto
 - 3 adultos | 08/abr–20/abr/2026 | 13 dias
-- Rota: Lisboa → Madrid → Roma → Florença → Veneza → Verona → Milão → Lisboa
+- Rota: Lisboa → Madrid → Roma → Florença → Veneza → Milão → Lisboa
 - Câmbio referência: €1 = R$ 6,07
 - Datas sempre no formato `DD/MM/YYYY`
 
@@ -55,19 +55,30 @@
 
 | Item | Detalhe |
 |---|---|
-| Voo LIS→MAD | TAP TP1010 · 09/abr · 07:45→10:05 · Ref **YDYXDH** · €270,88 · Mastercard *0330 |
+| Voo BEL→LIS | TAP TP48 · 07/abr 23:55→08/abr 11:45 · Ref **YAJZAW** · R$14.864,94 (c/ volta) · direto 7h50 |
+| Voo LIS→BEL | TAP TP51 · 20/abr 11:00→15:30 · Ref **YAJZAW** · (mesmo booking) · direto 8h30 |
+| Voo LIS→MAD | TAP TP1010 · 09/abr · 07:45→10:05 · Ref **YDYXDH** · €275,88 · check-in online abre 07/abr 19:45 |
+| Voo MAD→FCO | Air Europa UX1043 · 12/abr · 07:05→09:30 · Ref **8KO82L** · PIN **2648** · R$2.850,18 · direto 2h25 |
+| Voo MXP→LIS | TAP TP827 · 18/abr · 20:00→22:00 · Ref **YEE3HH** · €352,17 · direto 3h · check-in online abre 17/abr 08:00 |
 | Hotel Madrid | Hostal Fuentesol · Booking **#5411031678** · PIN **1204** · 09–12/abr · €497 · Pagar no check-in · Quarto Triplo |
 | Hotel Roma | Beauty Palace · Booking **#6549088429** · PIN **4156** · 12–15/abr · €375,30 + €45 taxa municipal |
+| Hotel Florença | B&B Dante Alighieri · Booking **#5785284108** · PIN **4246** · 15–16/abr · €198 (€180 + €18 taxa) · Piazza della Repubblica 3 · check-in 14:00–21:00 · check-out 08:00–11:00 |
+| Hotel Veneza | Il giardino di Anna · Booking **#6553218442** · PIN **6321** · 16–18/abr · €392 (€360 + €32 taxa) · Calle de la Misericordia 386, Cannaregio · check-in 15:00–23:00 · check-out 08:00–10:00 |
+| Civitatis Roma | Free tour noturno: **A37333584** · 12/abr 18:00 · Piazza del Popolo |
+| Civitatis Roma | Vaticano + Sistina: **A37333585** · 13/abr 08:00 · Via Vespasiano 26/28 · R$2.111,34 |
+| Civitatis Roma | Coliseu + Porta Gladiador: **A37333587** · 14/abr 08:30 · Via dei Fori Imperiali 1 · R$1.917,63 · NÃO reembolsável |
+| Civitatis Roma | Free tour igrejas barrocas: **A37333589** · 14/abr 16:00 · Piazza de Sant'Agostino |
+| Civitatis Florença | Uffizi tour guiado: **A37377455** · 16/abr 10:00 · Estátua Nicola Pisano (Piazzale degli Uffizi 6) · R$1.294,80 · cancelamento até 10:00 de 14/abr · ⚠️ mínimo 4 participantes |
+| Seguro Viagem | Ciclic 250 VIP · Generali Brasil · Europa · 07–20/abr/2026 · Central 24h: WhatsApp +55 11 5039-9095 |
+| Seguro — Maria Dulcilene | Apólice **716922801003544462** · R$102,96 |
+| Seguro — Maiana | Apólice **716922801003544463** · R$84,83 |
+| Seguro — Matheus | Apólice **716922801003544464** · R$84,83 |
 
 ## Pendentes Urgentes
 
-- [ ] Seguro viagem Schengen (antes de 08/abr)
-- [ ] Voo MAD→FCO (12/abr)
-- [ ] Voo MIL→LIS (18/abr noite) — confirmar LIN vs MXP antes de reservar hotel Milão
-- [ ] Voo LIS→Origem (20/abr 11:00)
-- [ ] Trens AV: Roma→Florença (15/abr), Florença→Veneza (17/abr 06:30), VCE→VRN, VRN→MIL
-- [ ] Ingressos URGENTES: Coliseu guiado (13/abr) + Vaticanos guiado (14/abr) — Civitatis
-- [ ] Hospedagem: Lisboa 1ª noite, Florença, Milão, Lisboa 2ª estadia
+- [x] Seguro viagem Schengen — Ciclic 250 VIP · 3 apólices confirmadas (R$272,62 total)
+- [x] Voo MXP→LIS (18/abr) — TAP TP827 confirmado
+- [ ] Trens AV: Roma→Florença (15/abr), Florença→Veneza (noite 16/abr), VCE→MIL (18/abr)
 
 ## Alertas de Logística
 

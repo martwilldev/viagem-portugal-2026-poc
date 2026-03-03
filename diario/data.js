@@ -32,9 +32,9 @@ const DIAS = [
 
     resumo: 'Chegada a Lisboa vinda do Brasil. Descanso e ambientação. Hospedagem na casa da Vitória em Amora (Seixal, Grande Lisboa).',
     atividades: [
-      { hora: '',      descricao: 'Voo Brasil → Lisboa (a confirmar)', tipo: 'transporte' },
-      { hora: '',      descricao: 'Chegada no Aeroporto Humberto Delgado (LIS)', tipo: 'transporte' },
-      { hora: '',      descricao: 'Traslado aeroporto → Amora (Uber/táxi recomendado com bagagem)', tipo: 'transporte' },
+      { hora: '23:55', descricao: 'Partida Belém (BEL) — TAP TP48 direto 7h50 · Ref YAJZAW · (07/abr)', tipo: 'transporte' },
+      { hora: '11:45', descricao: 'Chegada Lisboa (LIS) — Aeroporto Humberto Delgado', tipo: 'transporte' },
+      { hora: '12:30', descricao: 'Traslado aeroporto → Amora (Uber/táxi recomendado com bagagem)', tipo: 'transporte' },
       { hora: '',      descricao: 'Chegada na casa da Vitória — Amora, Seixal', tipo: 'hotel' },
       { hora: 'tarde', descricao: 'Passeio livre pela Baixa-Chiado ou Alfama (opcional)', tipo: 'passeio' },
       { hora: 'noite', descricao: 'Retorno à casa da Vitória — 1ª noite em Amora', tipo: 'hotel' },
@@ -46,7 +46,8 @@ const DIAS = [
     ingressos: [],
     alertas: [
       'Hospedagem: Casa da Vitória — Praça António José de Almeida, Porta 2, 1º Dto, 2845-343 Amora',
-      'Sair para o aeroporto às 05:30 (dia 09/abr) — Uber/táxi de Amora (metro não alcança Amora)',
+      'Sair às 05:30 (dia 09/abr) para aeroporto LIS — Uber/táxi de Amora (~30 min)',
+      'Check-in TAP TP1010 online: abre 07/abr às 19:45 — fazer na noite de chegada a Lisboa',
       'Comprar chip europeu no aeroporto ou ativar roaming',
       'Trocar dinheiro ou sacar na ATM do aeroporto (Multibanco)',
     ],
@@ -88,18 +89,18 @@ const DIAS = [
     pais:      'Espanha',
     bandeira:  '🇪🇸',
 
-    hotel: { nome: 'Madrid Numancia', checkin: true, checkout: false },
+    hotel: { nome: 'Hostal Fuentesol', checkin: true, checkout: false },
 
-    resumo: 'Cedo: voo TAP Lisboa→Madrid. Check-in no Numancia. Tarde livre para conhecer o centro de Madrid — Sol, Gran Vía, Retiro.',
+    resumo: 'Cedo: voo TAP TP1010 Lisboa→Madrid (07:45→10:05). Check-in no Hostal Fuentesol. Tarde livre: Sol, Gran Vía, Retiro.',
     atividades: [
-      { hora: '05:30', descricao: 'Saída do hotel (Lisboa) — VTC para aeroporto LIS (metro abre só 06:30)', tipo: 'hotel' },
-      { hora: '07:45', descricao: 'Voo TAP TP1010 LIS→MAD (partida)', tipo: 'transporte' },
+      { hora: '05:30', descricao: 'Saída Casa Vitória (Amora) — VTC/Uber para aeroporto LIS (~30 min)', tipo: 'hotel' },
+      { hora: '07:45', descricao: 'Voo TAP TP1010 LIS→MAD (direto 1h20) · Ref YDYXDH', tipo: 'transporte' },
       { hora: '10:05', descricao: 'Chegada MAD (Adolfo Suárez Barajas)', tipo: 'transporte' },
-      { hora: '11:30', descricao: 'Metro L8 até Nuevos Ministerios (~35 min)', tipo: 'transporte' },
-      { hora: '13:00', descricao: 'Check-in Apartamento Numancia (Booking #5982852411)', tipo: 'hotel' },
+      { hora: '10:30', descricao: 'Metro L8 Barajas → Nuevos Ministerios (~35 min, ~€5)', tipo: 'transporte' },
+      { hora: '12:30', descricao: 'Check-in Hostal Fuentesol (Booking #5411031678)', tipo: 'hotel' },
       { hora: '15:00', descricao: 'Passeio: Puerta del Sol + Gran Vía', tipo: 'passeio' },
       { hora: '17:30', descricao: 'Parque del Retiro (entrada livre)', tipo: 'passeio' },
-      { hora: '20:00', descricao: 'Retorno ao Apartamento Numancia', tipo: 'hotel' },
+      { hora: '20:00', descricao: 'Retorno ao Hostal Fuentesol', tipo: 'hotel' },
     ],
     dresscode: {
       geral:   'Casual — Madrid em abril: 12–20°C, levar casaco leve',
@@ -107,10 +108,11 @@ const DIAS = [
     },
     ingressos: [],
     alertas: [
-      'TAP TP1010: embarcar com antecedência — check-in online disponível',
-      'Ref. voo: YDYXDH | Booking Numancia: #5982852411 PIN 6166',
-      'Caução de €250 a pagar na chegada (Mastercard *0330)',
-      'Apartamento sem recepção 24h — confirmar procedimento de check-in autônomo',
+      'Voo confirmado: TAP TP1010 · LIS→MAD · 07:45→10:05 · Ref YDYXDH · €275,88',
+      'Check-in online TAP: abre 07/abr às 19:45 — fazer na véspera',
+      'Inclui Fast Track + bagagem de porão (mão 55×40×25cm + artigo pessoal 40×30×15cm)',
+      'Fuentesol: Booking #5411031678, PIN 1204 · check-in 12:30 · informar horário de chegada com antecedência',
+      'Fuentesol: pagar €497 no check-in (quarto triplo) — levar dinheiro/cartão',
     ],
     dicas: [
       'Metrô Madrid: Linha 8 (Rosa) do aeroporto até Nuevos Ministerios ~€5',
@@ -270,28 +272,32 @@ const DIAS = [
 
     hotel: { nome: 'Roma Beauty Palace', checkin: true, checkout: false },
 
-    resumo: 'Voo Madrid → Roma. Check-in no Beauty Palace. Tarde de ambientação: Fontana di Trevi, Piazza Navona, jantar em Trastevere.',
+    resumo: 'Voo Madrid → Roma: Air Europa UX1043 07:05→09:30. Check-in no Beauty Palace. Tarde: Fontana di Trevi, Piazza Navona. Noite: free tour noturno.',
     atividades: [
-      { hora: '06:00', descricao: 'Checkout e saída do Numancia', tipo: 'hotel' },
-      { hora: '',      descricao: 'Voo MAD→FCO (horário a confirmar — pendente)', tipo: 'transporte' },
-      { hora: '',      descricao: 'Chegada Roma Fiumicino (FCO)', tipo: 'transporte' },
-      { hora: '',      descricao: 'Leonardo Express até Roma Termini (~32 min, €14/pessoa)', tipo: 'transporte' },
-      { hora: '',      descricao: 'Check-in Beauty Palace (Booking #6549088429)', tipo: 'hotel' },
-      { hora: 'tarde', descricao: 'Fontana di Trevi (à tarde — menos gente)', tipo: 'passeio' },
-      { hora: 'tarde', descricao: 'Piazza Navona', tipo: 'passeio' },
-      { hora: 'noite', descricao: 'Retorno ao Hotel Beauty Palace', tipo: 'hotel' },
+      { hora: '04:30', descricao: 'Saída do Hostal Fuentesol — Uber/táxi até Aeroporto MAD (~35 min)', tipo: 'hotel' },
+      { hora: '07:05', descricao: 'Voo MAD→FCO — Air Europa UX1043 (direto, 2h25) · Ref 8KO82L', tipo: 'transporte' },
+      { hora: '09:30', descricao: 'Chegada Roma Fiumicino (FCO)', tipo: 'transporte' },
+      { hora: '10:00', descricao: 'Leonardo Express até Roma Termini (~32 min, €14/pessoa)', tipo: 'transporte' },
+      { hora: '11:00', descricao: 'Check-in Beauty Palace (Booking #6549088429)', tipo: 'hotel' },
+      { hora: '14:00', descricao: 'Fontana di Trevi (à tarde — menos gente)', tipo: 'passeio' },
+      { hora: '15:30', descricao: 'Piazza Navona', tipo: 'passeio' },
+      { hora: '18:00', descricao: 'Free tour noturno por Roma (Civitatis A37333584) — 2h até Piazza Navona', tipo: 'passeio' },
+      { hora: '20:00', descricao: 'Retorno ao Hotel Beauty Palace', tipo: 'hotel' },
     ],
     dresscode: {
       geral:   'Casual elegante — Roma é mais formal que Lisboa',
       alertas: ['Ombros e joelhos cobertos para entrar em qualquer igreja', 'Gelaterias: notar se o sorvete está em baldes cobertos (sinal de qualidade)'],
     },
-    ingressos: [],
+    ingressos: [
+      { nome: 'Free tour noturno por Roma (Civitatis)', hora: '18:00', local: 'Piazza del Popolo, frente à Igreja de Santa Maria del Popolo', confirmado: true, codigo: 'A37333584', alerta: 'Guia com guarda-chuva verde. Chegar 15 min antes. Pagar gorjeta no final. Guia fala espanhol.' },
+    ],
     alertas: [
-      'PENDENTE: confirmar voo MAD→FCO para este dia',
-      'Numancia: confirmar devolução da caução €250 no check-out antecipado (saída 06:00)',
+      'Voo confirmado: Air Europa UX1043 · MAD→FCO · 07:05→09:30 · Ref 8KO82L · PIN Booking 2648',
+      'Sair do Fuentesol às 04:30 — aeroporto MAD fica ~35 min de Uber (check-in UX libera 24h antes)',
+      'Fuentesol: check-out até 11:00 — informar saída madrugada antecipadamente',
       'Beauty Palace: Booking #6549088429, PIN 4156',
       '€45 taxa municipal a pagar no hotel (3 noites × €15/pessoa × 3 pessoas)',
-      'Taxa municipal paga à parte — não está incluída na reserva',
+      'Free tour noturno 18:00 — ponto de encontro: Piazza del Popolo, frente à Igreja Santa Maria del Popolo (Civitatis A37333584)',
     ],
     dicas: [
       'Leonardo Express: trem expresso FCO→Termini €14 — o mais rápido e seguro',
@@ -315,12 +321,13 @@ const DIAS = [
       { nome: 'Roma Beauty Palace', lat: 41.9035, lng: 12.5018, tipo: 'hotel' },
       { nome: 'Fontana di Trevi', lat: 41.9009, lng: 12.4833, tipo: 'atracao' },
       { nome: 'Piazza Navona', lat: 41.8992, lng: 12.4731, tipo: 'atracao' },
+      { nome: 'Piazza del Popolo (free tour noturno)', lat: 41.9111, lng: 12.4766, tipo: 'atracao' },
       { nome: 'Roma Termini', lat: 41.9004, lng: 12.5011, tipo: 'metro' },
       { nome: 'Trastevere', lat: 41.8876, lng: 12.4696, tipo: 'atracao' },
     ],
   },
 
-  // ── DIA 6: Roma — Coliseu ─────────────────────────────────
+  // ── DIA 6: Roma — Vaticano ────────────────────────────────
   {
     dia:       6,
     data:      '2026-04-13',
@@ -332,57 +339,66 @@ const DIAS = [
 
     hotel: { nome: 'Roma Beauty Palace', checkin: false, checkout: false },
 
-    resumo: 'Dia do Coliseu. Tour guiado (Civitatis) + Fórum Romano + Palatino. Tarde: Arco di Costantino, Circus Maximus, Aventino.',
+    resumo: 'Dia do Vaticano. Tour guiado (Civitatis): Museus Vaticanos + Sistina + Basílica de São Pedro. Tarde: Castel Sant\'Angelo.',
     atividades: [
-      { hora: '08:15', descricao: 'Saída do Hotel Beauty Palace — Metro B para Colosseo', tipo: 'hotel' },
-      { hora: '09:45', descricao: 'Chegar no Coliseu (ponto de encontro do guia)', tipo: 'ingresso' },
-      { hora: '10:00', descricao: 'Tour guiado Coliseu + Fórum Romano + Palatino (Civitatis)', tipo: 'ingresso' },
-      { hora: '13:00', descricao: 'Almoço próximo ao Fórum', tipo: 'refeicao' },
-      { hora: '15:00', descricao: 'Arco di Costantino + Circus Maximus', tipo: 'passeio' },
-      { hora: '16:30', descricao: 'Aventino: Buraco da Fechadura com vista do Vaticano', tipo: 'passeio' },
+      { hora: '07:45', descricao: 'Saída do Hotel Beauty Palace — Metro A para Ottaviano', tipo: 'hotel' },
+      { hora: '08:00', descricao: 'Chegar no ponto de encontro — Via Vespasiano 26/28 (10 min antes)', tipo: 'ingresso' },
+      { hora: '08:00', descricao: 'Tour guiado Museus Vaticanos + Sistina (Civitatis A37333585 — ~2h30)', tipo: 'ingresso' },
+      { hora: '11:00', descricao: 'Basílica de São Pedro (entrada gratuita)', tipo: 'passeio' },
+      { hora: '13:00', descricao: 'Almoço no bairro Prati (próximo ao Vaticano)', tipo: 'refeicao' },
+      { hora: '15:30', descricao: 'Castel Sant\'Angelo + Ponte Sant\'Angelo', tipo: 'passeio' },
+      { hora: '18:00', descricao: 'Pôr do sol da Ponte Sant\'Angelo', tipo: 'passeio' },
       { hora: '21:00', descricao: 'Retorno ao Hotel Beauty Palace', tipo: 'hotel' },
     ],
     dresscode: {
-      geral:   'Confortável para caminhar (muitas pedras!)',
-      alertas: ['Coliseu: mochila no cofre do hotel — revista segurança rigorosa', 'Sem shorts muito curtos para entrar nas igrejas do Aventino'],
+      geral:   'Obrigatório: ombros e joelhos cobertos — sem exceções no Vaticano',
+      alertas: [
+        'Ombros COBERTOS — obrigatório para entrar na Basílica e Museus',
+        'Joelhos cobertos — shorts curtos não são permitidos',
+        'Levar lenço/echarpe na mochila como backup',
+        'Sem mochilas grandes ou guarda-chuvas grandes nos Museus Vaticanos',
+      ],
     },
     ingressos: [
-      { nome: 'Coliseu — Tour Guiado (Civitatis)', hora: '10:00', local: 'Piazza del Colosseo, Roma', confirmado: false, codigo: 'CIV-PENDENTE', alerta: 'COMPRAR URGENTE em civitatis.com — esgota rápido' },
+      { nome: 'Museus Vaticanos + Sistina — Tour Guiado (Civitatis)', hora: '08:00', local: 'Via Vespasiano 26/28, Roma', confirmado: true, codigo: 'A37333585', alerta: 'Chegar 10 min antes. Guia fala português. Cancelamento grátis até 08:00 de 12/abr. R$703,78/pessoa.' },
     ],
     alertas: [
-      'URGENTE: comprar ingresso Coliseu guiado (Civitatis) — dia 13/abr',
-      'Chegar 15 min antes do horário do tour (ponto de encontro: saída sul)',
-      'Fórum Romano + Palatino incluídos no mesmo ingresso do Coliseu',
+      'Vaticano confirmado: Civitatis A37333585 — 13/abr 08:00 — Via Vespasiano 26/28',
+      'Levar passaporte ou documento de identidade (obrigatório para entrada)',
+      'Não é permitido entrar com mochilas grandes ou guarda-chuvas grandes',
+      'Cúpula de São Pedro: €8 de escada ou €6 de elevador + €2 de escada',
+      'Cancelamento até 08:00 de 12/abr para reembolso total',
     ],
     dicas: [
-      'Não comer próximo ao Coliseu — preços inflacionados (turistas-trap)',
-      'Buraco da Fechadura do Aventino: fila de 5 min mas vale muito',
-      'Gelateria dei Gracchi (próx. Vaticano) tem gelato excepcional',
+      'Museus Vaticanos: priorize Raphael + Sistina — até fevereiro/2026 há restauração do Juízo Final (tela HD no lugar)',
+      'Vistas da cúpula de São Pedro são excepcionais',
+      'Castel Sant\'Angelo: melhor vista panorâmica de Roma às 18h',
+      'Gelateria dei Gracchi: melhor gelato próximo ao Vaticano',
     ],
     planoB: [
-      { situacao: 'Se o ingresso do Coliseu não tiver sido comprado', alternativa: 'Entrada pelo App/site oficial do Coliseu no dia (mais caro e sem guia) ou visitar por fora' },
-      { situacao: 'Se chover', alternativa: 'Museus Capitolinos (coberto, mesma área)' },
+      { situacao: 'Se a Sistina estiver fechada por evento da Santa Sé', alternativa: 'Dedicar mais tempo a outras partes do tour — sem reembolso neste caso' },
+      { situacao: 'Se a Cúpula estiver fechada', alternativa: 'Vista do Castel Sant\'Angelo é excelente substituto' },
     ],
     restaurantes: [
-      { nome: 'Hostaria Isidoro', tipo: 'Trattoria romana', preco: '€€', nota: 'Perto do Coliseu, comida de verdade', endereco: 'Via di San Giovanni in Laterano 59', reserva: false },
-      { nome: 'Pizzarium (Bonci)', tipo: 'Pizza al taglio', preco: '€', nota: 'A melhor pizza al taglio de Roma', endereco: 'Via della Meloria 43, Prati', reserva: false },
+      { nome: 'Osteria dell\'Angelo', tipo: 'Romano tradicional', preco: '€€', nota: 'Especialidade cacio e pepe e oxtail — almoço imperdível', endereco: 'Via Giovanni Bettolo 24, Prati', reserva: true },
+      { nome: 'Sciascia Caffè', tipo: 'Café histórico', preco: '€', nota: 'Melhor caffè corretto de Roma (desde 1919)', endereco: 'Via Fabio Massimo 80, Prati', reserva: false },
     ],
     transporte: {
-      descricao: 'Metro B até Colosseo + a pé',
-      opcoes: ['Metro B: Termini → Colosseo (2 paradas, €1,50)', 'A pé: Coliseu → Fórum → Palatino → Aventino (tudo junto)'],
+      descricao: 'Metro A até Ottaviano + a pé',
+      opcoes: ['Metro A: Termini → Ottaviano (5 paradas, €1,50)', 'Bus 40/64: Termini → Vaticano (~30 min)', 'A pé: Ponte Sant\'Angelo → hotel (~25 min)'],
     },
-    lat: 41.8902, lng: 12.4922, zoom: 15,
+    lat: 41.9022, lng: 12.4539, zoom: 15,
     pontos: [
-      { nome: 'Coliseu', lat: 41.8902, lng: 12.4922, tipo: 'atracao' },
-      { nome: 'Fórum Romano', lat: 41.8925, lng: 12.4853, tipo: 'atracao' },
-      { nome: 'Arco di Costantino', lat: 41.8896, lng: 12.4907, tipo: 'atracao' },
-      { nome: 'Circus Maximus', lat: 41.8854, lng: 12.4852, tipo: 'atracao' },
-      { nome: 'Aventino — Buraco da Fechadura', lat: 41.8830, lng: 12.4805, tipo: 'atracao' },
+      { nome: 'Ponto de encontro — Via Vespasiano 26/28', lat: 41.9060, lng: 12.4548, tipo: 'metro' },
+      { nome: 'Museus Vaticanos', lat: 41.9065, lng: 12.4536, tipo: 'atracao' },
+      { nome: 'Basílica de São Pedro', lat: 41.9022, lng: 12.4539, tipo: 'atracao' },
+      { nome: 'Castel Sant\'Angelo', lat: 41.9031, lng: 12.4663, tipo: 'atracao' },
+      { nome: 'Ponte Sant\'Angelo', lat: 41.9017, lng: 12.4668, tipo: 'atracao' },
       { nome: 'Hotel Beauty Palace', lat: 41.9035, lng: 12.5018, tipo: 'hotel' },
     ],
   },
 
-  // ── DIA 7: Roma — Vaticano ────────────────────────────────
+  // ── DIA 7: Roma — Coliseu + Free tour igrejas ─────────────
   {
     dia:       7,
     data:      '2026-04-14',
@@ -394,60 +410,58 @@ const DIAS = [
 
     hotel: { nome: 'Roma Beauty Palace', checkin: false, checkout: false },
 
-    resumo: 'Dia do Vaticano. Tour guiado (Civitatis): Museus Vaticanos + Capela Sistina + Basílica de São Pedro. Tarde: Castel Sant\'Angelo.',
+    resumo: 'Dia do Coliseu. Tour Coliseu + Porta do Gladiador + Fórum Romano + Palatino (Civitatis). Tarde: free tour pelas igrejas barrocas.',
     atividades: [
-      { hora: '08:00', descricao: 'Saída do Hotel Beauty Palace — Metro A para Ottaviano', tipo: 'hotel' },
-      { hora: '08:45', descricao: 'Chegar na entrada dos Museus Vaticanos', tipo: 'ingresso' },
-      { hora: '09:00', descricao: 'Tour guiado Museus Vaticanos + Sistina (Civitatis)', tipo: 'ingresso' },
-      { hora: '12:00', descricao: 'Basílica de São Pedro (entrada gratuita, fila)', tipo: 'passeio' },
-      { hora: '13:30', descricao: 'Almoço no bairro Prati (próximo ao Vaticano)', tipo: 'refeicao' },
-      { hora: '15:30', descricao: 'Castel Sant\'Angelo + Ponte Sant\'Angelo', tipo: 'passeio' },
-      { hora: '18:00', descricao: 'Pôr do sol da Ponte Sant\'Angelo', tipo: 'passeio' },
-      { hora: '21:30', descricao: 'Retorno ao Hotel Beauty Palace', tipo: 'hotel' },
+      { hora: '08:15', descricao: 'Saída do Hotel Beauty Palace — Metro B para Colosseo', tipo: 'hotel' },
+      { hora: '08:30', descricao: 'Chegar no ponto de encontro — Via dei Fori Imperiali 1 (15 min antes)', tipo: 'ingresso' },
+      { hora: '08:30', descricao: 'Tour Coliseu + Porta do Gladiador + Fórum Romano + Palatino (Civitatis A37333587 — ~3h)', tipo: 'ingresso' },
+      { hora: '12:00', descricao: 'Almoço próximo ao Fórum', tipo: 'refeicao' },
+      { hora: '14:00', descricao: 'Circus Maximus + Aventino: Buraco da Fechadura', tipo: 'passeio' },
+      { hora: '16:00', descricao: 'Free tour pelas igrejas barrocas (Civitatis A37333589) — Piazza de Sant\'Agostino', tipo: 'passeio' },
+      { hora: '18:00', descricao: 'Fim do free tour na Piazza Navona', tipo: 'passeio' },
+      { hora: '21:00', descricao: 'Retorno ao Hotel Beauty Palace', tipo: 'hotel' },
     ],
     dresscode: {
-      geral:   'Obrigatório: ombros e joelhos cobertos — sem exceções no Vaticano',
-      alertas: [
-        'Ombros COBERTOS — obrigatório para entrar na Basílica e Museus',
-        'Joelhos cobertos — shorts curtos não são permitidos',
-        'Levar lenço/echarpe na mochila como backup',
-        'Chapéu e óculos para a Praça de São Pedro (muito exposta ao sol)',
-      ],
+      geral:   'Confortável para caminhar (muitas pedras!) — ombros cobertos para igrejas',
+      alertas: ['Coliseu: mochilas pequenas OK, grandes não permitidas', 'Igrejas barrocas: ombros cobertos obrigatório'],
     },
     ingressos: [
-      { nome: 'Museus Vaticanos + Sistina — Tour Guiado (Civitatis)', hora: '09:00', local: 'Viale Vaticano, Musei Vaticani', confirmado: false, codigo: 'CIV-PENDENTE', alerta: 'COMPRAR URGENTE em civitatis.com — dias são disputadíssimos' },
+      { nome: 'Coliseu + Porta do Gladiador + Fórum + Palatino (Civitatis)', hora: '08:30', local: 'Via dei Fori Imperiali 1 (perto da entrada do Fórum Romano)', confirmado: true, codigo: 'A37333587', alerta: 'Ingressos nominativos — levar documento de identidade ou passaporte. NÃO reembolsável. Guia fala português.' },
+      { nome: 'Free tour pelas igrejas barrocas (Civitatis)', hora: '16:00', local: 'Piazza de Sant\'Agostino (perto da Piazza Navona)', confirmado: true, codigo: 'A37333589', alerta: 'Pagar €1,50/pessoa de radioguia no dia. Guia com guarda-chuva verde. Guia fala espanhol.' },
     ],
     alertas: [
-      'URGENTE: comprar ingresso Museus Vaticanos guiado (Civitatis) — dia 14/abr',
-      'Chegar 15 min antes: fila de segurança intensa',
-      'Basílica: gratuita mas longa fila — tour guiado inclui acesso prioritário',
-      'Cúpula de São Pedro: €8 de escada ou €6 de elevador + €2 de escada',
+      'Coliseu confirmado: Civitatis A37333587 — 14/abr 08:30 — Via dei Fori Imperiali 1',
+      'Levar passaporte ou documento — ingressos nominativos intransferíveis',
+      'Horário do Coliseu pode variar até 3h por questões operacionais — confirmar com fornecedor',
+      'Free tour igrejas: Civitatis A37333589 — 16:00 — Piazza de Sant\'Agostino',
+      'Radioguia: €1,50/pessoa — pagar no dia do tour',
     ],
     dicas: [
-      'Museus Vaticanos: o maior museu do mundo — priorize Raphael + Sistina',
-      'Vistas da cúpula de São Pedro são excepcionais',
-      'Castel Sant\'Angelo: melhor vista panorâmica de Roma às 18h',
-      'Gelateria dei Gracchi: melhor gelato próximo ao Vaticano',
+      'Porta do Gladiador: entrada pela arena — experiência exclusiva',
+      'Buraco da Fechadura do Aventino: fila de 5 min mas vista do Vaticano é incrível',
+      'Free tour igrejas barrocas: passam por Santa Maria della Vittoria, Sant\'Ignazio, entre outras',
+      'Não comer próximo ao Coliseu — preços inflacionados',
     ],
     planoB: [
-      { situacao: 'Se o ingresso do Vaticano não tiver sido comprado', alternativa: 'Entrada sem guia na bilheteria (fila de 1–2h) ou adiar para outro dia e ir ao Panthéon' },
-      { situacao: 'Se a Cúpula estiver fechada', alternativa: 'Vista do Castel Sant\'Angelo é excelente substituto' },
+      { situacao: 'Se o Coliseu estiver fechado por mau tempo', alternativa: 'Entrada regular sem arena será feita — sem reembolso da diferença se não houver arena' },
+      { situacao: 'Se chover durante o free tour', alternativa: 'Tour acontece em qualquer tempo — levar capa de chuva' },
     ],
     restaurantes: [
-      { nome: 'Osteria dell\'Angelo', tipo: 'Romano tradicional', preco: '€€', nota: 'Especialidade cacio e pepe e oxtail — almoço imperdível', endereco: 'Via Giovanni Bettolo 24, Prati', reserva: true },
-      { nome: 'Sciascia Caffè', tipo: 'Café histórico', preco: '€', nota: 'Melhor caffè corretto de Roma (desde 1919)', endereco: 'Via Fabio Massimo 80, Prati', reserva: false },
+      { nome: 'Hostaria Isidoro', tipo: 'Trattoria romana', preco: '€€', nota: 'Perto do Coliseu, comida de verdade', endereco: 'Via di San Giovanni in Laterano 59', reserva: false },
+      { nome: 'Pizzarium (Bonci)', tipo: 'Pizza al taglio', preco: '€', nota: 'A melhor pizza al taglio de Roma', endereco: 'Via della Meloria 43, Prati', reserva: false },
     ],
     transporte: {
-      descricao: 'Metro A ou ônibus até Vaticano',
-      opcoes: ['Metro A: Termini → Ottaviano (5 paradas, €1,50)', 'Bus 40/64: Termini → Vaticano (~30 min)', 'A pé: Ponte Sant\'Angelo → hotel (~25 min)'],
+      descricao: 'Metro B até Colosseo + a pé',
+      opcoes: ['Metro B: Termini → Colosseo (2 paradas, €1,50)', 'A pé: Coliseu → Fórum → Palatino → Aventino (tudo junto)', 'Bus até Piazza Navona para o free tour das 16h'],
     },
-    lat: 41.9022, lng: 12.4539, zoom: 15,
+    lat: 41.8902, lng: 12.4922, zoom: 15,
     pontos: [
-      { nome: 'Museus Vaticanos', lat: 41.9065, lng: 12.4536, tipo: 'atracao' },
-      { nome: 'Basílica de São Pedro', lat: 41.9022, lng: 12.4539, tipo: 'atracao' },
-      { nome: 'Praça de São Pedro', lat: 41.9024, lng: 12.4576, tipo: 'atracao' },
-      { nome: 'Castel Sant\'Angelo', lat: 41.9031, lng: 12.4663, tipo: 'atracao' },
-      { nome: 'Ponte Sant\'Angelo', lat: 41.9017, lng: 12.4668, tipo: 'atracao' },
+      { nome: 'Ponto de encontro Coliseu — Via dei Fori Imperiali 1', lat: 41.8925, lng: 12.4860, tipo: 'metro' },
+      { nome: 'Coliseu', lat: 41.8902, lng: 12.4922, tipo: 'atracao' },
+      { nome: 'Fórum Romano', lat: 41.8925, lng: 12.4853, tipo: 'atracao' },
+      { nome: 'Circus Maximus', lat: 41.8854, lng: 12.4852, tipo: 'atracao' },
+      { nome: 'Aventino — Buraco da Fechadura', lat: 41.8830, lng: 12.4805, tipo: 'atracao' },
+      { nome: 'Ponto de encontro free tour — Piazza de Sant\'Agostino', lat: 41.8997, lng: 12.4721, tipo: 'metro' },
       { nome: 'Hotel Beauty Palace', lat: 41.9035, lng: 12.5018, tipo: 'hotel' },
     ],
   },
@@ -462,7 +476,7 @@ const DIAS = [
     pais:      'Itália',
     bandeira:  '🇮🇹',
 
-    hotel: { nome: 'A definir (Florença)', checkin: true, checkout: false },
+    hotel: { nome: 'B&B Dante Alighieri', checkin: true, checkout: false },
 
     resumo: 'Checkout Roma. Trem AV para Florença (~1h30). Check-in. Tarde: Duomo, Ponte Vecchio, jantar na Oltrarno.',
     atividades: [
@@ -516,69 +530,72 @@ const DIAS = [
     ],
   },
 
-  // ── DIA 9: Florença ───────────────────────────────────────
+  // ── DIA 9: Florença → Veneza ──────────────────────────────
   {
     dia:       9,
     data:      '2026-04-16',
     diaSemana: 'Quinta',
-    cidade:    'Florença',
-    cidadeId:  'florenca',
+    cidade:    'Veneza',
+    cidadeId:  'veneza',
     pais:      'Itália',
     bandeira:  '🇮🇹',
 
-    hotel: { nome: 'A definir (Florença)', checkin: false, checkout: false },
+    hotel: { nome: 'Il giardino di Anna', checkin: true, checkout: false },
 
-    resumo: 'Dia cheio em Florença. Galeria Uffizi (Botticelli!), Palazzo Vecchio, Jardim de Boboli, Piazzale Michelangelo ao pôr do sol.',
+    resumo: 'Manhã e tarde em Florença: Uffizi, Boboli, Piazzale Michelangelo. À tarde/noite: trem Florença→Veneza. Check-in em Veneza (Cannaregio).',
     atividades: [
-      { hora: '08:45', descricao: 'Saída do hotel (Florença)', tipo: 'hotel' },
-      { hora: '09:00', descricao: 'Galeria dos Uffizi (reservar horário)', tipo: 'ingresso' },
+      { hora: '09:45', descricao: 'Saída do hotel (Florença)', tipo: 'hotel' },
+      { hora: '10:00', descricao: 'Galeria dos Uffizi — tour guiado Civitatis (guia português, sem fila, ~1h30–2h)', tipo: 'ingresso' },
       { hora: '12:30', descricao: 'Almoço próximo aos Uffizi', tipo: 'refeicao' },
       { hora: '14:00', descricao: 'Palazzo Vecchio (exterior) + Piazza della Signoria', tipo: 'passeio' },
       { hora: '15:30', descricao: 'Jardim de Boboli (€10)', tipo: 'ingresso' },
-      { hora: '18:00', descricao: 'Piazzale Michelangelo — pôr do sol', tipo: 'passeio' },
-      { hora: '21:30', descricao: 'Retorno ao hotel (Florença)', tipo: 'hotel' },
+      { hora: '17:30', descricao: 'Retorno hotel Florença — pegar bagagem e ir para Firenze SMN', tipo: 'hotel' },
+      { hora: '19:00', descricao: 'Trem Florença → Veneza Santa Lucia (~2h)', tipo: 'transporte' },
+      { hora: '21:00', descricao: 'Chegada Venezia Santa Lucia — check-in hotel Veneza', tipo: 'hotel' },
     ],
     dresscode: {
-      geral:   'Confortável — dia intenso de caminhada',
-      alertas: [],
+      geral:   'Confortável — dia intenso de caminhada em Florença',
+      alertas: ['Basílica San Marco (amanhã): ombros e joelhos cobertos'],
     },
     ingressos: [
-      { nome: 'Galeria dos Uffizi', hora: '09:00', local: 'Piazzale degli Uffizi 6', confirmado: false, codigo: '', alerta: 'Reservar em uffizi.it com antecedência (€2 taxa de reserva)' },
+      { nome: 'Galeria dos Uffizi — tour guiado Civitatis', hora: '10:00', local: 'Estátua de Nicola Pisano — Piazzale degli Uffizi 6 (perto do ponto de informação da Uffizi)', confirmado: true, codigo: 'A37377455', alerta: 'Chegar 10min antes. Guia português (THINGS TO DO IN). Ingresso incluído sem fila. Cancelamento grátis até 10:00 de 14/abr. ATENÇÃO: mínimo 4 participantes — são 3, acompanhar comunicado da Civitatis.' },
       { nome: 'Jardim de Boboli', hora: '15:30', local: 'Piazza de\' Pitti 1', confirmado: false, codigo: '', alerta: 'Comprar na entrada ou em conjunto com Palazzo Pitti' },
     ],
     alertas: [
-      'Uffizi: sem reserva = fila de 1–3h. Reservar ANTES.',
-      'Preparar para partida amanhã cedo (trem 06:30 para Veneza)',
-      'Arrumar malas essa noite',
-      'Confirmar com o hotel check-out 06:00 ou guarda-volumes disponível de madrugada (trem 06:30 amanhã)',
+      'Uffizi confirmado: Civitatis A37377455 — 16/abr 10:00 — Estátua de Nicola Pisano (Piazzale degli Uffizi 6). Chegar 10min antes.',
+      'ATENÇÃO Uffizi: mínimo 4 participantes — vocês são 3. Civitatis pode contatar para alternativas — monitorar e-mail.',
+      'PENDENTE: comprar trem Florença→Veneza (noite do dia 16)',
+      'B&B Dante Alighieri: check-out até 11:00 — guardar bagagem até a hora do trem',
+      'Il giardino di Anna (Veneza): check-in 15:00–23:00 — combinar horário de chegada (+39 342 041 8724)',
     ],
     dicas: [
       'Uffizi: priorize sala Botticelli (Nascimento de Vênus + Primavera)',
-      'Piazzale Michelangelo: vista mais bonita ao pôr do sol — escadas ou ônibus 12/13',
+      'Piazzale Michelangelo: linda vista — mas deixar para manhã seguinte se o tempo apertar',
       'Gelato: Gelateria dei Neri ou Grom perto dos Uffizi',
+      'Trem Florença→Veneza: Italo ou Trenitalia, ~2h, reservar com antecedência',
     ],
     planoB: [
       { situacao: 'Se não conseguir ingresso nos Uffizi', alternativa: 'Galleria dell\'Accademia (Davi de Michelangelo) — reservar separado' },
+      { situacao: 'Se o trem atrasar muito', alternativa: 'Próximo trem disponível — confirmar horários alternativos' },
     ],
     restaurantes: [
-      { nome: 'Buca dell\'Orafo', tipo: 'Toscano clássico', preco: '€€€', nota: 'Ao lado dos Uffizi, vista para o Arno', endereco: 'Vicolo de\' Girolami 28r', reserva: true },
       { nome: 'Trattoria Mario', tipo: 'Cucina popolare', preco: '€', nota: 'Almoço só — sem reserva, divide mesa com outros — autêntico', endereco: 'Via Rosina 2', reserva: false },
     ],
     transporte: {
-      descricao: 'A pé (tudo no centro)',
-      opcoes: ['Uffizi → Boboli → Piazzale: tudo a pé', 'Bus 12/13: SMN → Piazzale Michelangelo se cansados'],
+      descricao: 'A pé em Florença + trem para Veneza à noite',
+      opcoes: ['A pé: Uffizi → Boboli → SMN', 'Trem: Firenze SMN → Venezia SL (~2h, ~€15–25)', 'Bus 12/13: SMN → Piazzale Michelangelo se cansados'],
     },
-    lat: 43.7731, lng: 11.2560, zoom: 15,
+    lat: 45.4413, lng: 12.3211, zoom: 14,
     pontos: [
-      { nome: 'Galeria dos Uffizi', lat: 43.7678, lng: 11.2553, tipo: 'atracao' },
-      { nome: 'Palazzo Vecchio', lat: 43.7697, lng: 11.2558, tipo: 'atracao' },
-      { nome: 'Palazzo Pitti / Boboli', lat: 43.7650, lng: 11.2504, tipo: 'atracao' },
-      { nome: 'Piazzale Michelangelo', lat: 43.7629, lng: 11.2654, tipo: 'atracao' },
-      { nome: 'Hotel Florença — zona SMN/Via Nazionale (a confirmar)', lat: 43.7740, lng: 11.2543, tipo: 'hotel' },
+      { nome: 'Galeria dos Uffizi (Florença)', lat: 43.7678, lng: 11.2553, tipo: 'atracao' },
+      { nome: 'Piazzale Michelangelo (Florença)', lat: 43.7629, lng: 11.2654, tipo: 'atracao' },
+      { nome: 'Firenze SMN (partida)', lat: 43.7762, lng: 11.2482, tipo: 'metro' },
+      { nome: 'Venezia Santa Lucia (chegada)', lat: 45.4413, lng: 12.3211, tipo: 'metro' },
+      { nome: 'Hotel Veneza (a confirmar)', lat: 45.4388, lng: 12.3350, tipo: 'hotel' },
     ],
   },
 
-  // ── DIA 10: Veneza (trem 06:30) ───────────────────────────
+  // ── DIA 10: Veneza (dia completo) ─────────────────────────
   {
     dia:       10,
     data:      '2026-04-17',
@@ -588,26 +605,24 @@ const DIAS = [
     pais:      'Itália',
     bandeira:  '🇮🇹',
 
-    hotel: { nome: 'A definir (Veneza)', checkin: true, checkout: false },
+    hotel: { nome: 'Il giardino di Anna', checkin: false, checkout: false },
 
-    resumo: 'Trem cedo de Florença para Veneza (06:30). Dia em Veneza: Basilica di San Marco, Palazzo Ducale, Rialto, vaporetto pelos canais.',
+    resumo: 'Dia completo em Veneza. Basilica di San Marco, Palazzo Ducale, Ponte di Rialto, vaporetto pelo Canal Grande. Explorar Dorsoduro e Cannaregio.',
     atividades: [
-      { hora: '06:00', descricao: 'Saída do hotel (Florença) — caminhada 15 min para Firenze SMN', tipo: 'hotel' },
-      { hora: '06:30', descricao: 'Trem Florença → Veneza Santa Lucia (~2h10)', tipo: 'transporte' },
-      { hora: '08:40', descricao: 'Chegada Venezia Santa Lucia', tipo: 'transporte' },
       { hora: '09:00', descricao: 'Vaporetto linha 1 pelo Canal Grande', tipo: 'transporte' },
       { hora: '10:00', descricao: 'Piazza San Marco + Basílica (entrada coberta)', tipo: 'passeio' },
       { hora: '11:30', descricao: 'Palazzo Ducale (reservar ingresso)', tipo: 'ingresso' },
       { hora: '13:30', descricao: 'Almoço em Dorsoduro (menos turístico)', tipo: 'refeicao' },
-      { hora: '15:30', descricao: 'Ponte di Rialto + Mercado (apenas às manhãs)', tipo: 'passeio' },
+      { hora: '15:00', descricao: 'Ponte di Rialto + arredores', tipo: 'passeio' },
       { hora: '17:00', descricao: 'Bairros Cannaregio e Castello (mais locais)', tipo: 'passeio' },
+      { hora: '19:30', descricao: 'Jantar em Veneza', tipo: 'refeicao' },
     ],
     dresscode: {
-      geral:   'Confortável e leve — muito calor e umidade em Veneza na primavera',
+      geral:   'Confortável e leve — calor e umidade em Veneza na primavera',
       alertas: [
         'Basílica San Marco: ombros e joelhos cobertos OBRIGATÓRIO',
         'Sapatos fechados — calçamentos molhados e irregulares',
-        'Acqua alta possível — verificar previsão (warnig app venezia unica)',
+        'Acqua alta possível — verificar previsão (app venezia unica)',
       ],
     },
     ingressos: [
@@ -615,21 +630,20 @@ const DIAS = [
       { nome: 'Basílica di San Marco', hora: '10:00', local: 'Piazza San Marco', confirmado: false, codigo: '', alerta: 'Entrada gratuita — fila intensa. Reservar slot horário online' },
     ],
     alertas: [
-      'PENDENTE: reservar hospedagem em Veneza',
-      'PENDENTE: comprar trem Florença→Veneza (06:30)',
-      'Ao reservar hotel Florença: exigir check-out 06:00 ou guarda-volumes disponível de madrugada',
+      'Il giardino di Anna: Booking #6553218442, PIN 6321 — Cannaregio — check-out 18/abr até 10:00',
       'Veneza proíbe malas grandes nas ruas estreitas — sem trolley se possível',
       'Preços em Veneza são muito altos — orçar bem',
+      'Mercado de Rialto: funciona apenas pela manhã',
     ],
     dicas: [
       'Vaporetto: passe 24h ~€25 — vale se usar vários trajetos',
       'Gondola: caro (~€80/30min) mas experiência única — opcional',
-      'Murano e Burano: ilhas acessíveis de vaporetto (~1h)',
+      'Murano e Burano: ilhas acessíveis de vaporetto (~1h) — se sobrar tempo',
       'Evitar restaurantes NA Piazza San Marco — caros demais',
     ],
     planoB: [
       { situacao: 'Se houver acqua alta', alternativa: 'Passarelas elevadas são colocadas — usar botas ou calçados à prova d\'água' },
-      { situacao: 'Se Palazzo Ducale estiver cheio', alternativa: 'Correr com ingressos da Fila delle Zecca (ingresso combinado San Marco)' },
+      { situacao: 'Se Palazzo Ducale estiver cheio', alternativa: 'Ingresso combinado San Marco — verificar disponibilidade' },
     ],
     restaurantes: [
       { nome: 'Osteria alle Testiere', tipo: 'Frutos do mar veneziano', preco: '€€€', nota: 'Um dos melhores de Veneza — reservar com antecedência', endereco: 'Calle del Mondo Novo 5801, Castello', reserva: true },
@@ -637,7 +651,7 @@ const DIAS = [
     ],
     transporte: {
       descricao: 'Vaporetto pelos canais',
-      opcoes: ['Trem: Firenze SMN → Venezia SL (06:30, ~2h10, ~€15–25)', 'Vaporetto L1: Canal Grande completo (€9 por viagem)', 'Passe 24h vaporetto: €25'],
+      opcoes: ['Vaporetto L1: Canal Grande completo (€9 por viagem)', 'Passe 24h vaporetto: €25'],
     },
     lat: 45.4372, lng: 12.3346, zoom: 14,
     pontos: [
@@ -650,7 +664,7 @@ const DIAS = [
     ],
   },
 
-  // ── DIA 11: Verona / Milão ────────────────────────────────
+  // ── DIA 11: Veneza → Milão (conexão) ─────────────────────
   {
     dia:       11,
     data:      '2026-04-18',
@@ -660,64 +674,57 @@ const DIAS = [
     pais:      'Itália',
     bandeira:  '🇮🇹',
 
-    hotel: { nome: 'A definir (Milão)', checkin: true, checkout: false },
+    hotel: { nome: 'Sem hotel (conexão apenas)', checkin: false, checkout: true },
 
-    resumo: 'Checkout Veneza. Trem VCE→VRN (parada em Verona para ver Arena e Casa de Julieta). Depois VRN→MIL. Noite: voo MIL→LIS.',
+    resumo: 'Checkout Veneza (08:00-10:00). Trem VCE→Milano Centrale ~13:30. Malpensa Express 16:15→17:05. Voo TAP TP827 MXP→LIS 20:00→22:00. Fim da parte italiana.',
     atividades: [
-      { hora: '',      descricao: 'Checkout hotel Veneza', tipo: 'hotel' },
-      { hora: '',      descricao: 'Trem Venezia → Verona (1h, ~€10–15)', tipo: 'transporte' },
-      { hora: '',      descricao: 'Parada em Verona: Arena di Verona + Piazza Bra', tipo: 'passeio' },
-      { hora: '',      descricao: 'Casa de Julieta (Juliet\'s House) — rápida visita', tipo: 'passeio' },
-      { hora: '',      descricao: 'Trem Verona → Milano Centrale (~1h30)', tipo: 'transporte' },
-      { hora: '',      descricao: 'Depósito de bagagens em Milano Centrale', tipo: 'transporte' },
-      { hora: '',      descricao: 'Duomo de Milão + Galleria Vittorio Emanuele II', tipo: 'passeio' },
-      { hora: 'noite', descricao: 'Voo MIL→LIS (a confirmar — horário noite)', tipo: 'transporte' },
+      { hora: '08:00', descricao: 'Checkout Il giardino di Anna — Cannaregio (check-out até 10:00)', tipo: 'hotel' },
+      { hora: '09:00', descricao: 'A pé até Venezia Santa Lucia (~10 min)', tipo: 'transporte' },
+      { hora: '13:30', descricao: 'Trem Venezia SL → Milano Centrale (~2h30) — PENDENTE: comprar bilhete', tipo: 'transporte' },
+      { hora: '16:00', descricao: 'Chegada Milano Centrale', tipo: 'transporte' },
+      { hora: '16:15', descricao: 'Malpensa Express: Milano Cadorna → MXP (~50 min, €13)', tipo: 'transporte' },
+      { hora: '17:30', descricao: 'Chegada Aeroporto Malpensa (MXP) — check-in + despacho bagagem', tipo: 'transporte' },
+      { hora: '20:00', descricao: 'Voo MXP→LIS — TAP TP827 (direto 3h) · Ref YEE3HH', tipo: 'transporte' },
+      { hora: '22:00', descricao: 'Chegada Lisboa (LIS)', tipo: 'transporte' },
     ],
     dresscode: {
-      geral:   'Casual elegante — Milão é capital da moda',
-      alertas: ['Arena di Verona: ombros cobertos (local histórico)', 'Duomo: ombros e joelhos cobertos'],
+      geral:   'Casual confortável — dia longo de deslocamento',
+      alertas: [],
     },
-    ingressos: [
-      { nome: 'Arena di Verona', hora: '', local: 'Piazza Bra, Verona', confirmado: false, codigo: '', alerta: 'Verificar se há ópera nesta noite (espetacular mas demora)' },
-    ],
+    ingressos: [],
     alertas: [
-      'PENDENTE: comprar trem VCE→VRN e VRN→MIL',
-      'PENDENTE: confirmar voo MIL→LIS para esta noite (18/abr)',
-      'LIN (Linate) = sair hotel 17:30 | MXP (Malpensa) = sair hotel 17:00 — confirmar aeroporto antes de reservar hotel em Milão',
-      'Guardar bagagem na estação de Milão (Deposito Bagagli)',
-      'Calcular tempo para o aeroporto — Malpensa ~50 min de trem (Malpensa Express)',
+      'Voo confirmado: TAP TP827 · MXP→LIS · 20:00→22:00 · Ref YEE3HH · €352,17',
+      'Aeroporto: MALPENSA (MXP) — não Linate',
+      'Check-in online TAP: abre 17/abr às 08:00 — fazer no dia anterior',
+      'PENDENTE: comprar trem VCE→MIL (~13:30) — Italo ou Trenitalia',
+      'Malpensa Express: Milano Cadorna → MXP (~50 min, €13) · saída ~16:15',
+      'Milano Centrale → Cadorna: Metro M2 (~10 min) ou a pé (~20 min)',
     ],
     dicas: [
-      'Verona: centro histórico compacto, 2–3h suficientes para o essencial',
-      'Milão: Duomo + Galeria vale a parada rápida',
-      'Malpensa Express: Cadorna → MXP (~50 min, €13)',
-      'Linate (LIN): mais central mas pode ter voos para Lisboa — confirmar aeroporto',
+      'Trem VCE→MIL: comprar com antecedência (Italo ou Trenitalia ~€15-30)',
+      'Malpensa Express: sai de Milano Cadorna (não Centrale) — calcular traslado',
+      'Alternativa: ônibus Malpensa Shuttle de Milano Centrale (~€9, 1h) — menos flexível',
+      'Chegada LIS às 22:00 — Uber/táxi até Amora ~30 min (não tem metro tarde)',
     ],
     planoB: [
-      { situacao: 'Se o tempo em Verona se estender', alternativa: 'Pular Milão e ir direto ao aeroporto — calcular folga' },
-      { situacao: 'Se o aeroporto for MXP (Malpensa)', alternativa: 'Sair do hotel às 17:00 — Malpensa Express +50 min até o aeroporto' },
-      { situacao: 'Se o voo atrasar muito', alternativa: 'Confirmar reserva hotel Lisboa — pode chegar de madrugada' },
+      { situacao: 'Se o trem VCE→MIL atrasar', alternativa: 'Pegar trem mais cedo (saída ~12:00) para ter folga até o voo das 20:00' },
+      { situacao: 'Se perder o Malpensa Express', alternativa: 'Ônibus Malpensa Shuttle de Centrale ou táxi (~€90) direto para MXP' },
     ],
-    restaurantes: [
-      { nome: 'Osteria del Duca (Verona)', tipo: 'Veronese tradicional', preco: '€€', nota: 'Perto da Casa de Julieta, pasta fresca excelente', endereco: 'Vicolo Crocioni 2, Verona', reserva: false },
-    ],
+    restaurantes: [],
     transporte: {
-      descricao: 'Trens + Malpensa Express',
+      descricao: 'Trem VCE→MIL + Malpensa Express',
       opcoes: [
-        'Trem: Venezia → Verona (~€10–15, 1h)',
-        'Trem: Verona → Milano Centrale (~€10–20, 1h30)',
+        'Trem: Venezia SL → Milano Centrale (~2h30, ~€15–30 — Italo ou Trenitalia)',
         'Malpensa Express: Milano Cadorna → MXP (~€13, 50 min)',
         'Ônibus Malpensa Shuttle: Milano Centrale → MXP (~€9, 1h)',
       ],
     },
-    lat: 45.4654, lng: 9.1859, zoom: 13,
+    lat: 45.6306, lng: 8.7231, zoom: 10,
     pontos: [
-      { nome: 'Arena di Verona', lat: 45.4388, lng: 10.9942, tipo: 'atracao' },
-      { nome: 'Casa de Julieta (Verona)', lat: 45.4421, lng: 10.9988, tipo: 'atracao' },
-      { nome: 'Duomo di Milano', lat: 45.4654, lng: 9.1859, tipo: 'atracao' },
-      { nome: 'Galleria V. Emanuele II', lat: 45.4659, lng: 9.1894, tipo: 'atracao' },
-      { nome: 'Milano Centrale (estação)', lat: 45.4855, lng: 9.2057, tipo: 'metro' },
-      { nome: 'Hotel Milão — zona Centrale/Brera (a confirmar)', lat: 45.4750, lng: 9.1900, tipo: 'hotel' },
+      { nome: 'Venezia Santa Lucia (partida)', lat: 45.4413, lng: 12.3211, tipo: 'metro' },
+      { nome: 'Milano Centrale (chegada trem)', lat: 45.4855, lng: 9.2057, tipo: 'metro' },
+      { nome: 'Milano Cadorna (Malpensa Express)', lat: 45.4663, lng: 9.1756, tipo: 'metro' },
+      { nome: 'Aeroporto Malpensa (MXP) ✈ 20:00', lat: 45.6306, lng: 8.7231, tipo: 'metro' },
     ],
   },
 
@@ -795,13 +802,13 @@ const DIAS = [
 
     hotel: { nome: 'Casa da Vitória — Amora (irmã)', checkin: false, checkout: true },
 
-    resumo: 'Último dia. Saída cedo de Amora, aeroporto e voo LIS→Origem às 11:00. Fim da aventura europeia!',
+    resumo: 'Último dia. Saída cedo de Amora, aeroporto e voo LIS→BEL às 11:00 (TAP TP51). Chegada Belém às 15:30. Fim da aventura europeia!',
     atividades: [
-      { hora: '07:00', descricao: 'Café da manhã no hotel', tipo: 'refeicao' },
-      { hora: '08:00', descricao: 'Checkout hotel', tipo: 'hotel' },
+      { hora: '07:00', descricao: 'Café da manhã na casa da Vitória', tipo: 'refeicao' },
       { hora: '08:00', descricao: 'Traslado Casa Vitória (Amora) → Aeroporto LIS (Uber ~30 min)', tipo: 'transporte' },
-      { hora: '09:00', descricao: 'Check-in aeroporto + despacho de bagagens', tipo: 'transporte' },
-      { hora: '11:00', descricao: 'Voo LIS → Origem (partida)', tipo: 'transporte' },
+      { hora: '09:00', descricao: 'Check-in aeroporto + despacho de bagagens (check-in online abre 20/abr 23:00)', tipo: 'transporte' },
+      { hora: '11:00', descricao: 'Voo LIS→BEL — TAP TP51 (direto, 8h30) · Ref YAJZAW', tipo: 'transporte' },
+      { hora: '15:30', descricao: 'Chegada Belém (BEL) — fim da aventura europeia!', tipo: 'transporte' },
     ],
     dresscode: {
       geral:   'Confortável para viagem longa de avião',
@@ -809,9 +816,10 @@ const DIAS = [
     },
     ingressos: [],
     alertas: [
-      'PENDENTE: confirmar voo LIS→Origem (20/abr às 11:00)',
-      'Sair de Amora às 08h00 — Uber/táxi até LIS ~30 min (sem metrô direto)',
-      'Aeroporto LIS: 1h30 de antecedência para voos internacionais',
+      'Voo confirmado: TAP TP51 · LIS→BEL · 11:00→15:30 · Ref YAJZAW',
+      'Sair de Amora às 08:00 — Uber/táxi até LIS ~30 min (sem metrô direto)',
+      'Check-in online TAP: abre 18/abr às 23:00 · fazer antes de dormir',
+      'Aeroporto LIS: 2h de antecedência para voos internacionais',
       'Duty-free: última chance para compras em euros',
     ],
     dicas: [
@@ -1272,7 +1280,7 @@ const FINANCEIRO = {
 
   // Despesas pré-viagem confirmadas
   jaPagei: [
-    { descricao: 'Voo LIS→MAD TAP TP1010 (3 adultos)',             data: '—',         valor_eur: 270.88, valor_brl: 1644, cartao: 'Mastercard *0330', ref: 'YDYXDH',      status: 'PAGO'    },
+    { descricao: 'Voo LIS→MAD TAP TP1010 (3 adultos)',             data: '—',         valor_eur: 275.88, valor_brl: 1644, cartao: 'Mastercard *0330', ref: 'YDYXDH',      status: 'PAGO'    },
     { descricao: 'Hostal Fuentesol Madrid — Quarto Triplo (3n)',     data: 'no check-in',valor_eur: 497.00, valor_brl: 3009, cartao: 'Booking.com',      ref: '5411031678', status: 'PENDENTE'},
     { descricao: 'Hotel Roma Beauty Palace (3 noites)',             data: '—',         valor_eur: 375.30, valor_brl: 2272, cartao: 'Booking.com',      ref: '6549088429', status: 'PAGO'    },
     { descricao: 'Taxa municipal Roma (pagar na propriedade)',      data: '12–15/abr', valor_eur:  45.00, valor_brl:  273, cartao: 'Dinheiro/cartão',  ref: '—',          status: 'PENDENTE'},
@@ -1308,7 +1316,7 @@ const FINANCEIRO = {
 
   // Todas as reservas (pagas + pendentes) para tabela de status
   todasReservas: [
-    { tipo: 'Voo',       item: 'TAP TP1010 LIS → MAD',              data: '09/abr 07:45', valor: '€270,88 (3p)',     status: 'PAGO',    codigo: 'YDYXDH',    obs: 'Mala porão + Fast Track. Mastercard *0330'         },
+    { tipo: 'Voo',       item: 'TAP TP1010 LIS → MAD',              data: '09/abr 07:45', valor: '€275,88 (3p)',     status: 'PAGO',    codigo: 'YDYXDH',    obs: 'Mala porão + Fast Track. Mastercard *0330'         },
     { tipo: 'Voo',       item: 'MAD → FCO (manhã)',                  data: '12/abr',       valor: '—',               status: 'PENDENTE',codigo: '—',         obs: 'Ryanair/Vueling/Iberia — Google Flights'           },
     { tipo: 'Voo',       item: 'MIL → LIS (noite >19:00)',           data: '18/abr',       valor: '—',               status: 'PENDENTE',codigo: '—',         obs: 'Confirmar LIN vs MXP — Ryanair/easyJet/TAP'        },
     { tipo: 'Voo',       item: 'LIS → Origem',                       data: '20/abr 11:00', valor: '—',               status: 'PENDENTE',codigo: '—',         obs: 'Sair hotel 08:00'                                  },
@@ -1338,7 +1346,7 @@ const FINANCEIRO = {
     vooLisMad: {
       companhia: 'TAP', voo: 'TP1010',
       data: '09/abr', horario: '07:45 LIS → 10:05 MAD (1h20)',
-      ref: 'YDYXDH', valor_eur: 270.88, cartao: 'Mastercard *0330',
+      ref: 'YDYXDH', valor_eur: 275.88, cartao: 'Mastercard *0330',
       inclui: 'Mala porão + Fast Track',
     },
     madrid: {
@@ -1380,11 +1388,12 @@ const CHECKLISTS = {
       ],
     },
     {
-      secao: 'SEGURO VIAGEM',
+      secao: 'SEGURO VIAGEM — Ciclic 250 VIP · CONFIRMADO',
       items: [
-        { item: 'Contratar seguro Schengen com cobertura médica + atraso/cancelamento', prazo: 'Antes de 08/abr — obrigatório UE', resp: 'Todos' },
-        { item: 'Número da apólice salvo offline (celular + impresso)',   prazo: 'Após contratar',                             resp: 'Todos' },
-        { item: 'Telefone de emergência da seguradora anotado',           prazo: 'Após contratar',                             resp: 'Todos' },
+        { item: 'PDF apólice offline — Maria Dulcilene · apólice 716922801003544462 · R$102,96',  prazo: 'Salvar celular + nuvem antes de embarcar', resp: 'Maria' },
+        { item: 'PDF apólice offline — Maiana · apólice 716922801003544463 · R$84,83',            prazo: 'Salvar celular + nuvem antes de embarcar', resp: 'Maiana' },
+        { item: 'PDF apólice offline — Matheus · apólice 716922801003544464 · R$84,83',           prazo: 'Salvar celular + nuvem antes de embarcar', resp: 'Matheus' },
+        { item: 'Central de emergência 24h salva no celular: WhatsApp +55 11 5039-9095 (Ciclic/Generali)', prazo: 'Salvar contato antes de embarcar', resp: 'Todos' },
       ],
     },
     {
@@ -1413,6 +1422,61 @@ const CHECKLISTS = {
         { item: 'Separar EUR 45 em dinheiro/cartão para taxa municipal',  prazo: 'Na chegada (12/abr) — paga na propriedade',  resp: 'Todos' },
         { item: 'Confirmação Booking 6549088429 e PIN 4156 salvos offline',prazo: 'Antes de embarcar',                         resp: 'Todos' },
         { item: 'Planejar chegada antes das 23:30 (sobretaxa EUR 30 após)',prazo: 'Dia 12/abr',                                 resp: 'Todos' },
+      ],
+    },
+    {
+      secao: 'COMUNICAR HORÁRIO DE CHEGADA — hospedagens confirmadas',
+      bg: 'LARANJA',
+      items: [
+        { item: 'Fuentesol Madrid — informar chegada ~11:00 (voo TP1010 aterra MAD 10:05 + metro Barajas→Sol ~35 min) · pagar €497 no balcão · check-in a partir 12:30', prazo: 'Enviar até 08/abr via Booking.com mensagem → #5411031678', resp: 'Todos' },
+        { item: 'Beauty Palace Roma — informar chegada ~11:00 (voo UX1043 aterra FCO 09:30 + Leonardo Express→Termini ~32 min + taxi/walk)',                            prazo: 'Enviar 2 dias antes (10/abr) via Booking.com → #6549088429', resp: 'Todos' },
+        { item: 'B&B Dante Alighieri Florença — check-in 14:00–21:00 · confirmar hora exata após comprar trem Roma→Florença (15/abr)',                                 prazo: 'Enviar 2 dias antes (13/abr) via Booking.com → #5785284108', resp: 'Todos' },
+        { item: 'Il giardino di Anna Veneza — check-in 15:00–23:00 · chegada estimada ~19:00–21:00 (Uffizi 10:00 + trem Florença→Veneza noite 16/abr)',                prazo: 'Enviar 2 dias antes (14/abr) via Booking.com → #6553218442', resp: 'Todos' },
+      ],
+    },
+    {
+      secao: 'VOOS CONFIRMADOS — boarding pass offline (D-1 de cada voo)',
+      items: [
+        { item: 'TAP TP48 · 07/abr 23:55 BEL→LIS 08/abr 11:45 · Ref YAJZAW · 3 passageiros · check-in online tap.pt abre D-1 (06/abr)',         prazo: 'Boarding pass: 06/abr', resp: 'Todos' },
+        { item: 'TAP TP1010 · 09/abr 07:45 LIS→MAD 10:05 · Ref YDYXDH · 3 passageiros · check-in online tap.pt abre 07/abr 19:45',             prazo: 'Boarding pass: 07/abr 19:45', resp: 'Todos' },
+        { item: 'Air Europa UX1043 · 12/abr 07:05 MAD→FCO 09:30 · Ref 8KO82L · PIN 2648 · check-in online aireuropa.com abre D-1 (11/abr)',    prazo: 'Boarding pass: 11/abr', resp: 'Todos' },
+        { item: 'TAP TP827 · 18/abr 20:00 MXP→LIS 22:00 · Ref YEE3HH · 3 passageiros · check-in online tap.pt abre 17/abr 08:00',             prazo: 'Boarding pass: 17/abr 08:00', resp: 'Todos' },
+        { item: 'TAP TP51 · 20/abr 11:00 LIS→BEL 15:30 · Ref YAJZAW · (mesmo booking TP48) · check-in online tap.pt abre D-1 (19/abr)',        prazo: 'Boarding pass: 19/abr', resp: 'Todos' },
+      ],
+    },
+    {
+      secao: 'HOSPEDAGENS CONFIRMADAS — confirmações offline + PINs',
+      items: [
+        { item: 'Lisboa 1ª noite (08/abr) — Casa da irmã · Praça António José de Almeida 2, 1 Dto, CP 2845-343 Amora · saída ~05:30 dia 09/abr', prazo: 'Salvar endereço offline', resp: 'Todos' },
+        { item: 'Madrid (09–12/abr) — Hostal Fuentesol · Victoria 2, Sol · Booking #5411031678 · PIN 1204 · €497 pagar no check-in · saída ~06:00 dia 12/abr', prazo: 'Salvar offline antes de embarcar', resp: 'Todos' },
+        { item: 'Roma (12–15/abr) — Beauty Palace · Booking #6549088429 · PIN 4156 · €375,30 + €45 taxa municipal pagar no hotel',              prazo: 'Salvar offline antes de embarcar', resp: 'Todos' },
+        { item: 'Florença (15–16/abr) — B&B Dante Alighieri · Piazza della Repubblica 3 · Booking #5785284108 · PIN 4246 · check-in 14:00–21:00 · check-out 08:00–11:00', prazo: 'Salvar offline antes de embarcar', resp: 'Todos' },
+        { item: 'Veneza (16–18/abr) — Il giardino di Anna · Calle de la Misericordia 386, Cannaregio · Booking #6553218442 · PIN 6321 · check-in 15:00–23:00 · check-out 08:00–10:00', prazo: 'Salvar offline antes de embarcar', resp: 'Todos' },
+      ],
+    },
+    {
+      secao: 'EMERGÊNCIA — seguro Ciclic/Generali (instruções de uso)',
+      bg: 'VERMELHO',
+      items: [
+        { item: '📞 CENTRAL 24H: WhatsApp +55 11 5039-9095 (Ciclic/Generali) — acionar ANTES de qualquer procedimento médico', prazo: 'Salvar contato agora no celular de todos', resp: 'Todos' },
+        { item: 'Apólices: Maria 716922801003544462 · Maiana 716922801003544463 · Matheus 716922801003544464 — informar ao acionar', prazo: 'Salvar offline + impresso', resp: 'Todos' },
+        { item: 'EMERGÊNCIA MÉDICA: ligar +55 11 5039-9095 → informar apólice → aguardar autorização → ir ao hospital indicado → guardar TODOS os recibos', prazo: 'Não pagar nada sem autorização prévia da central', resp: 'Todos' },
+        { item: 'PERDA/ROUBO DE BAGAGEM: registrar boletim (PIR) na companhia aérea em até 4h → acionar seguro em até 24h → guardar todos os documentos do BO', prazo: 'Acionar em até 24h do ocorrido', resp: 'Todos' },
+        { item: 'CANCELAMENTO/ATRASO DE VOO: guardar comprovante da cia aérea + recibos de despesas extras (hotel, refeição) → acionar seguro em até 48h', prazo: 'Acionar em até 48h', resp: 'Todos' },
+        { item: 'ROUBO/EXTRAVIO DOCUMENTOS: registrar BO na polícia local → acionar consulado/embaixada → acionar seguro com o BO em mãos', prazo: 'Imediatamente após o ocorrido', resp: 'Todos' },
+        { item: 'Coberturas: USD 250.000 médico · USD 2.200 bagagem · USD 300 atraso voo · USD 30.000 regresso sanitário · USD 30.000 traslado médico', prazo: 'Conhecer antes de viajar', resp: 'Todos' },
+        { item: 'Consulados de emergência: Portugal +351 21 392 4000 · Espanha +34 91 431 4300 · Itália +39 06 854 1261 (Brasília/Roma)', prazo: 'Salvar offline', resp: 'Todos' },
+        { item: 'Número de emergência único Europa: 112 (polícia, bombeiros, ambulância — todos os países da viagem)', prazo: 'Memorizar antes de embarcar', resp: 'Todos' },
+      ],
+    },
+    {
+      secao: 'CONTATOS DAS EMPRESAS — salvar offline antes de embarcar',
+      items: [
+        { item: 'TAP Air Portugal — tap.pt | WhatsApp +351 912 700 700 | Refs: YAJZAW (BEL↔LIS) · YDYXDH (LIS→MAD) · YEE3HH (MXP→LIS)',                            prazo: 'Salvar contato antes de embarcar', resp: 'Todos' },
+        { item: 'Air Europa — aireuropa.com | +34 902 401 501 | WhatsApp +34 647 350 035 | Ref 8KO82L · PIN 2648 (MAD→FCO 12/abr)',                                 prazo: 'Salvar contato antes de embarcar', resp: 'Todos' },
+        { item: 'Booking.com — booking.com/mypage | #5411031678 PIN 1204 (Madrid) · #6549088429 PIN 4156 (Roma) · #5785284108 PIN 4246 (Florença) · #6553218442 PIN 6321 (Veneza)', prazo: 'Salvar antes de embarcar', resp: 'Todos' },
+        { item: 'Civitatis — civitatis.com | WhatsApp +34 666 563 230 | Refs: A37333584 (free noturno) · A37333585 (Vaticano) · A37333587 (Coliseu) · A37333589 (igrejas) · A37377455 (Uffizi)', prazo: 'Salvar contato antes de embarcar', resp: 'Todos' },
+        { item: 'Seguro Ciclic/Generali — WhatsApp +55 11 5039-9095 (24h) | Apólices: 716922801003544462 (Maria) · 716922801003544463 (Maiana) · 716922801003544464 (Matheus)', prazo: 'Salvar contato antes de embarcar', resp: 'Todos' },
       ],
     },
     {
@@ -1567,6 +1631,17 @@ const CHECKLISTS = {
 
   // ── ABA 4: Pré-Viagem ──────────────────────────────────────────────────────
   preViagem: [
+    {
+      secao: 'SELEÇÃO DE POLTRONAS — voos confirmados',
+      bg: 'AZUL',
+      items: [
+        { item: 'TAP TP48 · 07/abr 23:55 BEL→LIS · Ref YAJZAW · 3 poltronas juntas', quando: 'tap.pt → Minhas Viagens → Ref YAJZAW · check-in online abre 06/abr (D-1)', obs: 'Voo noturno 7h50 — preferir janela + corredor' },
+        { item: 'TAP TP1010 · 09/abr 07:45 LIS→MAD · Ref YDYXDH · 3 poltronas juntas', quando: 'tap.pt → Minhas Viagens → Ref YDYXDH · check-in online abre 07/abr 19:45', obs: 'Fast Track incluído — usar fila prioritária no embarque' },
+        { item: 'Air Europa UX1043 · 12/abr 07:05 MAD→FCO · Ref 8KO82L PIN 2648 · 3 poltronas juntas', quando: 'aireuropa.com → Gestão de Reserva → Ref 8KO82L · PIN 2648 · check-in online abre 11/abr (D-1)', obs: 'Seleção pode ter custo adicional — verificar na hora do check-in' },
+        { item: 'TAP TP827 · 18/abr 20:00 MXP→LIS · Ref YEE3HH · 3 poltronas juntas', quando: 'tap.pt → Minhas Viagens → Ref YEE3HH · check-in online abre 17/abr 08:00', obs: 'Voo noturno 3h — preferir fileiras do meio para dormir' },
+        { item: 'TAP TP51 · 20/abr 11:00 LIS→BEL · Ref YAJZAW (mesmo booking TP48) · 3 poltronas juntas', quando: 'tap.pt → Minhas Viagens → Ref YAJZAW · check-in online abre 19/abr (D-1)', obs: 'Já pode aparecer junto com TP48 no mesmo booking' },
+      ],
+    },
     {
       secao: 'APPS — baixar e configurar',
       items: [
