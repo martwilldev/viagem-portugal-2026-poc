@@ -18,12 +18,20 @@ Secoes:
  14. Clima por Cidade
 """
 
+import sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from parse_data import load_diario
+
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor, Inches
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
+
+_data = load_diario(('DIAS', 'FINANCEIRO'))
+_dias = {d['dia']: d for d in _data['DIAS']}
+_fin  = _data['FINANCEIRO']
 
 doc = Document()
 
@@ -229,20 +237,19 @@ para("Lisboa → Madrid → Roma → Florença → Veneza → Verona → Milão 
 heading("1. LINHA DO TEMPO", level=1)
 
 TEMPO = [
-    # dia, data, diasem, cidade, pais, pernoite, objetivo, eur, brl, bg
-    (1,  "08/abr/26","Qua","Lisboa",                 "Portugal",  "Lisboa",   "Ajuste fuso — passeio leve Baixa/Alfama",              120,  728,  "DEEAF1"),
-    (2,  "09/abr/26","Qui","Lisboa → Madrid",         "PT / ES",   "Madrid",   "Voo TAP TP1010 07:45 (YDYXDH) + check-in",            160,  971,  "FCE4D6"),
-    (3,  "10/abr/26","Sex","Madrid",                  "Espanha",   "Madrid",   "Palácio Real + Prado + Flamenco Cardamomo 21h",        280, 1700,  "FCE4D6"),
-    (4,  "11/abr/26","Sáb","Madrid",                  "Espanha",   "Madrid",   "Retiro + Reina Sofia + Debod (pôr do sol)",            140,  850,  "FCE4D6"),
-    (5,  "12/abr/26","Dom","Madrid → Roma",            "ES / IT",   "Roma",     "Voo MAD–FCO + Trastevere",                            210, 1275,  "FCE4D6"),
-    (6,  "13/abr/26","Seg","Roma",                    "Itália",    "Roma",     "Coliseu + Foro Romano guiado (Civitatis)",             300, 1821,  "FCE4D6"),
-    (7,  "14/abr/26","Ter","Roma",                    "Itália",    "Roma",     "Vaticano + Sistina guiado (Civitatis)",                310, 1882,  "FCE4D6"),
-    (8,  "15/abr/26","Qua","Roma → Florença",         "Itália",    "Florença", "Trem AV + Duomo exterior + Oltrarno",                  190, 1153,  "E2EFDA"),
-    (9,  "16/abr/26","Qui","Florença",                "Itália",    "Florença", "Uffizi + Accademia + Piazzale Michelangelo",           230, 1396,  "E2EFDA"),
-    (10, "17/abr/26","Sex","Florença→Veneza→Verona→Milão","Itália","Milão",  "San Marco + 3 trens + parada Verona",                  400, 2428,  "D6E4F0"),
-    (11, "18/abr/26","Sáb","Milão → Lisboa",          "IT / PT",   "Lisboa",   "Free tour + Duomo rooftop + voo noturno MIL–LIS",      315, 1912,  "EDEDED"),
-    (12, "19/abr/26","Dom","Lisboa",                  "Portugal",  "Lisboa",   "Belém + Alfama + fado leve",                          170, 1032,  "DEEAF1"),
-    (13, "20/abr/26","Seg","Lisboa (saída 11:00)",    "Portugal",  "—",        "Voo retorno",                                          35,  212,  "F2F2F2"),
+    (
+        i + 1,
+        od['data'] + '/26',
+        _dias[i + 1]['diaSemana'][:3],
+        od['cidade'],
+        od['pais'],
+        od['pernoite'],
+        od['ancoras'],
+        od['eur_est'],
+        od['brl_est'],
+        od['bg'],
+    )
+    for i, od in enumerate(_fin['orcamentoDiario'])
 ]
 
 t = make_table(8,
@@ -284,30 +291,8 @@ para("Verde = confirmado/pago · Amarelo = pendente · Cinza = informativo",
      italic=True, color=CINZA, size=9, sa=6)
 
 RESERVAS = [
-    # tipo, item, data, valor, status, codigo, obs
-    ("Voo",        "TAP TP1010 LIS → MAD",                "09/abr 07:45","€270,88 (3p)","PAGO",    "YDYXDH",      "Mala porão + Fast Track. Mastercard *0330"),
-    ("Voo",        "MAD → FCO (manha)",                   "12/abr",      "—",           "PENDENTE","—",            "Ryanair/Vueling/Iberia — Google Flights"),
-    ("Voo",        "MIL → LIS (noite >19:00)",            "18/abr",      "—",           "PENDENTE","—",            "Confirmar LIN vs MXP — Ryanair/easyJet/TAP"),
-    ("Voo",        "LIS → Origem",                        "20/abr 11:00","—",           "PENDENTE","—",            "Sair hotel 08:00"),
-    ("Trem AV",    "Roma Termini → Firenze SMN",          "15/abr ~08:30","—",          "PENDENTE","—",            "Trenitalia/Italo — comprar 30+ dias antes"),
-    ("Trem AV",    "Firenze SMN → Venezia S. Lucia",      "17/abr 06:30","—",           "PENDENTE","—",            "Assento reservado; saída hotel 06:15"),
-    ("Trem",       "Venezia S. Lucia → Verona P. Nuova",  "17/abr ~15:00","—",          "PENDENTE","—",            "Validar bilhete; conferir plataforma"),
-    ("Trem AV",    "Verona P. Nuova → Milano Centrale",   "17/abr ~18:00","—",          "PENDENTE","—",            "Chegar 20 min antes; locker VRN para malas"),
-    ("Hospedagem", "Madrid Numancia — 3 noites",          "09–12/abr",   "€394 / R$2.390","PAGO", "5982852411",   "PIN 6166 | Caucao €250 no check-in"),
-    ("Hospedagem", "Roma Beauty Palace — 3 noites",       "12–15/abr",   "€375,30+€45 taxa","PAGO","6549088429",  "PIN 4156 | Chegar ANTES 23:30!"),
-    ("Hospedagem", "Lisboa 1ª noite (zona Saldanha)",     "08/abr",      "—",           "PENDENTE","—",            "Metro direto ao aeroporto"),
-    ("Hospedagem", "Florença 2 noites (zona SMN)",        "15–17/abr",   "—",           "PENDENTE","—",            "Check-out 05:45 dia 17"),
-    ("Hospedagem", "Milão 1 noite (zona Centrale)",       "17–18/abr",   "—",           "PENDENTE","—",            "Locker hotel para malas dia 18"),
-    ("Hospedagem", "Lisboa 2ª estadia 2 noites",          "18–20/abr",   "—",           "PENDENTE","—",            "Check-out 08:00 dia 20"),
-    ("Ingresso",   "Palácio Real Madrid",                 "10/abr 09:00","€45 (3p)",   "PENDENTE","—",            "patrimonionacional.es"),
-    ("Ingresso",   "Museu do Prado",                      "10/abr 16:00","€45 (3p)",   "PENDENTE","—",            "museodelprado.es"),
-    ("Ingresso",   "Flamenco Cardamomo (combo tapas)",    "10/abr 21:00","€195 (3p)",  "PENDENTE","—",            "civitatis.com — esgota rapido!"),
-    ("Ingresso",   "Museu Reina Sofia (Guernica)",        "11/abr 11:00","€36 (3p)",   "PENDENTE","—",            "museoreinasofia.es"),
-    ("Ingresso",   "Coliseu+Foro+Palatino (guiado)",      "13/abr 09:00","€174 (3p)",  "PENDENTE","—",            "civitatis.com — URGENTE, vagas limitadas"),
-    ("Ingresso",   "Museus Vaticanos+Sistina (guiado)",   "14/abr 08:30","€174 (3p)",  "PENDENTE","—",            "civitatis.com — URGENTE, slot cedo esgota"),
-    ("Ingresso",   "Uffizi (ingresso simples)",           "16/abr 09:00","€75 (3p)",   "PENDENTE","—",            "uffizi.it/biglietti"),
-    ("Ingresso",   "Accademia / David (ingresso simples)","16/abr 14:00","€51 (3p)",   "PENDENTE","—",            "galleriaaccademiafirenze.it"),
-    ("Ingresso",   "Duomo Milão + rooftop",               "18/abr 12:00","€45 (3p)",   "PENDENTE","—",            "duomomilano.it"),
+    (r['tipo'], r['item'], r['data'], r['valor'], r['status'], r['codigo'], r['obs'])
+    for r in _fin['todasReservas']
 ]
 
 BG_PAGO     = "E2EFDA"

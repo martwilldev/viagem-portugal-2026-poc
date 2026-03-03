@@ -8,7 +8,13 @@ Secoes:
   5. Emergencias e contatos
   6. Apps essenciais
   7. Checklist de manha (levar todo dia)
+
+Dados de reservas lidos de diario/data.js via parse_data.load_diario().
 """
+
+import sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from parse_data import load_diario
 
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
@@ -16,6 +22,13 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_ALIGN_VERTICAL
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
+
+# ── Carregar dados de diario/data.js ─────────────────────────────────────────
+_fin  = load_diario(('FINANCEIRO',))['FINANCEIRO']
+_res  = _fin['reservasConfirmadas']
+_voo  = _res['vooLisMad']
+_mad  = _res['madrid']
+_rom  = _res['roma']
 
 doc = Document()
 
@@ -198,11 +211,11 @@ add_para(doc, "Use este documento offline como referencia rapida. "
 # ══════════════════════════════════════════════════════════════════════════════
 add_heading(doc, "1. VOO CONFIRMADO", level=1)
 
-add_heading(doc, "TAP TP1010 — Lisboa → Madrid (09/abr)", level=2, color=VERDE)
-add_kv(doc, "Referencia (PNR)", "YDYXDH", color_v=VERDE, bold_v=True)
-add_kv(doc, "Horario",          "07:45 LIS → 10:05 MAD (1h20)")
-add_kv(doc, "Incluido",         "Mala porao + Fast Track")
-add_kv(doc, "Pagamento",        "Mastercard *0330 — EUR 270,88 (3 adultos)")
+add_heading(doc, f"{_voo['companhia']} {_voo['voo']} — Lisboa → Madrid ({_voo['data']})", level=2, color=VERDE)
+add_kv(doc, "Referencia (PNR)", _voo['ref'],    color_v=VERDE, bold_v=True)
+add_kv(doc, "Horario",          _voo['horario'])
+add_kv(doc, "Incluido",         _voo['inclui'])
+add_kv(doc, "Pagamento",        f"{_voo['cartao']} — EUR {_voo['valor_eur']:.2f} (3 adultos)")
 add_kv(doc, "Check-in online",  "D-1 do voo — salvar boarding pass no Apple/Google Wallet")
 add_alerta(doc, "Sair do hotel 05:30 de taxi/VTC — metro so abre 06:30, nao da tempo!")
 add_alerta(doc, "Fast Track ja incluso — usar fila dedicada no embarque")
@@ -216,15 +229,15 @@ add_divider(doc)
 add_heading(doc, "2. HOSPEDAGEM CONFIRMADA", level=1)
 
 # Madrid
-add_heading(doc, "Madrid — Numancia Apartamento (09/abr a 12/abr)", level=2, color=LARANJA)
-add_kv(doc, "Nome",         "Madrid Numancia - Apartamento de 1 dormitorio")
-add_kv(doc, "Endereco",     "2 Calle de Pico de la Pena Golosa, Ponte de Vallecas, 28038 Madri")
-add_kv(doc, "Booking #",    "5982852411", color_v=AZUL, bold_v=True)
-add_kv(doc, "PIN acesso",   "6166",       color_v=AZUL, bold_v=True)
-add_kv(doc, "Check-in",     "qui 09/abr — 15:00 a 00:00 (webapp + caucao no cartao)")
-add_kv(doc, "Check-out",    "dom 12/abr — ate 11:00 (sair as 06:00 para voo MAD-FCO)")
-add_kv(doc, "Telefone",     "+34 910 42 02 00")
-add_kv(doc, "Preco total",  "EUR 394 / R$ 2.390 (3 noites, ja pago)")
+add_heading(doc, f"Madrid — Numancia Apartamento (09/abr a 12/abr)", level=2, color=LARANJA)
+add_kv(doc, "Nome",         _mad['nome'])
+add_kv(doc, "Endereco",     _mad['endereco'])
+add_kv(doc, "Booking #",    _mad['booking'],  color_v=AZUL, bold_v=True)
+add_kv(doc, "PIN acesso",   _mad['pin'],      color_v=AZUL, bold_v=True)
+add_kv(doc, "Check-in",     _mad['checkin'])
+add_kv(doc, "Check-out",    _mad['checkout'])
+add_kv(doc, "Telefone",     _mad['telefone'])
+add_kv(doc, "Preco total",  _mad['preco'])
 
 add_para(doc, space_before=4)
 add_alerta(doc, "CAUCAO EUR 250 cobrada no cartao de credito NA CHEGADA — devolvida em 14 dias apos check-out")
@@ -254,14 +267,14 @@ add_divider(doc)
 
 # Roma
 add_heading(doc, "Roma — Hotel Beauty Palace (12/abr a 15/abr)", level=2, color=VERDE)
-add_kv(doc, "Nome",         "Hotel Beauty Palace - Vertex Group")
-add_kv(doc, "Endereco",     "Via Principe Amedeo 79, Estacao Termini, 00185 Roma")
-add_kv(doc, "Booking #",    "6549088429", color_v=AZUL, bold_v=True)
-add_kv(doc, "PIN",          "4156",       color_v=AZUL, bold_v=True)
-add_kv(doc, "Check-in",     "dom 12/abr — 14:00 a 23:30 (CHEGAR ANTES DAS 23:30!)")
-add_kv(doc, "Check-out",    "qua 15/abr — 05:00 a 10:00 (sair 08:00 para trem AV 08:30)")
-add_kv(doc, "Telefone",     "+39 329 222 4441")
-add_kv(doc, "Preco",        "EUR 375,30 pago + EUR 45 taxa municipal na propriedade = EUR 420,30 total")
+add_kv(doc, "Nome",         _rom['nome'])
+add_kv(doc, "Endereco",     _rom['endereco'])
+add_kv(doc, "Booking #",    _rom['booking'],  color_v=AZUL, bold_v=True)
+add_kv(doc, "PIN",          _rom['pin'],      color_v=AZUL, bold_v=True)
+add_kv(doc, "Check-in",     _rom['checkin'])
+add_kv(doc, "Check-out",    _rom['checkout'])
+add_kv(doc, "Telefone",     _rom['telefone'])
+add_kv(doc, "Preco",        _rom['preco'])
 
 add_para(doc, space_before=4)
 add_alerta(doc, "CHEGAR ANTES DAS 23:30 — sobretaxa de EUR 30 apos esse horario!")

@@ -1,0 +1,1027 @@
+/* ============================================================
+   style.css — Diário de Bordo: Europa Abril 2026
+   Baseado no style.css do hospedagem/ (mesmas variáveis e layout)
+   ============================================================ */
+
+:root {
+  --primary:       #1e88e5;
+  --primary-dark:  #1565c0;
+  --success:       #43a047;
+  --success-bg:    #e8f5e9;
+  --warning:       #fb8c00;
+  --warning-bg:    #fff3e0;
+  --danger:        #e53935;
+  --danger-bg:     #ffebee;
+  --bg:            #f0f4f8;
+  --surface:       #ffffff;
+  --surface2:      #f5f7fa;
+  --border:        #dde3ea;
+  --text:          #1a202c;
+  --muted:         #718096;
+  --shadow-sm:     0 1px 4px rgba(0,0,0,0.08);
+  --shadow:        0 2px 10px rgba(0,0,0,0.10);
+  --shadow-lg:     0 8px 30px rgba(0,0,0,0.15);
+  --radius:        8px;
+  --radius-sm:     5px;
+
+  /* Cores por cidade */
+  --cor-lisboa:  #e67e22;
+  --cor-madrid:  #c0392b;
+  --cor-roma:    #8e44ad;
+  --cor-florenca:#27ae60;
+  --cor-veneza:  #2980b9;
+  --cor-milao:   #16a085;
+}
+
+/* RESET */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 15px;
+}
+ul { padding-left: 20px; }
+li { margin-bottom: 3px; }
+h3 { font-size: 1.1rem; margin-bottom: 12px; }
+h4 { font-size: 0.95rem; margin: 14px 0 6px; }
+h5 { font-size: 0.85rem; margin: 10px 0 4px; color: var(--muted); }
+small { font-size: 0.8em; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+  background: linear-gradient(135deg, #1565c0 0%, #1e88e5 100%);
+  color: white;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+header h1 { font-size: 1.2rem; font-weight: 700; }
+header p  { font-size: 0.82rem; opacity: 0.85; margin-top: 2px; }
+
+/* ============================================================
+   TABS
+   ============================================================ */
+.tabs {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  padding: 0 20px;
+  overflow-x: auto;
+  gap: 2px;
+}
+.tab-btn {
+  padding: 13px 18px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab-btn:hover  { color: var(--primary); }
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+main { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
+.tab-section        { display: none; }
+.tab-section.active { display: block; }
+
+/* ============================================================
+   BOTÕES
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 500;
+  background: var(--surface);
+  color: var(--text);
+  transition: background 0.14s, border-color 0.14s, box-shadow 0.14s;
+  line-height: 1.4;
+}
+.btn:hover         { background: var(--surface2); box-shadow: var(--shadow-sm); }
+.btn-primary       { background: var(--primary);  color: #fff; border-color: var(--primary-dark); }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary     { background: var(--surface2); }
+.btn-sm  { padding: 5px 10px; font-size: 0.8rem; }
+.btn-xs  { padding: 3px 8px;  font-size: 0.75rem; }
+
+/* ============================================================
+   BADGES
+   ============================================================ */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+.badge-confirmado { background: var(--success-bg); color: #1b5e20; }
+.badge-pendente   { background: var(--warning-bg); color: #bf360c; }
+.badge-urgente    { background: var(--danger-bg);  color: #b71c1c; }
+.badge-ok         { background: var(--success-bg); color: #1b5e20; }
+
+/* ============================================================
+   ABA HOJE
+   ============================================================ */
+.hoje-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Countdown */
+.countdown-card {
+  background: linear-gradient(135deg, #1565c0 0%, #1e88e5 100%);
+  color: white;
+  border-radius: 12px;
+  padding: 28px 32px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.countdown-numero {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.countdown-label {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 14px;
+}
+.countdown-sub {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+/* Card do dia hoje */
+.hoje-dia-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.hoje-dia-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+.hoje-dia-numero {
+  background: var(--primary);
+  color: white;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.hoje-dia-info h2 { font-size: 1.1rem; }
+.hoje-dia-info p  { font-size: 0.84rem; color: var(--muted); }
+
+.hoje-dia-body {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Alerta card */
+.alerta-card {
+  background: var(--danger-bg);
+  border: 1px solid #ef9a9a;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+}
+.alerta-card.warning {
+  background: var(--warning-bg);
+  border-color: #ffcc02;
+}
+.alerta-card h4 { color: var(--danger); margin-top: 0; }
+.alerta-card.warning h4 { color: var(--warning); }
+.alerta-card ul { margin-top: 6px; }
+.alerta-card li { font-size: 0.87rem; }
+
+/* ============================================================
+   ABA TIMELINE
+   ============================================================ */
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Faixa de cidade */
+.timeline-cidade-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-top: 8px;
+}
+.timeline-cidade-header:first-child { margin-top: 0; }
+.timeline-cidade-header span { opacity: 0.85; font-size: 0.82rem; font-weight: 400; }
+
+/* Cards dos dias */
+.timeline-dias {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-left: 12px;
+  border-left: 3px solid var(--border);
+  padding-left: 14px;
+}
+
+.timeline-dia-card {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: box-shadow 0.15s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.timeline-dia-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateX(3px);
+}
+.timeline-dia-card.hoje {
+  border-color: var(--primary);
+  background: #e3f2fd;
+}
+
+.tl-dia-numero {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+}
+.tl-dia-content { flex: 1; min-width: 0; }
+.tl-dia-titulo {
+  font-weight: 600;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tl-dia-meta { font-size: 0.78rem; color: var(--muted); margin-top: 1px; }
+.tl-dia-badges { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+
+/* ============================================================
+   ABA DIA (visão detalhada)
+   ============================================================ */
+.dia-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.dia-nav-title { flex: 1; font-size: 0.95rem; font-weight: 600; }
+.dia-select {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  background: var(--surface);
+}
+
+.dia-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Header do dia detalhado */
+.dia-header-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.dia-header-top {
+  padding: 16px 20px 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.dia-numero-badge {
+  font-size: 2rem;
+  font-weight: 800;
+  color: white;
+  background: var(--primary);
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.dia-header-info h2 { font-size: 1.2rem; font-weight: 700; }
+.dia-header-info p  { font-size: 0.85rem; color: var(--muted); margin-top: 3px; }
+.dia-resumo-text {
+  padding: 0 20px 16px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Seções do dia */
+.dia-section {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.dia-section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 18px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.dia-section-body { padding: 16px 18px; }
+
+/* Timeline de atividades */
+.atividades-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.atividade-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.atividade-hora {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  min-width: 44px;
+  padding-top: 2px;
+}
+.atividade-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+.atividade-dot.transporte { background: #78909c; }
+.atividade-dot.passeio    { background: #ff6d00; }
+.atividade-dot.refeicao   { background: #43a047; }
+.atividade-dot.hotel      { background: #1565c0; }
+.atividade-dot.ingresso   { background: #8e44ad; }
+.atividade-dot.compra     { background: #e91e63; }
+
+.atividade-desc { font-size: 0.88rem; line-height: 1.45; }
+
+/* Dress code */
+.dresscode-geral {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+.dresscode-alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 7px 10px;
+  background: var(--warning-bg);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  border-left: 3px solid var(--warning);
+}
+
+/* Ingressos */
+.ingresso-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  background: var(--surface2);
+}
+.ingresso-card.confirmado {
+  border-color: #a5d6a7;
+  background: #f8fdf8;
+}
+.ingresso-card.urgente {
+  border-color: #ef9a9a;
+  background: var(--danger-bg);
+}
+.ingresso-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.ingresso-nome { font-weight: 700; font-size: 0.9rem; }
+.ingresso-meta { font-size: 0.82rem; color: var(--muted); }
+.ingresso-alerta {
+  font-size: 0.8rem;
+  color: var(--danger);
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Restaurantes */
+.restaurante-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+.restaurante-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  background: var(--surface);
+}
+.restaurante-nome { font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+.restaurante-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+.restaurante-nota { font-size: 0.82rem; font-style: italic; }
+.restaurante-reserva {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.75rem;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: var(--warning-bg);
+  color: var(--warning);
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+/* Plano B */
+.planob-item {
+  border-left: 3px solid #78909c;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: var(--surface2);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+.planob-situacao { font-size: 0.8rem; color: var(--muted); margin-bottom: 3px; }
+.planob-alt { font-size: 0.88rem; font-weight: 500; }
+
+/* Transporte */
+.transporte-opcoes {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.transporte-opcoes li {
+  font-size: 0.87rem;
+  padding: 7px 10px;
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  border-left: 3px solid #78909c;
+}
+
+/* Dicas */
+.dica-item {
+  font-size: 0.87rem;
+  padding: 6px 10px;
+  background: var(--success-bg);
+  border-radius: var(--radius-sm);
+  margin-bottom: 5px;
+  border-left: 3px solid var(--success);
+}
+
+/* Alertas críticos */
+.alerta-item {
+  font-size: 0.87rem;
+  padding: 7px 10px;
+  background: var(--danger-bg);
+  border-radius: var(--radius-sm);
+  margin-bottom: 5px;
+  border-left: 3px solid var(--danger);
+}
+
+/* ============================================================
+   ABA MAPA
+   ============================================================ */
+.mapa-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.mapa-header h3 { margin: 0; font-size: 0.95rem; }
+.mapa-header select {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+}
+.mapa-legenda {
+  display: flex;
+  gap: 10px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-left: auto;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Labels dos pins do mapa */
+.ml-hotel, .ml-atrac, .ml-metro, .ml-restaurante, .ml-compra {
+  background: rgba(255,255,255,0.93) !important;
+  border: none !important;
+  border-radius: 3px !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18) !important;
+  padding: 2px 6px !important;
+  white-space: nowrap;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.ml-hotel::before, .ml-atrac::before,
+.ml-metro::before, .ml-restaurante::before,
+.ml-compra::before { display: none !important; }
+
+.ml-hotel        { font-size: 0.78rem; font-weight: 700; color: #1565c0; }
+.ml-atrac        { font-size: 0.72rem; font-weight: 500; color: #e65100; }
+.ml-metro        { font-size: 0.70rem; font-weight: 600; color: #4a148c; }
+.ml-restaurante  { font-size: 0.70rem; font-weight: 500; color: #2e7d32; }
+.ml-compra       { font-size: 0.70rem; font-weight: 500; color: #ad1457; }
+
+#mapa-container {
+  height: 480px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* ============================================================
+   ABA ANOTAÇÕES
+   ============================================================ */
+.anotacoes-container { display: flex; flex-direction: column; gap: 16px; }
+
+.sub-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.sub-tab-btn {
+  padding: 8px 16px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s;
+}
+.sub-tab-btn:hover  { color: var(--primary); }
+.sub-tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+.sub-tab-content         { display: none; }
+.sub-tab-content.active  { display: block; }
+
+/* Notas por dia */
+.nota-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.nota-selector label { font-weight: 600; font-size: 0.85rem; color: var(--muted); }
+.nota-selector select {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+}
+#nota-textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  resize: vertical;
+  transition: border-color 0.15s;
+}
+#nota-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(30,136,229,0.15);
+}
+.nota-status { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+
+/* Gastos */
+.gastos-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.gastos-form input, .gastos-form select {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  background: var(--surface);
+}
+.gastos-form input[type="text"]   { flex: 2; min-width: 120px; }
+.gastos-form input[type="number"] { width: 100px; }
+
+.gastos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gasto-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.gasto-desc  { flex: 1; font-size: 0.88rem; }
+.gasto-valor { font-weight: 700; font-size: 0.9rem; color: var(--primary); }
+.gasto-cat   { font-size: 0.75rem; color: var(--muted); }
+.gasto-dia   { font-size: 0.75rem; color: var(--muted); padding: 2px 6px; background: var(--surface2); border-radius: 10px; }
+.gasto-del   { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 0.9rem; padding: 2px 5px; border-radius: 3px; }
+.gasto-del:hover { background: var(--danger-bg); color: var(--danger); }
+
+.gastos-total {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Avaliações */
+.avaliacao-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.avaliacao-form input {
+  flex: 2;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  min-width: 120px;
+}
+.estrelas-input { display: flex; gap: 4px; }
+.estrela-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  color: #ddd;
+  transition: color 0.1s;
+  padding: 0 2px;
+}
+.estrela-btn.ativa { color: #f59e0b; }
+
+.avaliacao-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 6px;
+}
+.avaliacao-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.avaliacao-nome  { font-weight: 700; font-size: 0.9rem; flex: 1; }
+.avaliacao-stars { color: #f59e0b; }
+.avaliacao-texto { font-size: 0.84rem; color: var(--muted); }
+.avaliacao-dia   { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+
+/* ============================================================
+   GUIA DA CIDADE
+   ============================================================ */
+.cidade-guia-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.cidade-guia-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+}
+.cidade-guia-card h4 { margin-top: 0; color: var(--primary); }
+.cidade-guia-card p,
+.cidade-guia-card li { font-size: 0.85rem; }
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+#modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#modal-overlay.active { display: flex; }
+
+.modal {
+  background: var(--surface);
+  border-radius: 10px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.18s ease-out;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.modal-header h3 { font-size: 1.05rem; }
+.modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--muted);
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: background 0.14s;
+}
+.modal-close:hover { background: var(--surface2); }
+#modal-body { padding: 20px; }
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #2d3748;
+  color: white;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 2000;
+  pointer-events: none;
+}
+#toast.show { opacity: 1; transform: none; }
+
+/* ============================================================
+   MENSAGENS
+   ============================================================ */
+.empty-msg  { color: var(--muted); font-style: italic; padding: 16px 0; }
+.muted      { color: var(--muted); }
+.msg-error  { color: var(--danger);  padding: 10px; background: var(--danger-bg);  border-radius: var(--radius-sm); }
+.msg-ok     { color: var(--success); padding: 10px; background: var(--success-bg); border-radius: var(--radius-sm); }
+
+/* ============================================================
+   GUIA DA CIDADE (aba Hoje)
+   ============================================================ */
+.guia-cidade-inline {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.guia-cidade-inline .dia-section-header {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+@media (max-width: 768px) {
+  main { padding: 14px 12px; }
+  .tabs { padding: 0 12px; }
+  .hoje-dia-body { grid-template-columns: 1fr; }
+  .restaurante-grid { grid-template-columns: 1fr; }
+  .cidade-guia-grid { grid-template-columns: 1fr 1fr; }
+  #mapa-container { height: 340px; }
+  .dia-nav { flex-wrap: wrap; }
+  .gastos-form { flex-direction: column; }
+  .gastos-form input, .gastos-form select { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .countdown-numero { font-size: 3rem; }
+  .cidade-guia-grid { grid-template-columns: 1fr; }
+  .tab-btn { padding: 10px 12px; font-size: 0.82rem; }
+}
+
+/* ============================================================
+   PAINEL DE ROTAS (aba Mapa)
+   ============================================================ */
+
+/* Banner de status da rota traçada */
+#mapa-rota-status {
+  margin-top: 10px;
+  padding: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  min-height: 0;
+  transition: all 0.2s;
+}
+#mapa-rota-status:not(:empty) {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+}
+.rota-status-loading {
+  background: var(--surface2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.rota-status-ok {
+  background: var(--success-bg);
+  color: #1b5e20;
+  border: 1px solid #c8e6c9;
+}
+.rota-status-error {
+  background: var(--danger-bg);
+  color: #b71c1c;
+  border: 1px solid #ffcdd2;
+}
+
+/* Painel de trechos */
+#mapa-transporte-panel {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rota-trecho {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.rota-trecho-header {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.rota-modos-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rota-modo-row td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  font-size: 0.85rem;
+}
+.rota-modo-row:last-child td { border-bottom: none; }
+
+.rota-modo-icone {
+  white-space: nowrap;
+  font-weight: 600;
+  min-width: 90px;
+  color: var(--text);
+}
+
+.rota-modo-info {
+  flex: 1;
+  color: var(--text);
+}
+
+.rota-modo-instrucoes {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Botão Traçar */
+.btn-tracar {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid currentColor;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.14s, color 0.14s;
+}
+.btn-tracar.ape   { color: #43a047; }
+.btn-tracar.carro { color: #e53935; }
+.btn-tracar.ape:hover   { background: #e8f5e9; }
+.btn-tracar.carro:hover { background: #ffebee; }
+
+@media (max-width: 480px) {
+  .rota-modo-icone { min-width: 70px; font-size: 0.78rem; }
+  .rota-modo-row td { padding: 7px 8px; }
+}
+
+/* Horários do dia no mapa */
+.mapa-horarios-wrap { padding: 8px 12px 4px; }
+.mapa-horarios-wrap .atividades-list { margin: 0; padding: 0; list-style: none; }
+.mapa-horarios-wrap .atividade-item  { padding: 3px 0; }
+.mapa-horarios-wrap .atividade-hora  { min-width: 44px; font-size: 0.8rem; }
+.mapa-horarios-wrap .atividade-desc  { font-size: 0.82rem; }
+
+/* Legs ponto a ponto */
+.rota-legs-table { width: 100%; border-collapse: collapse; }
+.rota-legs-table td { padding: 7px 12px; border-bottom: 1px solid var(--border); font-size: 0.84rem; vertical-align: middle; }
+.rota-legs-table tr:last-child td { border-bottom: none; }
+.rota-leg-nome { flex: 1; }
+.rota-leg-btns { display: flex; gap: 6px; white-space: nowrap; }
+
+/* Botões dia completo */
+.rota-completa-acoes {
+  padding: 8px 12px 10px;
+  display: flex;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  background: var(--surface2);
+}

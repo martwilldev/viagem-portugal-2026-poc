@@ -5,11 +5,21 @@ Cria FINANCEIRO.xlsx com 5 abas:
   3. Gastos       — input do usuario durante a viagem (dropdown + formula R$)
   4. Balanco      — orcado vs gasto por categoria (SUMIF automatico)
   5. Por Cidade   — orcado vs gasto por cidade (SUMIF automatico)
+
+Dados lidos de diario/data.js via parse_data.load_diario().
 """
+
+import sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from parse_data import load_diario
 
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.worksheet.datavalidation import DataValidation
+
+# ── Carregar dados de diario/data.js ─────────────────────────────────────────
+_data = load_diario(('FINANCEIRO',))
+_fin  = _data['FINANCEIRO']
 
 wb = Workbook()
 
@@ -100,19 +110,10 @@ for i, h in enumerate(HDRS1, 1):
     cel(ws1, 3, i, h, font=f_header, fill=p_header, align=AL_C)
 ws1.row_dimensions[3].height = 18
 
-# Dados pre-preenchidos
+# Dados de diario/data.js — FINANCEIRO.jaPagei
 JA_PAGO = [
-    # item, data, eur, brl, cartao, ref, status
-    ("Voo LIS->MAD TAP TP1010 (3 adultos)",
-     "—", 270.88, 1644, "Mastercard *0330", "YDYXDH", "PAGO"),
-    ("Apartamento Madrid Numancia (3 noites)",
-     "—", 394.00, 2390, "Booking.com", "5982852411", "PAGO"),
-    ("Hotel Roma Beauty Palace — Booking (3 noites)",
-     "—", 375.30, 2272, "Booking.com", "6549088429", "PAGO"),
-    ("Taxa municipal Roma (pagar na propriedade)",
-     "12-15/abr", 45.00, 273, "Dinheiro/cartao", "—", "PENDENTE"),
-    ("Deposito caucao Madrid (estornado em 14 dias)",
-     "09/abr", 250.00, 1518, "Mastercard *0330", "—", "CAUCAO"),
+    (p['descricao'], p['data'], p['valor_eur'], p['valor_brl'], p['cartao'], p['ref'], p['status'])
+    for p in _fin['jaPagei']
 ]
 
 r = 4
@@ -173,33 +174,10 @@ for i, h in enumerate(HDRS2, 1):
     cel(ws2, 3, i, h, font=f_header, fill=p_header, align=AL_C)
 ws2.row_dimensions[3].height = 18
 
+# Dados de diario/data.js — FINANCEIRO.orcamentoDiario
 DIAS = [
-    ("08/abr", "Lisboa",            120,  728,
-     "Chegada + Baixa leve",              "Descanso no hotel"),
-    ("09/abr", "Lisboa -> Madrid",  160,  971,
-     "Voo LIS-MAD + check-in",            "Passeio noturno leve"),
-    ("10/abr", "Madrid",            280, 1700,
-     "Palacio Real + Prado + Flamenco",   "Prado extra + shopping"),
-    ("11/abr", "Madrid",            140,  850,
-     "Retiro + Reina Sofia + Debod",      "Reina Sofia + Matadero"),
-    ("12/abr", "Madrid -> Roma",    210, 1275,
-     "Voo MAD-FCO + Trastevere",          "Jantar perto do hotel"),
-    ("13/abr", "Roma",              300, 1821,
-     "Coliseu/Foro guiado x3",            "Museus Capitolinos"),
-    ("14/abr", "Roma",              310, 1882,
-     "Vaticano guiado x3",                "Doria Pamphilj"),
-    ("15/abr", "Roma -> Florenca",  190, 1153,
-     "Trem x3 + Duomo",                   "Jantar proximo"),
-    ("16/abr", "Florenca",          230, 1396,
-     "Uffizi + Accademia x3",             "Museo del Duomo"),
-    ("17/abr", "VCE/VRN/Milao",    400, 2428,
-     "San Marco + 3 trens x3 + Verona",  "Accademia + Castelvecchio"),
-    ("18/abr", "Milao -> Lisboa",   315, 1912,
-     "Free walking + Duomo rooftop + voo", "Pinacoteca di Brera"),
-    ("19/abr", "Lisboa",            170, 1032,
-     "Belem + Alfama/fado",               "Museu Azulejo"),
-    ("20/abr", "Lisboa",             35,  212,
-     "Voo retorno",                       "VTC antecipado"),
+    (d['data'], d['cidade'], d['eur_est'], d['brl_est'], d['ancoras'], d['plano_b'])
+    for d in _fin['orcamentoDiario']
 ]
 
 r = 4
@@ -414,15 +392,10 @@ for i, h in enumerate(HDRS5, 1):
     cel(ws5, 3, i, h, font=f_header, fill=p_header, align=AL_C)
 ws5.row_dimensions[3].height = 18
 
-# Os valores orcados sao estimativas por cidade; filtro casa com dropdown da aba Gastos
+# Dados de diario/data.js — FINANCEIRO.orcamentoPorCidade
 CIDADES = [
-    ("Lisboa",  490),  # dias 08+parte09+18chegada+19+20
-    ("Madrid",  620),  # parte09+10+11+parte12
-    ("Roma",    820),  # parte12+13+14+parte15
-    ("Florenca", 420), # parte15+16
-    ("Veneza",  150),  # manha dia17
-    ("Verona",   60),  # tarde dia17
-    ("Milao",   480),  # noite dia17+18manha
+    (c['cidade'], c['eur_est'])
+    for c in _fin['orcamentoPorCidade']
 ]
 
 r = 4

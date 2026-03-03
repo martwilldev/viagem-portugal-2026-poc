@@ -107,23 +107,34 @@
 
         <div class="form-row">
           <div class="form-group">
-            <label>Preço Total (€)</label>
-            <input type="number" id="form-preco-total" step="0.01" min="0" placeholder="ex: 280.00">
+            <label>Preço Total (R$, incl. impostos)</label>
+            <input type="number" id="form-preco-total" step="0.01" min="0" placeholder="ex: 1663.20">
           </div>
           <div class="form-group">
-            <label>Preço / noite (€)</label>
-            <input type="number" id="form-preco-noite" step="0.01" min="0" placeholder="ex: 93.33">
+            <label>Preço / noite (R$)</label>
+            <input type="number" id="form-preco-noite" step="0.01" min="0" placeholder="ex: 831.60">
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label>Taxa Municipal (€ total)</label>
-            <input type="number" id="form-taxa" step="0.01" min="0" placeholder="ex: 15.00">
+            <label>Preço Total (€)</label>
+            <input type="number" id="form-preco-total-eur" step="0.01" min="0" placeholder="ex: 394.00">
           </div>
           <div class="form-group">
-            <label>Caução (€)</label>
-            <input type="number" id="form-caucao" step="0.01" min="0" placeholder="ex: 200.00">
+            <label>Preço / noite (€)</label>
+            <input type="number" id="form-preco-noite-eur" step="0.01" min="0" placeholder="ex: 131.33">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Taxa Municipal (R$, paga no hotel)</label>
+            <input type="number" id="form-taxa" step="0.01" min="0" placeholder="ex: 91.05">
+          </div>
+          <div class="form-group">
+            <label>Caução (R$, reembolsável)</label>
+            <input type="number" id="form-caucao" step="0.01" min="0" placeholder="ex: 1517.50">
           </div>
         </div>
 
@@ -138,6 +149,129 @@
           </div>
         </div>
 
+        <div class="form-group">
+          <label>URL no Booking.com</label>
+          <input type="url" id="form-url" placeholder="https://www.booking.com/hotel/...">
+        </div>
+
+        <div class="form-group">
+          <label>Fotos (URLs, uma por linha)</label>
+          <textarea id="form-fotos" style="min-height:70px;font-family:monospace;font-size:0.78rem" placeholder="Cole URLs de fotos, uma por linha&#10;ex: https://cf.bstatic.com/xdata/images/hotel/...jpg"></textarea>
+        </div>
+
+        <h4 style="color:var(--muted);border-top:1px solid var(--border);padding-top:14px;margin-top:4px">Cancelamento</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tipo</label>
+            <select id="form-cancel-tipo">
+              <option value="">— desconhecido —</option>
+              <option value="gratuito">✅ Gratuito até data</option>
+              <option value="parcial">⚠️ Reembolso parcial</option>
+              <option value="nao-reembolsavel">❌ Não reembolsável</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Data Limite</label>
+            <input type="date" id="form-cancel-data">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descrição</label>
+          <input type="text" id="form-cancel-desc" placeholder="ex: Cancelamento gratuito até 48h antes do check-in">
+        </div>
+
+        <h4 style="color:var(--muted);border-top:1px solid var(--border);padding-top:14px;margin-top:4px">Quarto</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Camas de Casal</label>
+            <input type="number" id="form-camas-casal" min="0" step="1" placeholder="ex: 1">
+          </div>
+          <div class="form-group">
+            <label>Camas de Solteiro</label>
+            <input type="number" id="form-camas-solteiro" min="0" step="1" placeholder="ex: 2">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Sofás-Cama</label>
+            <input type="number" id="form-camas-sofa" min="0" step="1" placeholder="ex: 1">
+          </div>
+          <div class="form-group">
+            <label>Descrição das Camas</label>
+            <input type="text" id="form-camas-desc" placeholder="ex: 1 King + 1 solteiro">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tamanho do Quarto (m²)</label>
+            <input type="number" id="form-tamanho-m2" min="0" step="0.5" placeholder="ex: 25">
+          </div>
+          <div class="form-group">
+            <label>Andar (0 = térreo)</label>
+            <input type="number" id="form-andar" min="0" step="1" placeholder="ex: 3">
+          </div>
+        </div>
+
+        <h4 style="color:var(--muted);border-top:1px solid var(--border);padding-top:14px;margin-top:4px">Logística</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Recepção 24h</label>
+            <select id="form-recepcao24h">
+              <option value="">— desconhecido —</option>
+              <option value="true">✅ Sim (24h)</option>
+              <option value="false">❌ Não (horário limitado)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Info Check-in</label>
+            <input type="text" id="form-checkin-info" placeholder="ex: cofre na entrada, sem recepção presencial">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Idiomas do Staff</label>
+            <input type="text" id="form-idiomas-staff" placeholder="ex: Inglês, Espanhol, Italiano">
+          </div>
+          <div class="form-group">
+            <label>Segurança do Bairro (1–5)</label>
+            <select id="form-seguranca-nota">
+              <option value="">— não avaliado —</option>
+              <option value="5">★★★★★ Excelente</option>
+              <option value="4">★★★★☆ Boa</option>
+              <option value="3">★★★☆☆ Razoável</option>
+              <option value="2">★★☆☆☆ Atenção</option>
+              <option value="1">★☆☆☆☆ Evitar</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Observações de Segurança do Bairro</label>
+          <input type="text" id="form-seguranca-desc" placeholder="ex: Bairro central, muito movimento até tarde">
+        </div>
+
+        <h4 style="color:var(--muted);border-top:1px solid var(--border);padding-top:14px;margin-top:4px">Próxima Cidade</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Modo de Transporte</label>
+            <select id="form-prox-modo">
+              <option value="">— tipo —</option>
+              <option value="trem">🚆 Trem</option>
+              <option value="aviao">✈️ Avião</option>
+              <option value="onibus">🚌 Ônibus</option>
+              <option value="carro">🚗 Carro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Dist. Estação / Aeroporto (km)</label>
+            <input type="number" id="form-prox-estacao-km" min="0" step="0.5" placeholder="ex: 2.5">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Detalhes do Transporte</label>
+          <input type="text" id="form-prox-info" placeholder="ex: Trem AV Roma→Florença, 1h30, ~€30">
+        </div>
+
+        <h4 style="color:var(--muted);border-top:1px solid var(--border);padding-top:14px;margin-top:4px">Comodidades</h4>
         <div class="form-group">
           <label>Comodidades</label>
           <div class="comodidades-grid">
@@ -183,12 +317,17 @@
       <select id="map-cidade-sel">
         <option value="">— Selecionar cidade —</option>
       </select>
+      <button id="btn-medir-rota" class="btn btn-sm btn-secondary">📏 Medir rota a pé</button>
       <div class="map-legend">
-        <span>🔵 Confirmado</span>
+        <span>🔵 Hotel conf.</span>
         <span>🟢 Candidato</span>
-        <span>🟠 Ponto turístico</span>
+        <span>🟠 Atração</span>
+        <span class="legend-metro">M Metrô</span>
+        <span class="legend-bus">B Ônibus</span>
+        <span>✈️ Aeroporto</span>
       </div>
     </div>
+    <div id="medir-status" class="medir-status" style="display:none"></div>
     <div id="map-container"></div>
     <div id="dist-table-container"></div>
   </section>
@@ -212,6 +351,17 @@
     </div>
     <div id="modal-body"></div>
   </div>
+</div>
+
+<!-- ============================================================
+     LIGHTBOX
+     ============================================================ -->
+<div id="lightbox-overlay">
+  <button id="lightbox-close" aria-label="Fechar">✕</button>
+  <button id="lightbox-prev" aria-label="Anterior">&#8249;</button>
+  <img id="lightbox-img" src="" alt="">
+  <button id="lightbox-next" aria-label="Próxima">&#8250;</button>
+  <div id="lightbox-info"></div>
 </div>
 
 <!-- ============================================================

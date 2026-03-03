@@ -3,6 +3,9 @@
 // Viagem Europa Abril 2026
 // ============================================================
 
+// Câmbio de referência usado na conversão dos preços
+const EUR_TO_BRL = 6.07;  // €1 ≈ R$ 6,07 (mar/2026)
+
 const ROTEIRO = [
   {
     id: 'lisboa-ida',
@@ -15,13 +18,29 @@ const ROTEIRO = [
     hotelConfirmadoId: null,
     centroLat: 38.7223,
     centroLng: -9.1393,
+    mapZoom: 13,
+    aeroporto: {
+      nome: 'Aeroporto de Lisboa (LIS) — Humberto Delgado',
+      lat: 38.7757, lng: -9.1359,
+      info: 'Metro Linha Vermelha · ~25 min ao centro',
+    },
+    metroStations: [
+      { nome: 'Aeroporto', lat: 38.7682, lng: -9.1283, linha: 'Linha Vermelha' },
+      { nome: 'Oriente', lat: 38.7671, lng: -9.0988, linha: 'Linha Vermelha / Verde' },
+      { nome: 'Alameda', lat: 38.7295, lng: -9.1349, linha: 'Linha Verde / Amarela' },
+      { nome: 'Martim Moniz', lat: 38.7181, lng: -9.1356, linha: 'Linha Verde' },
+      { nome: 'Baixa-Chiado', lat: 38.7110, lng: -9.1422, linha: 'Linha Azul / Verde' },
+      { nome: 'Terreiro do Paço', lat: 38.7077, lng: -9.1367, linha: 'Linha Azul' },
+      { nome: 'Cais do Sodré', lat: 38.7065, lng: -9.1452, linha: 'Linha Verde' },
+    ],
+    onibusCorredores: [],
     pontosTuristicos: [
       { nome: 'Torre de Belém', lat: 38.6916, lng: -9.2160 },
       { nome: 'Mosteiro dos Jerônimos', lat: 38.6978, lng: -9.2068 },
       { nome: 'Alfama / Castelo de S. Jorge', lat: 38.7139, lng: -9.1334 },
       { nome: 'LX Factory', lat: 38.7031, lng: -9.1764 },
       { nome: 'Praça do Comércio', lat: 38.7073, lng: -9.1365 },
-    ]
+    ],
   },
   {
     id: 'madrid',
@@ -31,9 +50,29 @@ const ROTEIRO = [
     partida: '2026-04-12',
     noites: 3,
     status: 'confirmado',
-    hotelConfirmadoId: 'hotel-numancia',
+    hotelConfirmadoId: 'hostal-fuentesol',
     centroLat: 40.4168,
     centroLng: -3.7038,
+    mapZoom: 14,
+    aeroporto: {
+      nome: 'Aeroporto MAD (Adolfo Suárez Madrid-Barajas)',
+      lat: 40.4720, lng: -3.5626,
+      info: 'Metro L8 · ~35 min a Nuevos Ministerios · ~€5',
+    },
+    metroStations: [
+      // Centro / atrações
+      { nome: 'Sol', lat: 40.4168, lng: -3.7027, linha: 'L1 / L2 / L3' },
+      { nome: 'Gran Vía', lat: 40.4202, lng: -3.7024, linha: 'L1 / L5' },
+      { nome: 'Ópera', lat: 40.4185, lng: -3.7122, linha: 'L2 / L5' },
+      { nome: 'Banco de España', lat: 40.4192, lng: -3.6929, linha: 'L2' },
+      { nome: 'Retiro', lat: 40.4133, lng: -3.6873, linha: 'L9' },
+      { nome: 'Atocha Renfe', lat: 40.4060, lng: -3.6930, linha: 'L1' },
+      { nome: 'Nuevos Ministerios', lat: 40.4436, lng: -3.6919, linha: 'L6 / L8 / L10' },
+      // Próximo ao hotel (Vallecas — L1)
+      { nome: 'Portazgo', lat: 40.3945, lng: -3.6556, linha: 'L1' },
+      { nome: 'Villa de Vallecas', lat: 40.3820, lng: -3.6574, linha: 'L1' },
+    ],
+    onibusCorredores: [],
     pontosTuristicos: [
       { nome: 'Museu do Prado', lat: 40.4138, lng: -3.6921 },
       { nome: 'Palácio Real', lat: 40.4179, lng: -3.7143 },
@@ -41,7 +80,7 @@ const ROTEIRO = [
       { nome: 'Gran Vía', lat: 40.4200, lng: -3.7025 },
       { nome: 'Puerta del Sol', lat: 40.4168, lng: -3.7038 },
       { nome: 'Museu Reina Sofía', lat: 40.4082, lng: -3.6942 },
-    ]
+    ],
   },
   {
     id: 'roma',
@@ -54,6 +93,23 @@ const ROTEIRO = [
     hotelConfirmadoId: 'hotel-beauty-palace',
     centroLat: 41.9028,
     centroLng: 12.4964,
+    mapZoom: 14,
+    aeroporto: {
+      nome: 'Aeroporto FCO — Leonardo da Vinci (Fiumicino)',
+      lat: 41.8002, lng: 12.2388,
+      info: 'Leonardo Express · 32 min à Termini · €14',
+    },
+    metroStations: [
+      { nome: 'Termini', lat: 41.9007, lng: 12.5014, linha: 'MA / MB (hub)' },
+      { nome: 'Repubblica', lat: 41.9044, lng: 12.4965, linha: 'MA' },
+      { nome: 'Barberini', lat: 41.9018, lng: 12.4851, linha: 'MA' },
+      { nome: 'Spagna', lat: 41.9057, lng: 12.4826, linha: 'MA' },
+      { nome: 'Flaminio', lat: 41.9115, lng: 12.4751, linha: 'MA' },
+      { nome: 'Ottaviano (Vaticano)', lat: 41.9029, lng: 12.4576, linha: 'MA' },
+      { nome: 'Colosseo', lat: 41.8903, lng: 12.4908, linha: 'MB' },
+      { nome: 'Circo Massimo', lat: 41.8840, lng: 12.4829, linha: 'MB' },
+    ],
+    onibusCorredores: [],
     pontosTuristicos: [
       { nome: 'Coliseu', lat: 41.8902, lng: 12.4922 },
       { nome: 'Vaticano / Basílica São Pedro', lat: 41.9029, lng: 12.4534 },
@@ -61,7 +117,7 @@ const ROTEIRO = [
       { nome: 'Fórum Romano', lat: 41.8925, lng: 12.4853 },
       { nome: 'Panteão', lat: 41.8986, lng: 12.4769 },
       { nome: 'Piazza Navona', lat: 41.8992, lng: 12.4731 },
-    ]
+    ],
   },
   {
     id: 'florenca',
@@ -74,13 +130,25 @@ const ROTEIRO = [
     hotelConfirmadoId: null,
     centroLat: 43.7731,
     centroLng: 11.2560,
+    mapZoom: 15,
+    aeroporto: {
+      nome: 'Aeroporto Vespucci (FLR — Peretola)',
+      lat: 43.8100, lng: 11.2051,
+      info: 'Tramvia T2 · ~20 min ao centro · €1,70',
+    },
+    metroStations: [], // Florença não tem metrô
+    onibusCorredores: [
+      { nome: 'SMN — Sta. Maria Novella (hub ônibus + tram)', lat: 43.7757, lng: 11.2489 },
+      { nome: 'Piazza San Marco (hub norte)', lat: 43.7775, lng: 11.2597 },
+      { nome: 'Piazzale Michelangelo (ônibus 13)', lat: 43.7629, lng: 11.2648 },
+    ],
     pontosTuristicos: [
       { nome: 'Duomo (Catedral Santa Maria del Fiore)', lat: 43.7731, lng: 11.2560 },
       { nome: 'Galeria Uffizi', lat: 43.7686, lng: 11.2553 },
       { nome: 'Ponte Vecchio', lat: 43.7680, lng: 11.2531 },
       { nome: 'Piazzale Michelangelo', lat: 43.7629, lng: 11.2648 },
       { nome: 'Palazzo Vecchio', lat: 43.7695, lng: 11.2558 },
-    ]
+    ],
   },
   {
     id: 'milao',
@@ -93,13 +161,31 @@ const ROTEIRO = [
     hotelConfirmadoId: null,
     centroLat: 45.4641,
     centroLng: 9.1919,
+    mapZoom: 14,
+    aeroporto: {
+      nome: 'Aeroporto Linate (LIN)',
+      lat: 45.4491, lng: 9.2778,
+      info: 'Metro M4 · ~25 min ao centro · €4',
+    },
+    metroStations: [
+      { nome: 'Duomo', lat: 45.4641, lng: 9.1890, linha: 'M1 / M3' },
+      { nome: 'Cordusio', lat: 45.4653, lng: 9.1845, linha: 'M1' },
+      { nome: 'Cairoli (Castello)', lat: 45.4685, lng: 9.1795, linha: 'M1' },
+      { nome: 'Cadorna', lat: 45.4663, lng: 9.1756, linha: 'M1 / M2' },
+      { nome: 'S. Ambrogio', lat: 45.4619, lng: 9.1749, linha: 'M2' },
+      { nome: 'Porto Genova (Navigli)', lat: 45.4516, lng: 9.1706, linha: 'M2' },
+      { nome: 'Missori', lat: 45.4598, lng: 9.1919, linha: 'M3' },
+      { nome: 'Centrale FS', lat: 45.4855, lng: 9.2052, linha: 'M2 / M3' },
+      { nome: 'Porta Venezia', lat: 45.4733, lng: 9.2084, linha: 'M1' },
+    ],
+    onibusCorredores: [],
     pontosTuristicos: [
       { nome: 'Duomo di Milano', lat: 45.4641, lng: 9.1919 },
       { nome: 'Última Ceia (Santa Maria delle Grazie)', lat: 45.4659, lng: 9.1706 },
       { nome: 'Castello Sforzesco', lat: 45.4705, lng: 9.1789 },
       { nome: 'Galleria Vittorio Emanuele II', lat: 45.4654, lng: 9.1897 },
       { nome: 'Navigli (canais)', lat: 45.4517, lng: 9.1758 },
-    ]
+    ],
   },
   {
     id: 'lisboa-volta',
@@ -112,39 +198,73 @@ const ROTEIRO = [
     hotelConfirmadoId: null,
     centroLat: 38.7223,
     centroLng: -9.1393,
+    mapZoom: 13,
+    aeroporto: {
+      nome: 'Aeroporto de Lisboa (LIS) — Humberto Delgado',
+      lat: 38.7757, lng: -9.1359,
+      info: 'Metro Linha Vermelha · ~25 min ao centro',
+    },
+    metroStations: [
+      { nome: 'Aeroporto', lat: 38.7682, lng: -9.1283, linha: 'Linha Vermelha' },
+      { nome: 'Oriente', lat: 38.7671, lng: -9.0988, linha: 'Linha Vermelha / Verde' },
+      { nome: 'Alameda', lat: 38.7295, lng: -9.1349, linha: 'Linha Verde / Amarela' },
+      { nome: 'Martim Moniz', lat: 38.7181, lng: -9.1356, linha: 'Linha Verde' },
+      { nome: 'Baixa-Chiado', lat: 38.7110, lng: -9.1422, linha: 'Linha Azul / Verde' },
+      { nome: 'Terreiro do Paço', lat: 38.7077, lng: -9.1367, linha: 'Linha Azul' },
+      { nome: 'Cais do Sodré', lat: 38.7065, lng: -9.1452, linha: 'Linha Verde' },
+    ],
+    onibusCorredores: [],
     pontosTuristicos: [
-      { nome: 'Aeroporto Humberto Delgado', lat: 38.7756, lng: -9.1354 },
       { nome: 'Praça do Comércio', lat: 38.7073, lng: -9.1365 },
-    ]
-  }
+      { nome: 'Alfama / Castelo de S. Jorge', lat: 38.7139, lng: -9.1334 },
+    ],
+  },
 ];
 
 // Hotéis confirmados — seed inicial
 const HOTEIS_SEED = [
   {
     id: 'hotel-numancia',
-    nome: 'Hotel Numancia',
+    nome: 'Madrid Numancia – Apto 1 Dormitório',
     cidade: 'Madrid',
     cidadeId: 'madrid',
     pais: 'Espanha',
-    endereco: 'Calle Numancia, 8, Madrid, Espanha',
-    lat: 40.4145,
-    lng: -3.7058,
-    nota: 8.0,
-    numReviews: null,
-    precoNoite: 131.33,
-    precoTotal: 394.00,
+    bairro: 'Ponte de Vallecas',
+    endereco: 'Calle de Pico de la Peña Golosa 2, Ponte de Vallecas, 28038 Madri, Espanha',
+    lat: 40.40280,
+    lng: -3.65696,
+    nota: 6.6,
+    numReviews: 60,
+    // Preços em BRL (€394 × 6,07 = R$ 2.391,58 | €131,33/noite → R$ 797,17)
+    precoNoite: 797.17,
+    precoTotal: 2391.58,
     noites: 3,
-    status: 'confirmado',
+    status: 'descartado',  // CANCELADO — substituído por hostal-fuentesol (#5411031678)
     bookingRef: '5982852411',
     pin: '6166',
     checkIn: '2026-04-09',
+    checkInHora: '15:00',
     checkOut: '2026-04-12',
+    checkOutHora: '11:00',
     taxaMunicipal: 0,
-    caucao: 250,
+    // Caução: €250 × 6,07 = R$ 1.517,50 (reembolsável)
+    caucao: 1517.50,
+    taxiGratuito: false,
+    aeroporto: {
+      nome: 'Adolfo Suárez Madrid-Barajas (MAD)',
+      km: 12,
+      taxi: '€25–40',
+      metro: '~35 min · ~€5 (L8 Nuevos Ministerios)',
+      bus: 'disponível (com baldeação)',
+    },
+    transporte: {
+      metro: { disponivel: true, linhas: 'L6 / L11', tempoCentro: '~20 min' },
+      onibus: { disponivel: true, info: 'diversas linhas locais' },
+      taxi: { disponivel: true },
+    },
     comodidades: {
       banheiroPrive: true,
-      cozinha: false,
+      cozinha: true,
       wifi: true,
       cafe: false,
       ar: true,
@@ -153,9 +273,118 @@ const HOTEIS_SEED = [
       piscina: false,
       academia: false
     },
-    reviews: { positivo: [], negativo: [] },
-    notas: 'Caução de €250 cobrada na chegada com cartão. PIN: 6166. Ref: #5982852411',
+    reviews: {
+      positivo: ['Tranquilidade e silêncio da área', 'Limpeza do quarto'],
+      negativo: ['Localização periférica (Vallecas, ~5–6 km do centro)', 'Ruído mencionado por alguns hóspedes'],
+    },
+    reviewAnalysis: {
+      confiabilidade: 'media',
+      alertas: [
+        'Nota 6.6/10 abaixo da média do Booking (~8.0) — verifique reviews recentes',
+        'Bairro Vallecas: zona residencial, bem conectada mas afastada dos pontos turísticos',
+      ],
+    },
+    notas: 'Referência original: €394 total (câmbio 6,07). Caução de R$ 1.517,50 (€250) cobrada na chegada com cartão — reembolsável. PIN: 6166. Ref: #5982852411',
+    fotos: [],
+    precoTotalEur: 394,
+    precoNoiteEur: 131.33,
+    url: '',
+    cancelamento: { tipo: '', dataLimite: null, descricao: '' },
+    camas: { casal: 1, solteiro: 1, sofa: 0, descricao: '1 cama de casal + 1 solteiro (apto 1 dormitório)' },
+    tamanhoM2: null,
+    andar: null,
+    recepcao24h: null,
+    checkInInfo: 'Check-in 15:00–23:00',
+    idiomasStaff: '',
+    segurancaBairro: { nota: null, descricao: 'Bairro residencial Vallecas — bem conectado por metro (L6/L11)' },
+    transporteProxCidade: { modo: 'aviao', info: 'Voo MAD→FCO (12/abr) — aeroporto Barajas (MAD), 12 km', estacaoKm: 12 },
     dataAdicionado: '2026-03-01'
+  },
+  {
+    id: 'hostal-fuentesol',
+    nome: 'Hostal Fuentesol',
+    tipo: 'Casa de Hóspedes',
+    cidade: 'Madrid',
+    cidadeId: 'madrid',
+    pais: 'Espanha',
+    bairro: 'Centro — Puerta del Sol',
+    endereco: 'Victoria, 2, 3º izq., Centro, 28012 Madrid, Espanha',
+    lat: 40.4165,
+    lng: -3.7032,
+    nota: 7.5,
+    notaLocalizacao: 9.6,
+    numReviews: 1248,
+    precoNoite: 1003,      // R$ 3.009 / 3 noites (3 adultos, incl. ISS)
+    precoTotal: 3009,
+    noites: 3,
+    status: 'confirmado',
+    bookingRef: '5411031678',
+    pin: '1204',
+    checkIn: '2026-04-09',
+    checkInHora: '12:30',
+    checkOut: '2026-04-12',
+    checkOutHora: '11:00',
+    taxaMunicipal: 0,
+    caucao: 0,
+    taxiGratuito: false,
+    aeroporto: {
+      nome: 'Adolfo Suárez Madrid-Barajas (MAD)',
+      km: 12,
+      taxi: '€25–40',
+      metro: '~30 min · Metro L8 → Nuevos Ministerios → L2 → Sol',
+      bus: 'Express Aeropuerto (linhas 200/203)',
+    },
+    transporte: {
+      metro: { disponivel: true, linhas: 'Sol (L1/L2/L3) — 150 m', tempoCentro: '0 min (já no centro)' },
+      onibus: { disponivel: true, info: 'inúmeras linhas passam pela Puerta del Sol' },
+      taxi: { disponivel: true },
+    },
+    comodidades: {
+      banheiroPrive: true,   // Quarto Triplo tem banheiro privativo
+      cozinha: false,
+      wifi: true,
+      cafe: false,
+      ar: true,
+      elevador: true,
+      estacionamento: false,
+      piscina: false,
+      academia: false,
+    },
+    reviews: {
+      positivo: [
+        'Localização excepcional — Puerta del Sol / Sol Metro a 150 m',
+        'Atendimento e staff simpáticos (Bárbara mencionada)',
+        'Silêncio à noite (quartos voltados ao interior)',
+        'Ótimo custo-benefício para a localização',
+      ],
+      negativo: [
+        'Quartos pequenos e instalações antigas',
+        'Sem café da manhã incluso',
+        'Hospedagem simples (hostal 2 estrelas)',
+      ],
+    },
+    reviewAnalysis: {
+      confiabilidade: 'media',
+      alertas: [
+        'Quartos individuais — 3 adultos precisam de configuração 2+1 (confirmar disponibilidade)',
+        'Hostal simples: não esperar conforto de hotel; foco em localização',
+      ],
+    },
+    notas: 'Quarto Triplo · R$ 3.009 / €497 (3 noites, 3 adultos, incl. ISS) — não paga até check-in · cancelamento grátis até 06/abr 23:59. Ref: #5411031678 · PIN: 1204. Substituiu Numancia #5982852411 (cancelado).',
+    fotos: [],
+    precoTotalEur: 497,
+    precoNoiteEur: 165.67,
+    url: 'https://www.booking.com/hotel/es/hostal-fuentesol.pt-br.html',
+    cancelamento: { tipo: 'gratis', dataLimite: '2026-04-07', descricao: 'Cancelamento grátis antes de 07/abr · não paga até 05/abr' },
+    camas: { casal: 0, solteiro: 3, sofa: 0, descricao: 'Quarto Triplo — 3 camas de solteiro, banheiro privativo' },
+    tamanhoM2: null,
+    andar: 3,
+    recepcao24h: true,
+    checkInInfo: 'Check-in a partir de 12:30 — informar horário de chegada antecipadamente',
+    idiomasStaff: 'Espanhol, Inglês',
+    segurancaBairro: { nota: 9.6, descricao: 'Centro de Madrid — Puerta del Sol, uma das regiões mais movimentadas e seguras da cidade' },
+    transporteProxCidade: { modo: 'aviao', info: 'Voo MAD→FCO (12/abr) — Metro L2 Sol → Nuevos Ministerios → L8 → Barajas (~35 min)', estacaoKm: 0.15 },
+    dataAdicionado: '2026-03-02',
   },
   {
     id: 'hotel-beauty-palace',
@@ -168,15 +397,17 @@ const HOTEIS_SEED = [
     lng: 12.4964,
     nota: 8.0,
     numReviews: null,
-    precoNoite: 125.10,
-    precoTotal: 375.30,
+    // Preços em BRL (€375,30 × 6,07 = R$ 2.278,07 | €125,10/noite → R$ 759,36)
+    precoNoite: 759.36,
+    precoTotal: 2278.07,
     noites: 3,
     status: 'confirmado',
     bookingRef: '6549088429',
     pin: '4156',
     checkIn: '2026-04-12',
     checkOut: '2026-04-15',
-    taxaMunicipal: 45,
+    // Taxa municipal: €15/noite × 3 = €45 × 6,07 = R$ 273,15 (paga no hotel)
+    taxaMunicipal: 273.15,
     caucao: 0,
     comodidades: {
       banheiroPrive: true,
@@ -190,7 +421,20 @@ const HOTEIS_SEED = [
       academia: false
     },
     reviews: { positivo: [], negativo: [] },
-    notas: 'Taxa municipal de €45 (€15/noite × 3 noites). PIN: 4156. Ref: #6549088429',
+    notas: 'Referência original: €375,30 hospedagem + €45 taxa municipal (câmbio 6,07). Taxa municipal de R$ 273,15 (€45 = €15/noite × 3 noites) paga no hotel no check-out. PIN: 4156. Ref: #6549088429',
+    fotos: [],
+    precoTotalEur: 375.30,
+    precoNoiteEur: 125.10,
+    url: '',
+    cancelamento: { tipo: '', dataLimite: null, descricao: '' },
+    camas: { casal: null, solteiro: null, sofa: null, descricao: '' },
+    tamanhoM2: null,
+    andar: null,
+    recepcao24h: null,
+    checkInInfo: '',
+    idiomasStaff: 'Italiano, Inglês',
+    segurancaBairro: { nota: null, descricao: '' },
+    transporteProxCidade: { modo: 'trem', info: 'Trem AV Roma→Florença (15/abr) — Termini ~1,5 km', estacaoKm: 1.5 },
     dataAdicionado: '2026-03-01'
   }
 ];
