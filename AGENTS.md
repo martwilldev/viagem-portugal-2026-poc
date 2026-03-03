@@ -34,6 +34,30 @@
 - `localStorage` prefix: `diario2026_` (notas, gastos, avaliações — não editar em data.js)
 - Schema completo e exemplos: `diario/DIRETRIZ.md`
 
+#### ⚠️ Ao confirmar hotel — atualizar TODOS os 5 lugares em data.js
+
+Quando um hotel muda (confirmado, substituído ou cancelado), há **5 lugares** no arquivo que precisam ser atualizados. Não basta atualizar só 1 ou 2:
+
+| # | Campo | Onde fica | Afeta |
+|---|---|---|---|
+| 1 | `DIAS[n].hotel.nome` | Array `DIAS[]` | App diário |
+| 2 | `DIAS[n].atividades` | Array `DIAS[]` (tipo `hotel`) | Roteiro do dia |
+| 3 | `DIAS[n].alertas[]` | Array `DIAS[]` | Alertas do dia |
+| 4 | `DIAS[n].pontos[]` (tipo `hotel`) | Array `DIAS[]` | **Mapa — era o que estava errado** |
+| 5 | `CIDADES.{cidade}.rotas` (nós `de`/`para`) | Objeto `CIDADES{}` | Rotas/distâncias |
+
+**Por que o mapa ficou desatualizado:** ao confirmar Hostal Fuentesol, os campos 1–3 foram atualizados mas os campos 4 (pontos do mapa) e 5 (rotas nas CIDADES) foram esquecidos — continuavam apontando para "Apartamento Numancia" com coordenadas erradas.
+
+**Checklist ao confirmar hotel:**
+```
+[ ] DIAS[n].hotel.nome
+[ ] DIAS[n].atividades (check-in, saída, retorno)
+[ ] DIAS[n].alertas (remover pendente, adicionar booking/PIN)
+[ ] DIAS[n].pontos — tipo 'hotel' (nome + lat/lng corretos)
+[ ] CIDADES.{cidade}.rotas — nós de/para que referenciam o hotel
+[ ] Alertas de voos/trens vinculados ao hotel (ex: "voo confirmado: ...")
+```
+
 ### hospedagem/data.js — complementar
 - Ler o arquivo antes de qualquer edição
 - Se hotel confirmado: sincronizar nome/datas no `diario/data.js` também
