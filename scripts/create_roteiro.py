@@ -328,48 +328,30 @@ page_break()
 heading("3. HOSPEDAGEM CONFIRMADA", level=1)
 
 # MADRID
-heading("Madrid — Numancia Apartamento  (09/abr a 12/abr)", level=2, color=LARANJA)
-ok("Reserva confirmada e paga — Booking #5982852411")
-kv("Endereço",    "2 Calle de Pico de la Peña Golosa, Ponte de Vallecas, 28038 Madrid")
-kv("Booking #",   "5982852411", cv=AZUL, bold_v=True)
-kv("PIN acesso",  "6166",       cv=AZUL, bold_v=True)
-kv("Check-in",    "qui 09/abr — 15:00 a 00:00  (webapp + caução no cartão)")
-kv("Check-out",   "dom 12/abr — até 11:00  (sair ~06:00 para voo MAD–FCO)")
-kv("Telefone",    "+34 910 42 02 00")
-kv("Preço total", "€394 / R$ 2.390  (3 noites — já pago via Booking.com)")
-kv("Breakdown",   "Apto €302 + ISS 10% €30 + Taxa limpeza €62")
-
-para("O que tem no apartamento:", bold=True, color=AZUL, sb=6, sa=2)
-for item in ["Cozinha completa (fogão, geladeira, micro-ondas, utensílios) — economize no café da manhã",
-             "Máquina de lavar roupa — lavar no dia 11/abr antes de Roma",
-             "Banheiro privativo com banheira, secador",
-             "Wi-Fi, ar-condicionado, aquecimento, TV, ferro de passar",
-             "Sofá + sofá-cama — acomoda 3 adultos com conforto",
-             "Não tem café da manhã — usar cozinha ou supermercado próximo"]:
-    bullet(item)
+heading("Madrid — Hostal Fuentesol  (09/abr a 12/abr)", level=2, color=LARANJA)
+ok("Reserva confirmada — Booking #5411031678 — pagar €497 no check-in")
+kv("Endereço",    "Calle de la Victoria 2, Centro, 28012 Madrid (Metro Sol)")
+kv("Booking #",   "5411031678", cv=AZUL, bold_v=True)
+kv("PIN",         "1204",       cv=AZUL, bold_v=True)
+kv("Check-in",    "qui 09/abr — 12:30  (informar horário de chegada com antecedência)")
+kv("Check-out",   "dom 12/abr — até 11:00  (sair ~06:00 para voo MAD→FCO 07:05)")
+kv("Preço total", "€497 — pagar no check-in (não pré-pago)")
+kv("Quarto",      "Triplo — 3 adultos")
 
 para("", sb=4)
-alerta("CAUÇÃO €250 cobrada no cartão de crédito NA CHEGADA — devolvida em até 14 dias após check-out")
-alerta("ACESSO POR WEBAPP — smartphone com internet obrigatório para receber código de porta")
-alerta("Salvar o código OFFLINE (print screen) imediatamente após receber")
-alerta("CONTRATO DE LOCAÇÃO — assinar e devolver ao anfitrião ANTES da chegada")
-alerta("REGISTRO DE HÓSPEDES — obrigatório pela lei espanhola (via webapp antes do código)")
-alerta("Horário de silêncio: 22h–09h | Não fumar | Sem festas")
+alerta("PAGAR €497 NO CHECK-IN — reserva não pré-paga. Ter dinheiro ou cartão disponível.")
+alerta("INFORMAR horário estimado de chegada ao hostal com antecedência")
+alerta("CHECK-OUT até 11:00 — no dia 12/abr sair ~06:00 para voo 07:05 MAD→FCO")
 
-para("Como chegar:", bold=True, color=AZUL, sb=6, sa=2)
-bullet("Do aeroporto MAD:  Linha 8 → Nuevos Ministerios → Linha 1 → Puente de Vallecas (~37 min, €3–5)")
-bullet("Taxi do aeroporto: ~17 min (~€30–40)")
-bullet("Do centro (Sol):   Linha 1 direto = ~11 min (~€1,50/viagem)")
-bullet("Último metro: ~01:30h — após flamenco (23h) o metro ainda funciona")
+para("Como chegar do aeroporto MAD:", bold=True, color=AZUL, sb=6, sa=2)
+bullet("Metro Linha 8 → Nuevos Ministerios → Linha 1 → Sol (~35 min, €3–5)")
+bullet("Taxi: ~20 min (~€30–40)")
+bullet("Localização: Metro Sol — Puerta del Sol a 2 min a pé")
 
 para("Checklist pré-chegada Madrid:", bold=True, color=AZUL, sb=6, sa=2)
-bullet("☐  Assinar e devolver contrato de locação")
-bullet("☐  Completar registro de hóspedes na webapp")
-bullet("☐  Garantir cartão de crédito com €250 de limite disponível (caução)")
-bullet("☐  Salvar Booking 5982852411 e PIN 6166 offline")
-bullet("☐  Ter smartphone com internet para receber código")
-
-kv("Cancelamento grátis até", "03/abr/2026 23:59  (após: €166 sem reembolso)")
+bullet("☐  Salvar Booking #5411031678 e PIN 1204 offline")
+bullet("☐  Ter €497 disponível para pagamento no check-in")
+bullet("☐  Enviar horário estimado de chegada ao hostal")
 
 divider()
 
@@ -405,29 +387,62 @@ bullet("☐  Planejar chegada antes das 23:30 (controlar horário do voo MAD–F
 
 kv("Cancelamento grátis até", "06/abr/2026 23:59  (após: custo total sem reembolso)")
 
+divider()
 
-# ══════════════════════════════════════════════════════════════════════════════
-# 5. HOSPEDAGEM PENDENTE
-# ══════════════════════════════════════════════════════════════════════════════
-heading("4. HOSPEDAGEM PENDENTE — Zonas Recomendadas", level=1)
+# FLORENÇA
+heading("Florença — B&B Dante Alighieri  (15/abr a 16/abr)", level=2, color=MARROM)
+ok("Reserva confirmada e paga — Booking #5785284108")
+kv("Endereço",    "Piazza della Repubblica 3, 50123 Firenze")
+kv("Booking #",   "5785284108", cv=AZUL, bold_v=True)
+kv("PIN",         "4246",       cv=AZUL, bold_v=True)
+kv("Check-in",    "ter 15/abr — 14:00 a 21:00  (NÃO CHEGAR APÓS 21:00)")
+kv("Check-out",   "qua 16/abr — 08:00 a 11:00  (saída cedo para trem → Veneza)")
+kv("Preço",       "€198 total (€180 + €18 taxa municipal) — já pago")
 
-PEND_HOSP = [
-    ("Lisboa 1ª noite\n08/abr (1 noite)",    "Saldanha / Alameda",       "€70–100",  "Metro direto ao aeroporto (Linha Vermelha). Cancelamento grátis."),
-    ("Florença\n15–17/abr (2 noites)",        "SMN / Via Nazionale",      "€100–130", "Check-out 05:45 dia 17 — confirmar no hotel. Perto de Firenze SMN."),
-    ("Milão\n17–18/abr (1 noite)",            "Centrale / Brera / Isola", "€110–150", "Usar locker do hotel para malas no dia 18."),
-    ("Lisboa 2ª estadia\n18–20/abr (2 noites)","Campo Pequeno / Arroios", "€80–110",  "Check-out 08:00 dia 20 (voo 11:00). Metro direto ao aeroporto."),
-    ("Veneza (se pernoitar)",                  "Mestre — ao lado da estação","€70–110","Sem pernoite no plano atual. Só se mudar o itinerário."),
-]
+para("", sb=4)
+alerta("CHECK-IN até 21:00 — hostel fecha a noite. Coordenar chegada após trem Roma→Florença.")
+alerta("TAXA MUNICIPAL €18 incluída no preço — confirmar na chegada")
+alerta("CHECK-OUT cedo: trem para Veneza parte no dia 16/abr à tarde — deixar malas prontas")
 
-t3 = make_table(4, [3.5, 3.5, 2.0, 6.0],
-    ["Cidade / Período", "Zona Recomendada", "Faixa €/noite", "Observação"])
+para("Checklist pré-chegada Florença:", bold=True, color=AZUL, sb=6, sa=2)
+bullet("☐  Salvar Booking #5785284108 e PIN 4246 offline")
+bullet("☐  Confirmar horário de chegada (trem Roma→Florença ~15/abr manhã)")
+bullet("☐  Planejar check-in entre 14:00–21:00")
 
-for r_ in PEND_HOSP:
-    add_table_row(t3, r_, widths_cm=[3.5,3.5,2.0,6.0], size=9)
+divider()
 
-para("Regras obrigatórias: quarto e banheiro privativos. Cancelamento grátis até D-3. "
-     "3 adultos em todas as reservas. Checar taxa de turismo local incluída.",
-     italic=True, color=CINZA, size=9, sb=4)
+# VENEZA
+heading("Veneza — Il Giardino di Anna  (16/abr a 18/abr)", level=2, color=MARROM)
+ok("Reserva confirmada e paga — Booking #6553218442")
+kv("Endereço",    "Calle de la Misericordia 386, Cannaregio, Venezia")
+kv("Booking #",   "6553218442", cv=AZUL, bold_v=True)
+kv("PIN",         "6321",       cv=AZUL, bold_v=True)
+kv("Check-in",    "qua 16/abr — 15:00 a 23:00")
+kv("Check-out",   "sex 18/abr — 08:00 a 10:00  (sair cedo para trem VCE→MIL)")
+kv("Preço",       "€392 total (€360 + €32 taxa municipal) — já pago")
+
+para("", sb=4)
+alerta("CHECK-OUT até 10:00 — no dia 18/abr sair cedo para trem Veneza→Milão (voo 20:00 MXP)")
+alerta("LOCALIZAÇÃO: Cannaregio — usar vaporetto ou caminhar a pé pelos canais")
+
+para("Checklist pré-chegada Veneza:", bold=True, color=AZUL, sb=6, sa=2)
+bullet("☐  Salvar Booking #6553218442 e PIN 6321 offline")
+bullet("☐  Planejar rota de chegada: trem Florença→Veneza → Santa Lucia → vaporetto ou a pé")
+bullet("☐  Check-in entre 15:00–23:00 (chegar após trem da tarde)")
+
+divider()
+
+# LISBOA E MILÃO
+heading("4. HOSPEDAGEM SEM RESERVA FORMAL", level=1)
+
+para("Lisboa (08/abr — 1ª noite) e Lisboa (19–20/abr — 2ª estadia):", bold=True, color=AZUL, sb=4, sa=2)
+bullet("Casa da Vitória — Amora (irmã) — CONFIRMADO — sem custo")
+bullet("Chegada Lisboa 08/abr 11:45 (TAP TP48) — descanso antes do voo para Madrid no dia seguinte")
+bullet("Retorno Lisboa 20/abr — voo LIS→BEL 11:00 — sair casa às 08:00")
+
+para("Milão (18/abr):", bold=True, color=AZUL, sb=4, sa=2)
+bullet("Sem pernoite em Milão — apenas conexão aérea")
+bullet("Chegar Milão de trem (~13h–16h), voo MXP→LIS TAP TP827 às 20:00 — chegada LIS 22:00")
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -438,14 +453,14 @@ heading("5. TRANSPORTE INTERCIDADES", level=1)
 
 TRANSPORTE_IC = [
     # tipo, data, horario, trecho, cia, eur3p, status, cod, obs
-    ("Voo",     "09/abr","07:45→10:05","LIS → MAD",       "TAP TP1010",                "€270,88","PAGO",   "YDYXDH","Mala porão + Fast Track. Sair hotel 05:30 (taxi/VTC)."),
-    ("Voo",     "12/abr","manhã",      "MAD → FCO",       "Ryanair/Vueling/Iberia",    "—",      "PEND",   "—",     "Bagagem mão. Check-in online. Confirmar terminal."),
-    ("Voo",     "18/abr",">19:00",     "MIL → LIS",       "Ryanair/easyJet/TAP (LIN/MXP)","—",  "PEND",   "—",     "Confirmar aeroporto LIN vs MXP. Sair hotel 17:30."),
-    ("Voo",     "20/abr","11:00",      "LIS → Origem",    "—",                         "—",      "PEND",   "—",     "Sair hotel 08:00. Margem de 3h."),
-    ("Trem AV", "15/abr","~08:30",     "Roma → Firenze",  "Trenitalia / Italo",        "—",      "PEND",   "—",     "Assento reservado obrigatório. Comprar 30+ dias antes."),
-    ("Trem AV", "17/abr","06:30→08:35","Firenze → Venezia","Trenitalia / Italo",       "—",      "PEND",   "—",     "Saída hotel 06:15. Assento reservado."),
-    ("Trem",    "17/abr","~15:00",     "Venezia → Verona","Trenitalia (regional/AV)",  "—",      "PEND",   "—",     "Validar bilhete. Conferir plataforma. Não perder!"),
-    ("Trem AV", "17/abr","~18:00",     "Verona → Milão",  "Trenitalia / Italo",        "—",      "PEND",   "—",     "Chegar 20 min antes. Locker Verona para malas."),
+    ("Voo",     "07→08/abr","23:55→11:45","BEL → LIS",      "TAP TP48",           "R$14.864 (c/volta)","PAGO","YAJZAW","Voo de ida. Chegada Lisboa 08/abr 11:45."),
+    ("Voo",     "09/abr",  "07:45→10:05","LIS → MAD",       "TAP TP1010",         "€270,88",           "PAGO","YDYXDH","Mala porão. Sair casa 05:30 (VTC obrigatório)."),
+    ("Voo",     "12/abr",  "07:05→09:30","MAD → FCO",       "Air Europa UX1043",  "R$2.850,18",        "PAGO","8KO82L","PIN 2648. Sair hotel ~06:00. Check-in online."),
+    ("Voo",     "18/abr",  "20:00→22:00","MXP → LIS",       "TAP TP827",          "€352,17",           "PAGO","YEE3HH","Aeroporto MXP (Malpensa). Sair Milão ~17:00."),
+    ("Voo",     "20/abr",  "11:00→15:30","LIS → BEL",       "TAP TP51",           "(mesmo YAJZAW)",    "PAGO","YAJZAW","Sair casa 08:00. Check-in online abre 19/abr."),
+    ("Trem AV", "15/abr",  "~08:30",     "Roma → Firenze",  "Trenitalia / Italo", "—",                 "PEND","—",     "Assento reservado obrigatório. Comprar antecipado."),
+    ("Trem AV", "16/abr",  "tarde",      "Firenze → Venezia","Trenitalia / Italo","—",                 "PEND","—",     "Após Uffizi (manhã). Chegar Veneza à noite."),
+    ("Trem",    "18/abr",  "manhã",      "Venezia → Milão", "Trenitalia",         "—",                 "PEND","—",     "Chegar MXP c/ antecedência para voo 20:00."),
 ]
 
 t4 = make_table(9,
