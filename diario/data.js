@@ -152,16 +152,16 @@ const DIAS = [
     pais:      'Espanha',
     bandeira:  '🇪🇸',
 
-    hotel: { nome: 'Madrid Numancia', checkin: false, checkout: false },
+    hotel: { nome: 'Hostal Fuentesol', checkin: false, checkout: false },
 
     resumo: 'Dia cheio de museus em Madrid. Triângulo da Arte: Prado, Reina Sofía ou Thyssen-Bornemisza. Tarde na Malasaña ou Lavapiés.',
     atividades: [
-      { hora: '08:30', descricao: 'Saída do Apartamento Numancia', tipo: 'hotel' },
+      { hora: '08:30', descricao: 'Saída do Hostal Fuentesol (Victoria 2, Sol)', tipo: 'hotel' },
       { hora: '09:00', descricao: 'Museu do Prado (reservar ingresso online)', tipo: 'ingresso' },
       { hora: '13:00', descricao: 'Almoço próximo ao Prado', tipo: 'refeicao' },
       { hora: '15:00', descricao: 'Museu Reina Sofía (Guernica de Picasso)', tipo: 'ingresso' },
       { hora: '18:00', descricao: 'Bairro de Malasaña (pinturas, bares)', tipo: 'passeio' },
-      { hora: '23:00', descricao: 'Retorno ao Apartamento Numancia', tipo: 'hotel' },
+      { hora: '23:00', descricao: 'Retorno ao Hostal Fuentesol', tipo: 'hotel' },
     ],
     dresscode: {
       geral:   'Confortável para caminhada — sapatos fechados nos museus',
@@ -189,7 +189,7 @@ const DIAS = [
     ],
     transporte: {
       descricao: 'A pé e metrô',
-      opcoes: ['L1 Azul: Numancia → Sol (~4 paradas)', 'A pé entre Prado, Reina Sofía e Thyssen (~10 min)'],
+      opcoes: ['Fuentesol fica em Sol — a pé até Prado (~15 min) ou Metro L1 Sol → Atocha', 'A pé entre Prado, Reina Sofía e Thyssen (~10 min)'],
     },
     lat: 40.4168, lng: -3.7038, zoom: 14,
     pontos: [
@@ -197,7 +197,7 @@ const DIAS = [
       { nome: 'Museu Reina Sofía', lat: 40.4082, lng: -3.6943, tipo: 'atracao' },
       { nome: 'Thyssen-Bornemisza', lat: 40.4155, lng: -3.6945, tipo: 'atracao' },
       { nome: 'Parque del Retiro', lat: 40.4152, lng: -3.6844, tipo: 'atracao' },
-      { nome: 'Apartamento Numancia', lat: 40.3974, lng: -3.6979, tipo: 'hotel' },
+      { nome: 'Hostal Fuentesol (Victoria 2, Sol)', lat: 40.4158, lng: -3.7029, tipo: 'hotel' },
     ],
   },
 
@@ -211,17 +211,17 @@ const DIAS = [
     pais:      'Espanha',
     bandeira:  '🇪🇸',
 
-    hotel: { nome: 'Madrid Numancia', checkin: false, checkout: false },
+    hotel: { nome: 'Hostal Fuentesol', checkin: false, checkout: false },
 
     resumo: 'Último dia completo em Madrid. Palácio Real, Plaza Mayor, mercado de El Rastro (sábado) e compras na Gran Vía.',
     atividades: [
-      { hora: '09:00', descricao: 'Saída do Apartamento Numancia', tipo: 'hotel' },
+      { hora: '09:00', descricao: 'Saída do Hostal Fuentesol (Victoria 2, Sol)', tipo: 'hotel' },
       { hora: '09:30', descricao: 'Palácio Real de Madrid (ingresso ~€12)', tipo: 'ingresso' },
       { hora: '11:30', descricao: 'Plaza Mayor + arredores', tipo: 'passeio' },
       { hora: '13:00', descricao: 'Almoço na Plaza Mayor ou arredores', tipo: 'refeicao' },
       { hora: '15:00', descricao: 'Gran Vía — compras / passeio', tipo: 'compra' },
       { hora: '18:00', descricao: 'Bairro de La Latina (bares, tapas)', tipo: 'passeio' },
-      { hora: '21:00', descricao: 'Retorno ao Apartamento Numancia', tipo: 'hotel' },
+      { hora: '21:00', descricao: 'Retorno ao Hostal Fuentesol', tipo: 'hotel' },
     ],
     dresscode: {
       geral:   'Confortável — sábado é movimentado',
@@ -231,7 +231,7 @@ const DIAS = [
       { nome: 'Palácio Real', hora: '09:30', local: 'Calle de Bailén, s/n', confirmado: false, codigo: '', alerta: 'Comprar online evita fila — €12/pessoa' },
     ],
     alertas: [
-      'Checkout do Numancia é 12/abr — preparar malas essa noite',
+      'Checkout Hostal Fuentesol é 12/abr — preparar malas essa noite',
       'Confirmar voo MAD→FCO para amanhã (12/abr) — pendente',
     ],
     dicas: [
@@ -256,7 +256,7 @@ const DIAS = [
       { nome: 'Plaza Mayor', lat: 40.4154, lng: -3.7074, tipo: 'atracao' },
       { nome: 'Gran Vía', lat: 40.4199, lng: -3.7049, tipo: 'atracao' },
       { nome: 'Chocolatería San Ginés', lat: 40.4159, lng: -3.7082, tipo: 'restaurante' },
-      { nome: 'Apartamento Numancia', lat: 40.3974, lng: -3.6979, tipo: 'hotel' },
+      { nome: 'Hostal Fuentesol (Victoria 2, Sol)', lat: 40.4158, lng: -3.7029, tipo: 'hotel' },
     ],
   },
 
@@ -321,7 +321,7 @@ const DIAS = [
       { nome: 'Roma Beauty Palace', lat: 41.9035, lng: 12.5018, tipo: 'hotel' },
       { nome: 'Fontana di Trevi', lat: 41.9009, lng: 12.4833, tipo: 'atracao' },
       { nome: 'Piazza Navona', lat: 41.8992, lng: 12.4731, tipo: 'atracao' },
-      { nome: 'Piazza del Popolo (free tour noturno)', lat: 41.9111, lng: 12.4766, tipo: 'atracao' },
+      { nome: 'Ponto de encontro free tour noturno — Piazza del Popolo (frente à Igreja Santa Maria del Popolo)', lat: 41.9111, lng: 12.4766, tipo: 'metro' },
       { nome: 'Roma Termini', lat: 41.9004, lng: 12.5011, tipo: 'metro' },
       { nome: 'Trastevere', lat: 41.8876, lng: 12.4696, tipo: 'atracao' },
     ],
@@ -483,11 +483,11 @@ const DIAS = [
       { hora: '08:00', descricao: 'Checkout Beauty Palace (antes das 11h)', tipo: 'hotel' },
       { hora: '',      descricao: 'Trem AV Roma Termini → Firenze SMN (~1h30, ~€20–35/pessoa)', tipo: 'transporte' },
       { hora: '',      descricao: 'Chegada Firenze Santa Maria Novella', tipo: 'transporte' },
-      { hora: '',      descricao: 'Check-in hotel Florença (a confirmar)', tipo: 'hotel' },
-      { hora: 'tarde', descricao: 'Catedral Duomo (exterior gratuito, interior grátis)', tipo: 'passeio' },
-      { hora: 'tarde', descricao: 'Ponte Vecchio + margem do Arno', tipo: 'passeio' },
-      { hora: 'noite', descricao: 'Jantar em Oltrarno (bairro autêntico)', tipo: 'refeicao' },
-      { hora: '22:00', descricao: 'Retorno ao hotel (Florença)', tipo: 'hotel' },
+      { hora: '14:00', descricao: 'Check-in B&B Dante Alighieri (Piazza della Repubblica 3 — check-in 14:00–21:00)', tipo: 'hotel' },
+      { hora: '15:00', descricao: 'Catedral Duomo (exterior gratuito, interior grátis)', tipo: 'passeio' },
+      { hora: '17:00', descricao: 'Ponte Vecchio + margem do Arno', tipo: 'passeio' },
+      { hora: '19:30', descricao: 'Jantar em Oltrarno (bairro autêntico)', tipo: 'refeicao' },
+      { hora: '22:00', descricao: 'Retorno ao B&B Dante Alighieri', tipo: 'hotel' },
     ],
     dresscode: {
       geral:   'Casual elegante — Florença é fashionista',
@@ -497,7 +497,7 @@ const DIAS = [
       { nome: 'Complexo do Duomo (Cupola Brunelleschi + Campanile)', hora: '', local: 'Piazza del Duomo', confirmado: false, codigo: '', alerta: 'Reservar online ANTES — brunelleschi.opera.duomo.firenze.it' },
     ],
     alertas: [
-      'PENDENTE: reservar hospedagem em Florença',
+      'B&B Dante Alighieri: Booking #5785284108, PIN 4246 · check-in 14:00–21:00 · check-out 08:00–11:00',
       'PENDENTE: comprar trem AV Roma→Florença para 15/abr (Italo ou Trenitalia)',
       'Uffizi muito disputado — reservar online com antecedência',
     ],
@@ -526,7 +526,7 @@ const DIAS = [
       { nome: 'Firenze SMN (estação)', lat: 43.7757, lng: 11.2480, tipo: 'metro' },
       { nome: 'Piazzale Michelangelo', lat: 43.7629, lng: 11.2654, tipo: 'atracao' },
       { nome: 'All\'Antico Vinaio', lat: 43.7696, lng: 11.2578, tipo: 'restaurante' },
-      { nome: 'Hotel Florença — zona SMN/Via Nazionale (a confirmar)', lat: 43.7740, lng: 11.2543, tipo: 'hotel' },
+      { nome: 'B&B Dante Alighieri (Piazza della Repubblica 3)', lat: 43.7731, lng: 11.2484, tipo: 'hotel' },
     ],
   },
 
@@ -544,7 +544,7 @@ const DIAS = [
 
     resumo: 'Manhã e tarde em Florença: Uffizi, Boboli, Piazzale Michelangelo. À tarde/noite: trem Florença→Veneza. Check-in em Veneza (Cannaregio).',
     atividades: [
-      { hora: '09:45', descricao: 'Saída do hotel (Florença)', tipo: 'hotel' },
+      { hora: '09:45', descricao: 'Saída do B&B Dante Alighieri (Piazza della Repubblica 3)', tipo: 'hotel' },
       { hora: '10:00', descricao: 'Galeria dos Uffizi — tour guiado Civitatis (guia português, sem fila, ~1h30–2h)', tipo: 'ingresso' },
       { hora: '12:30', descricao: 'Almoço próximo aos Uffizi', tipo: 'refeicao' },
       { hora: '14:00', descricao: 'Palazzo Vecchio (exterior) + Piazza della Signoria', tipo: 'passeio' },
@@ -587,11 +587,12 @@ const DIAS = [
     },
     lat: 45.4413, lng: 12.3211, zoom: 14,
     pontos: [
+      { nome: 'Ponto de encontro Civitatis Uffizi — Estátua Nicola Pisano (Piazzale degli Uffizi 6)', lat: 43.7677, lng: 11.2556, tipo: 'metro' },
       { nome: 'Galeria dos Uffizi (Florença)', lat: 43.7678, lng: 11.2553, tipo: 'atracao' },
       { nome: 'Piazzale Michelangelo (Florença)', lat: 43.7629, lng: 11.2654, tipo: 'atracao' },
       { nome: 'Firenze SMN (partida)', lat: 43.7762, lng: 11.2482, tipo: 'metro' },
       { nome: 'Venezia Santa Lucia (chegada)', lat: 45.4413, lng: 12.3211, tipo: 'metro' },
-      { nome: 'Hotel Veneza (a confirmar)', lat: 45.4388, lng: 12.3350, tipo: 'hotel' },
+      { nome: 'Il giardino di Anna (Calle de la Misericordia 386, Cannaregio)', lat: 45.4434, lng: 12.3269, tipo: 'hotel' },
     ],
   },
 
@@ -609,6 +610,7 @@ const DIAS = [
 
     resumo: 'Dia completo em Veneza. Basilica di San Marco, Palazzo Ducale, Ponte di Rialto, vaporetto pelo Canal Grande. Explorar Dorsoduro e Cannaregio.',
     atividades: [
+      { hora: '08:45', descricao: 'Saída do Il giardino di Anna (Calle de la Misericordia 386, Cannaregio)', tipo: 'hotel' },
       { hora: '09:00', descricao: 'Vaporetto linha 1 pelo Canal Grande', tipo: 'transporte' },
       { hora: '10:00', descricao: 'Piazza San Marco + Basílica (entrada coberta)', tipo: 'passeio' },
       { hora: '11:30', descricao: 'Palazzo Ducale (reservar ingresso)', tipo: 'ingresso' },
@@ -660,7 +662,7 @@ const DIAS = [
       { nome: 'Basílica di San Marco', lat: 45.4345, lng: 12.3390, tipo: 'atracao' },
       { nome: 'Palazzo Ducale', lat: 45.4337, lng: 12.3408, tipo: 'atracao' },
       { nome: 'Ponte di Rialto', lat: 45.4380, lng: 12.3359, tipo: 'atracao' },
-      { nome: 'Hotel Veneza (a confirmar)', lat: 45.4388, lng: 12.3350, tipo: 'hotel' },
+      { nome: 'Il giardino di Anna (Calle de la Misericordia 386, Cannaregio)', lat: 45.4434, lng: 12.3269, tipo: 'hotel' },
     ],
   },
 
@@ -743,12 +745,12 @@ const DIAS = [
     resumo: 'Chegada a Lisboa (possivelmente de madrugada). Descanso na casa da Vitória em Amora. Dia leve: Belém, pastéis, bairros históricos. Última noite europeia.',
     atividades: [
       { hora: '',      descricao: 'Chegada Lisboa LIS (voo MIL→LIS)', tipo: 'transporte' },
-      { hora: '',      descricao: 'Check-in hotel Lisboa (2ª estadia — a confirmar)', tipo: 'hotel' },
+      { hora: '',      descricao: 'Traslado aeroporto LIS → Casa da Vitória (Amora) — Uber/táxi ~30 min', tipo: 'transporte' },
       { hora: 'manhã', descricao: 'Descanso (dependendo do horário de chegada)', tipo: 'hotel' },
       { hora: '14:00', descricao: 'Belém: Torre de Belém + Mosteiro dos Jerônimos', tipo: 'passeio' },
       { hora: '16:00', descricao: 'Pastéis de Belém (fábrica original)', tipo: 'refeicao' },
       { hora: '18:00', descricao: 'Tramway 28 pelo centro histórico', tipo: 'passeio' },
-      { hora: '20:00', descricao: 'Retorno ao hotel (Lisboa 2ª estadia)', tipo: 'hotel' },
+      { hora: '20:00', descricao: 'Retorno à casa da Vitória — Amora', tipo: 'hotel' },
     ],
     dresscode: {
       geral:   'Casual — última noite europeia, aproveitar!',
