@@ -232,7 +232,7 @@ const DIAS = [
     ],
     alertas: [
       'Checkout Hostal Fuentesol é 12/abr — preparar malas essa noite',
-      'Confirmar voo MAD→FCO para amanhã (12/abr) — pendente',
+      'Voo MAD→FCO confirmado: Air Europa UX1043 · 07:05→09:30 · Ref 8KO82L · PIN 2648 · sair hotel ~06:00',
     ],
     dicas: [
       'El Rastro: maior mercado de pulgas de Espanha, mas fecha às 14h',
