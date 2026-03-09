@@ -419,6 +419,21 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
 .atividade-dot.compra     { background: #e91e63; }
 
 .atividade-desc { font-size: 0.88rem; line-height: 1.45; }
+.atividade-link {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 5px;
+  padding: 1px 5px;
+  font-size: 0.73rem;
+  color: var(--primary);
+  background: rgba(30,136,229,0.07);
+  border: 1px solid rgba(30,136,229,0.22);
+  border-radius: 3px;
+  text-decoration: none;
+  vertical-align: middle;
+  transition: background 0.15s, color 0.15s;
+}
+.atividade-link:hover { background: rgba(30,136,229,0.18); color: var(--primary-dark); }
 
 /* Dress code */
 .dresscode-geral {
@@ -1024,4 +1039,286 @@ main { max-width: 1100px; margin: 0 auto; padding: 24px 20px; }
   gap: 8px;
   border-top: 1px solid var(--border);
   background: var(--surface2);
+}
+
+/* ============================================================
+   ABA HOTÉIS
+   ============================================================ */
+.hoteis-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.hoteis-stat {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px 14px;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.hoteis-stat-valor {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+  margin-bottom: 5px;
+}
+.hoteis-stat-label {
+  display: block;
+  font-size: 0.73rem;
+  color: var(--muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hoteis-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hotel-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.hotel-card-header {
+  padding: 14px 18px 12px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+.hotel-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+.hotel-cidade {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.hotel-nome {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+.hotel-datas {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.hotel-card-body {
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.hotel-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.87rem;
+  line-height: 1.45;
+}
+.hotel-row-icon {
+  flex-shrink: 0;
+  width: 20px;
+  text-align: center;
+}
+.hotel-row-pagamento {
+  background: var(--warning-bg);
+  border-left: 3px solid var(--warning);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 6px 10px 6px 8px;
+}
+.hotel-pin {
+  display: inline-block;
+  background: #1565c0;
+  color: white;
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.9em;
+  letter-spacing: 0.12em;
+}
+.hotel-cancel-ok  { color: var(--success); font-size: 0.84rem; }
+.hotel-cancel-nao { color: var(--danger);  font-size: 0.84rem; }
+.hotel-nota {
+  font-size: 0.83rem;
+  color: var(--muted);
+  font-style: italic;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  margin-top: 2px;
+}
+.hotel-alertas {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hotel-alerta-item {
+  font-size: 0.83rem;
+  padding: 6px 10px;
+  background: var(--danger-bg);
+  border-left: 3px solid var(--danger);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .hoteis-summary { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ============================================================
+   ABA FINANCEIRO
+   ============================================================ */
+
+/* Resumo 4 cards no topo */
+.fin-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.fin-stat {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fin-stat-icone { font-size: 1.3rem; }
+.fin-stat-valor {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+}
+.fin-stat-label { font-size: 0.78rem; color: var(--muted); }
+.fin-stat-sub   { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+/* Seções */
+.fin-section {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+.fin-section h3 { margin-bottom: 14px; }
+
+/* Filtros */
+.fin-filtros {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.fin-filtro-btn {
+  padding: 5px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: all 0.14s;
+}
+.fin-filtro-btn:hover  { border-color: var(--primary); color: var(--primary); }
+.fin-filtro-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* Tabela */
+.fin-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.fin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+.fin-table th {
+  background: var(--surface2);
+  padding: 9px 12px;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+.fin-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.fin-table tr:last-child td { border-bottom: none; }
+.fin-table tbody tr:hover { background: var(--surface2); }
+.fin-tipo {
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.fin-item-cell  { min-width: 200px; font-weight: 500; }
+.fin-data-cell  { white-space: nowrap; color: var(--muted); font-size: 0.82rem; }
+.fin-valor-cell { white-space: nowrap; font-weight: 700; color: var(--text); }
+.fin-codigo-cell{ font-family: monospace; font-size: 0.8rem; color: var(--primary); white-space: nowrap; }
+.fin-obs-cell   { color: var(--muted); font-size: 0.8rem; min-width: 160px; }
+.fin-total-row td {
+  background: var(--surface2);
+  font-size: 0.88rem;
+  border-top: 2px solid var(--border);
+}
+
+/* Barras de cidades */
+.fin-cidades-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fin-cidade-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 80px 100px;
+  align-items: center;
+  gap: 12px;
+}
+.fin-cidade-nome { font-size: 0.88rem; font-weight: 600; }
+.fin-bar-wrap {
+  background: var(--surface2);
+  border-radius: 4px;
+  height: 18px;
+  overflow: hidden;
+}
+.fin-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+.fin-cidade-eur { font-weight: 700; font-size: 0.88rem; text-align: right; }
+.fin-cidade-brl { font-size: 0.78rem; color: var(--muted); text-align: right; }
+
+@media (max-width: 860px) {
+  .fin-summary { grid-template-columns: repeat(2, 1fr); }
+  .fin-cidade-row { grid-template-columns: 80px 1fr 70px 90px; }
+}
+@media (max-width: 560px) {
+  .fin-summary { grid-template-columns: 1fr 1fr; }
+  .fin-cidade-row { grid-template-columns: 70px 1fr 60px; }
+  .fin-cidade-brl { display: none; }
 }

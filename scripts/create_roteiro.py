@@ -559,15 +559,15 @@ DIAS_DADOS = [
     "num": 2, "data": "09/abr/26 (Qui)", "cidade": "Lisboa → Madrid",
     "obj": "Voo TAP TP1010 07:45 — Ref YDYXDH — Chegada Madrid 10:05",
     "dicas": "Taxi/VTC obrigatório às 05:30 (metro abre 06:30). Check-in online D-1.",
-    "obrig": "Boarding pass, passaporte, bagagem 40×20×25 cm, Booking #5982852411, PIN 6166, cartão com €250.",
-    "pins": "Madrid Numancia 40.3886,−3.6580 | Aeroporto MAD 40.4928,−3.5933",
+    "obrig": "Boarding pass, passaporte, bagagem 40×20×25 cm, Booking #5411031678 Fuentesol, PIN 1204.",
+    "pins": "Hostal Fuentesol 40.4158,−3.7029 | Aeroporto MAD 40.4928,−3.5933",
     "cor": "Transito",
     "ativ": [
       ("05:30","Saída hotel → Aeroporto LIS (taxi/VTC OBRIGATÓRIO)","20 min","€18 (3p)","VTC/taxi","—","Metro só abre 06:30 — NÃO DÁ TEMPO!","Pago"),
       ("07:45","VOO CONFIRMADO TAP TP1010 LIS → MAD (cheg. 10:05) — YDYXDH","1h20","€270,88 (3p)","Voo","YDYXDH","Mala porão + Fast Track inclusos","PAGO"),
-      ("10:45","Aeroporto MAD → Madrid Numancia (L8→L1 Puente Vallecas)","40 min","€9–15 metro","Metro/taxi","—","L8→Nuevos Ministerios→L1→Puente Vallecas. Chegada ~11:30","Pago"),
-      ("13:30","Almoço rápido (Vallecas ou centro)","1h","€42 (3p)","A pé","—","—","Pago"),
-      ("15:00","Check-in Madrid Numancia — webapp + caução €250","30 min","€0 (caução retida)","—","Booking 5982852411 / PIN 6166","Ter smartphone + cartão + documento","Obrigatório"),
+      ("10:20","MAD → Hostal Fuentesol (Sol) — Táxi gratuito Genius Booking.com (~16 min) | Alt: Metro L8→Sol (~35 min, ~€5)","16 min","€0 (Genius grátis)","Táxi Genius","Booking #5411031678","Solicitar antecipadamente na confirmação Booking.com","Grátis"),
+      ("12:30","Check-in Hostal Fuentesol — pagar €497 no balcão (quarto triplo) · informar horário de chegada com antecedência","30 min","€497","—","Booking 5411031678 / PIN 1204","Levar dinheiro/cartão para pagar no check-in","Obrigatório"),
+      ("13:30","Almoço próximo ao hotel (Sol/Gran Vía — no centro!)","1h","€42 (3p)","A pé","—","Hotel fica a 150m da Puerta del Sol","Pago"),
       ("16:00","Passeio Gran Vía / Sol","1h","Grátis","Metro","—","Descansar no apt. se cansaço","Grátis"),
       ("20:00","Tapas — Sol / Gran Vía","1h","€53 (3p)","A pé","Reserva?","—","Pago"),
     ],
@@ -956,10 +956,9 @@ para("O total por cidade não inclui reserva de risco nem transporte intercidade
 heading("Já Pago (pré-viagem)", level=2, color=VERDE, sb=8)
 JA_PAGO = [
     ("Voo LIS→MAD TAP TP1010 (3 adultos)", "—", 270.88, 1644, "Mastercard *0330", "YDYXDH", "PAGO"),
-    ("Apartamento Madrid Numancia (3 noites)", "—", 394.00, 2390, "Booking.com", "5982852411", "PAGO"),
     ("Hotel Roma Beauty Palace (3 noites)", "—", 375.30, 2272, "Booking.com", "6549088429", "PAGO"),
+    ("Hostal Fuentesol Madrid (3 noites)", "no check-in", 497.00, 3009, "Dinheiro/cartão", "5411031678", "PENDENTE"),
     ("Taxa municipal Roma (na propriedade)", "12–15/abr", 45.00, 273, "Dinheiro/cartão", "—", "PENDENTE"),
-    ("Caução Madrid (estornada em 14 dias)", "09/abr", 250.00, 1518, "Mastercard *0330", "—", "CAUÇÃO"),
 ]
 t9 = make_table(7, [4.5, 1.8, 1.8, 1.8, 2.5, 2.0, 2.0],
     ["Item", "Data", "€", "R$", "Pagamento", "Ref", "Status"])
@@ -989,7 +988,7 @@ bullet("Madrid:  +34 917 004 650")
 bullet("Roma:    +39 06 491 269")
 
 para("Hospedagem confirmada:", bold=True, color=AZUL, sb=6, sa=2)
-bullet("Madrid Numancia:     +34 910 42 02 00  |  Booking #5982852411  |  PIN 6166")
+bullet("Madrid Fuentesol:    +34 915 21 66 74  |  Booking #5411031678  |  PIN 1204")
 bullet("Roma Beauty Palace:  +39 329 222 4441  |  Booking #6549088429  |  PIN 4156")
 
 para("Seguro viagem (preencher após contratar):", bold=True, color=AZUL, sb=6, sa=2)

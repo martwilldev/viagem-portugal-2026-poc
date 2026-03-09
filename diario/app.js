@@ -70,6 +70,8 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     } else if (tab === 'mapa') {
       renderMapa(diaAtivo);
     }
+    if (tab === 'hoteis') renderHoteis();
+    if (tab === 'financeiro') renderFinanceiro();
   });
 });
 
@@ -173,25 +175,27 @@ function renderHoje() {
 
 function renderPendentes() {
   const pendentes = [
-    'Hospedagem Lisboa 1ª noite',
-    'Voo MAD→FCO (12/abr)',
-    'Voo MIL→LIS (18/abr noite)',
-    'Voo LIS→Origem (20/abr 11:00)',
-    'Trem Roma→Florença (15/abr)',
-    'Trem Florença→Veneza (17/abr 06:30)',
-    'Trens VCE→VRN e VRN→MIL',
-    'Ingressos Coliseu guiado (13/abr) — Civitatis',
-    'Ingressos Vaticanos guiado (14/abr) — Civitatis',
-    'Hospedagem Florença',
-    'Hospedagem Milão',
-    'Hospedagem Lisboa 2ª estadia',
-    'Seguro viagem Schengen',
+    'Trem AV Roma→Florença (15/abr) — trenitalia.com ou italotreno.it',
+    'Trem Florença→Veneza (noite 16/abr) — trenitalia.com ou italotreno.it',
+    'Trem Veneza→Milão (18/abr ~13:30) — trenitalia.com ou italotreno.it',
+  ];
+  const confirmados = [
+    'Voos: BEL→LIS, LIS→MAD, MAD→FCO, MXP→LIS, LIS→BEL — todos confirmados ✅',
+    'Hotéis: Madrid (Fuentesol), Roma (Beauty Palace), Florença (B&B Dante), Veneza (Il giardino di Anna) ✅',
+    'Tours Civitatis: free tour noturno, Vaticano, Coliseu, Uffizi — todos confirmados ✅',
+    'Seguro viagem Ciclic 250 VIP — 3 apólices confirmadas ✅',
   ];
   return `
     <div class="alerta-card">
       <h4>⚠️ Pendentes antes da viagem</h4>
       <ul>
         ${pendentes.map(p => `<li>${p}</li>`).join('')}
+      </ul>
+    </div>
+    <div class="alerta-card" style="border-left-color: var(--success, #48bb78); background: rgba(72,187,120,0.08)">
+      <h4>✅ Já confirmado</h4>
+      <ul>
+        ${confirmados.map(p => `<li>${p}</li>`).join('')}
       </ul>
     </div>`;
 }
@@ -301,6 +305,9 @@ function renderTimeline() {
       if (dia.ingressos?.some(i => i.confirmado))  badges.push(`<span class="badge badge-confirmado">✅ ingresso</span>`);
       if (dia.hotel?.checkin)  badges.push(`<span class="badge badge-pendente">check-in</span>`);
       if (dia.hotel?.checkout) badges.push(`<span class="badge badge-pendente">checkout</span>`);
+      if (dia.hotel?.nome?.startsWith('Sem hotel')) badges.push(`<span class="badge badge-pendente">🧳 conexão</span>`);
+      const temTransportePendente = dia.alertas?.some(a => /pendente/i.test(a) && /trem/i.test(a));
+      if (temTransportePendente) badges.push(`<span class="badge badge-urgente">🚂 trem pendente</span>`);
       if (eHoje) badges.push(`<span class="badge badge-confirmado">HOJE</span>`);
 
       const atMeta = dia.atividades?.[0]?.descricao || dia.resumo?.slice(0, 60) + '…' || '';
@@ -526,7 +533,7 @@ function renderAtividadesHtml(atividades) {
         <li class="atividade-item">
           <span class="atividade-hora">${a.hora || ''}</span>
           <span class="atividade-dot ${a.tipo || 'passeio'}"></span>
-          <span class="atividade-desc">${a.descricao}</span>
+          <span class="atividade-desc">${a.descricao}${a.url ? ` <a href="${a.url}" target="_blank" rel="noopener noreferrer" class="atividade-link" title="Abrir site">↗</a>` : ''}</span>
         </li>`).join('')}
     </ul>`;
 }
@@ -950,6 +957,501 @@ function deletarAvali(id) {
   ls('avaliacoes', avaliacoes);
   renderAvaliacoes();
   showToast('Removido');
+}
+
+// ── ABA HOTÉIS ───────────────────────────────────────────────
+
+const HOTEIS_INFO = [
+  {
+    cidade: 'Lisboa', cidadeId: 'lisboa-ida', bandeira: '🇵🇹',
+    noites: 1, checkin: '2026-04-08', checkout: '2026-04-09',
+    status: 'informal',
+    nome: 'Casa da Vitória (irmã)',
+    endereco: 'Praça António José de Almeida, Porta 2, 1º Dto, 2845-343 Amora, Seixal',
+    lat: 38.6220, lng: -9.0992,
+    preco: 0, taxaMunicipal: 0,
+    booking: null, pin: null,
+    checkinHora: null, checkoutHora: '05:30 (dia 09/abr)',
+    telefone: null,
+    pagamento: null,
+    cancelamento: null,
+    alertas: ['Saída 05:30 dia 09/abr para aeroporto LIS — VTC/Uber (~30 min)'],
+    notas: 'Hospedagem na casa da irmã Vitória. Sul do Tejo (Seixal), ~30 min do aeroporto. Gratuito.',
+  },
+  {
+    cidade: 'Madrid', cidadeId: 'madrid', bandeira: '🇪🇸',
+    noites: 3, checkin: '2026-04-09', checkout: '2026-04-12',
+    status: 'confirmado',
+    nome: 'Hostal Fuentesol — Quarto Triplo',
+    endereco: 'Victoria, 2, 3º izq., Centro, 28012 Madrid',
+    lat: 40.4158, lng: -3.7029,
+    preco: 497, taxaMunicipal: 0,
+    booking: '5411031678', pin: '1204',
+    checkinHora: '12:30', checkoutHora: '11:00 (sair ~06:00)',
+    telefone: '+34 915 21 66 74',
+    pagamento: '⚠️ Pagar €497 no check-in — levar dinheiro/cartão',
+    cancelamento: null,
+    alertas: [
+      'TÁXI GRATUITO Genius: solicitar via Booking.com na confirmação #5411031678 antes do embarque (MAD→Fuentesol, ~16 min, até 3p)',
+      'Informar horário de chegada com antecedência · check-in a partir 12:30',
+      'Checkout ~06:00 dia 12/abr — voo MAD→FCO 07:05 (sair cedo)',
+    ],
+    notas: 'Central, próximo à Puerta del Sol e Gran Vía. Valor a pagar no check-in.',
+  },
+  {
+    cidade: 'Roma', cidadeId: 'roma', bandeira: '🇮🇹',
+    noites: 3, checkin: '2026-04-12', checkout: '2026-04-15',
+    status: 'confirmado',
+    nome: 'Hotel Beauty Palace — Vertex Group',
+    endereco: 'Via Principe Amedeo 79, Estação Termini, 00185 Roma',
+    lat: 41.9035, lng: 12.5018,
+    preco: 375.30, taxaMunicipal: 45,
+    booking: '6549088429', pin: '4156',
+    checkinHora: '14:00–23:30', checkoutHora: '05:00–10:00',
+    telefone: '+39 329 222 4441',
+    pagamento: '€375,30 JÁ PAGO · Falta pagar €45 taxa municipal no check-out (€15/p × 3p × 3n)',
+    cancelamento: null,
+    alertas: [
+      'Sobretaxa €30 se chegar após 23:30 — avisar recepção com horário de chegada (Beauty Palace chega ~11:00 dia 12/abr)',
+      'Checkout: janela 05:00–10:00 — sair ~08:00 dia 15/abr (trem Roma→Florença)',
+    ],
+    notas: 'Próximo à Estação Termini. €375,30 já pago. €45 taxa municipal pagar no check-out.',
+  },
+  {
+    cidade: 'Florença', cidadeId: 'florenca', bandeira: '🇮🇹',
+    noites: 1, checkin: '2026-04-15', checkout: '2026-04-16',
+    status: 'confirmado',
+    nome: 'B&B Dante Alighieri',
+    endereco: 'Piazza della Repubblica 3, 50123 Firenze',
+    lat: 43.7731, lng: 11.2484,
+    preco: 198, taxaMunicipal: 0,
+    booking: '5785284108', pin: '4246',
+    checkinHora: '14:00–21:00', checkoutHora: '08:00–11:00',
+    telefone: null,
+    pagamento: '€198 JÁ PAGO (€180 + €18 taxa municipal inclusa)',
+    cancelamento: 'Grátis até 11/abr (prazo expirado)',
+    alertas: [
+      'Trem Florença→Veneza ~06:30 dia 17 — exigir check-out 06:00 ou guarda-volumes disponível de madrugada',
+    ],
+    notas: 'Zona SMN (Santa Maria Novella) — central para a estação de trem Firenze SMN.',
+  },
+  {
+    cidade: 'Veneza', cidadeId: 'veneza', bandeira: '🇮🇹',
+    noites: 2, checkin: '2026-04-16', checkout: '2026-04-18',
+    status: 'confirmado',
+    nome: 'Il giardino di Anna',
+    endereco: 'Calle de la Misericordia 386, Cannaregio, 30121 Venezia',
+    lat: 45.4434, lng: 12.3269,
+    preco: 392, taxaMunicipal: 0,
+    booking: '6553218442', pin: '6321',
+    checkinHora: '15:00–23:00', checkoutHora: '08:00–10:00',
+    telefone: '+39 342 041 8724',
+    pagamento: '€392 JÁ PAGO (€360 + €32 taxa municipal inclusa)',
+    cancelamento: 'Não cancelável — prazo expirado em 01/abr',
+    alertas: [
+      'Combinar horário de chegada por telefone ou mensagem — chegada estimada ~21:00 dia 16/abr',
+      'Checkout até 10:00 dia 18/abr · trem VCE→MIL ~13:30 (folga suficiente)',
+    ],
+    notas: 'Apartamento 1 quarto. Bairro Cannaregio — local, longe do turismo massivo.',
+  },
+  {
+    cidade: 'Lisboa', cidadeId: 'lisboa-ida', bandeira: '🇵🇹',
+    noites: 2, checkin: '2026-04-18', checkout: '2026-04-20',
+    status: 'informal',
+    nome: 'Casa da Vitória (irmã)',
+    endereco: 'Praça António José de Almeida, Porta 2, 1º Dto, 2845-343 Amora, Seixal',
+    lat: 38.6220, lng: -9.0992,
+    preco: 0, taxaMunicipal: 0,
+    booking: null, pin: null,
+    checkinHora: 'Chegada ~22:00 (18/abr)', checkoutHora: '08:00 (dia 20/abr)',
+    telefone: null,
+    pagamento: null,
+    cancelamento: null,
+    alertas: ['Saída 08:00 dia 20/abr para aeroporto LIS — voo LIS→BEL 11:00 (TAP TP51, Ref YAJZAW)'],
+    notas: '2ª estadia em Lisboa (retorno de Milão às 22:00). Casa da irmã Vitória. Gratuito.',
+  },
+];
+
+function renderHoteis() {
+  const container = document.getElementById('hoteis-content');
+
+  const fmtDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', weekday: 'short' });
+
+  const confirmados = HOTEIS_INFO.filter(h => h.status === 'confirmado');
+  const totalPreco = confirmados.reduce((s, h) => s + (h.preco || 0) + (h.taxaMunicipal || 0), 0);
+  const totalNoites = HOTEIS_INFO.reduce((s, h) => s + h.noites, 0);
+
+  let html = `
+    <div class="hoteis-summary">
+      <div class="hoteis-stat">
+        <span class="hoteis-stat-valor">${HOTEIS_INFO.length}</span>
+        <span class="hoteis-stat-label">hospedagens</span>
+      </div>
+      <div class="hoteis-stat">
+        <span class="hoteis-stat-valor">${totalNoites}</span>
+        <span class="hoteis-stat-label">noites</span>
+      </div>
+      <div class="hoteis-stat">
+        <span class="hoteis-stat-valor">${confirmados.length}</span>
+        <span class="hoteis-stat-label">confirmadas</span>
+      </div>
+      <div class="hoteis-stat" style="background:var(--success-bg);border-color:#c8e6c9">
+        <span class="hoteis-stat-valor" style="color:var(--success)">€${totalPreco.toFixed(0)}</span>
+        <span class="hoteis-stat-label">total hospedagem</span>
+      </div>
+    </div>
+    <div class="hoteis-grid">`;
+
+  for (const h of HOTEIS_INFO) {
+    const cor = corCidade(h.cidadeId);
+    const statusBadge = h.status === 'confirmado' ? 'badge-confirmado' : 'badge-ok';
+    const statusLabel = h.status === 'confirmado' ? '✅ Confirmado' : '🏠 Familiar · Grátis';
+    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${h.lat},${h.lng}`;
+
+    html += `
+      <div class="hotel-card" style="border-left:4px solid ${cor}">
+        <div class="hotel-card-header">
+          <div class="hotel-header-top">
+            <span class="hotel-cidade" style="color:${cor}">${h.cidade} ${h.bandeira}</span>
+            <span class="badge ${statusBadge}">${statusLabel}</span>
+          </div>
+          <div class="hotel-nome">${h.nome}</div>
+          <div class="hotel-datas">${fmtDate(h.checkin)} → ${fmtDate(h.checkout)} · <strong>${h.noites} ${h.noites === 1 ? 'noite' : 'noites'}</strong></div>
+        </div>
+        <div class="hotel-card-body">`;
+
+    if (h.endereco) {
+      html += `
+          <div class="hotel-row">
+            <span class="hotel-row-icon">📍</span>
+            <span>${h.endereco} <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="atividade-link">Mapa ↗</a></span>
+          </div>`;
+    }
+
+    if (h.checkinHora || h.checkoutHora) {
+      const ci = h.checkinHora ? `Check-in: <strong>${h.checkinHora}</strong>` : '';
+      const co = h.checkoutHora ? `Check-out: <strong>${h.checkoutHora}</strong>` : '';
+      html += `
+          <div class="hotel-row">
+            <span class="hotel-row-icon">🕐</span>
+            <span>${[ci, co].filter(Boolean).join(' &nbsp;·&nbsp; ')}</span>
+          </div>`;
+    }
+
+    if (h.booking) {
+      html += `
+          <div class="hotel-row">
+            <span class="hotel-row-icon">🔖</span>
+            <span>Booking <strong>#${h.booking}</strong> &nbsp;·&nbsp; PIN <strong class="hotel-pin">${h.pin}</strong></span>
+          </div>`;
+    }
+
+    if (h.telefone) {
+      html += `
+          <div class="hotel-row">
+            <span class="hotel-row-icon">📞</span>
+            <span><a href="tel:${h.telefone}" style="color:var(--primary)">${h.telefone}</a></span>
+          </div>`;
+    }
+
+    if (h.preco !== null) {
+      const v = h.preco === 0 ? 'Grátis' : `€${h.preco.toFixed(2).replace('.', ',')}${h.taxaMunicipal ? ` + €${h.taxaMunicipal} taxa municipal` : ''}`;
+      html += `
+          <div class="hotel-row">
+            <span class="hotel-row-icon">💶</span>
+            <span>${v}</span>
+          </div>`;
+    }
+
+    if (h.pagamento) {
+      html += `
+          <div class="hotel-row hotel-row-pagamento">
+            <span class="hotel-row-icon">💳</span>
+            <span>${h.pagamento}</span>
+          </div>`;
+    }
+
+    if (h.cancelamento) {
+      const cls = h.cancelamento.startsWith('Não') ? 'hotel-cancel-nao' : 'hotel-cancel-ok';
+      html += `
+          <div class="hotel-row">
+            <span class="hotel-row-icon">🔄</span>
+            <span class="${cls}">${h.cancelamento}</span>
+          </div>`;
+    }
+
+    if (h.notas) {
+      html += `<div class="hotel-nota">${h.notas}</div>`;
+    }
+
+    if (h.alertas && h.alertas.length) {
+      html += `<div class="hotel-alertas">${h.alertas.map(a => `<div class="hotel-alerta-item">⚠️ ${a}</div>`).join('')}</div>`;
+    }
+
+    html += `
+        </div>
+      </div>`;
+  }
+
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+// ── ABA FINANCEIRO ───────────────────────────────────────────
+
+function corNomeCidade(nome) {
+  const base = nome.split(' → ')[0].trim();
+  const map = {
+    'Lisboa':  'var(--cor-lisboa)',
+    'Madrid':  'var(--cor-madrid)',
+    'Roma':    'var(--cor-roma)',
+    'Florença':'var(--cor-florenca)',
+    'Veneza':  'var(--cor-veneza)',
+    'Milão':   'var(--cor-milao)',
+  };
+  return map[base] || 'var(--muted)';
+}
+
+function corIdCidade(id) {
+  const map = {
+    'Lisboa':   'var(--cor-lisboa)',
+    'Madrid':   'var(--cor-madrid)',
+    'Roma':     'var(--cor-roma)',
+    'Florenca': 'var(--cor-florenca)',
+    'Veneza':   'var(--cor-veneza)',
+    'Verona':   'var(--cor-veneza)',
+    'Milao':    'var(--cor-milao)',
+  };
+  return map[id] || 'var(--muted)';
+}
+
+function renderFinanceiro() {
+  const container = document.getElementById('financeiro-content');
+  const reservas  = FINANCEIRO.todasReservas;
+  const pagas     = reservas.filter(r => r.status === 'PAGO');
+  const pendentes = reservas.filter(r => r.status === 'PENDENTE');
+
+  const totalEstEur = FINANCEIRO.orcamentoDiario.reduce((s, d) => s + d.eur_est, 0);
+  const totalEstBrl = FINANCEIRO.orcamentoDiario.reduce((s, d) => s + d.brl_est, 0);
+
+  // ── Resumo ──────────────────────────────────────────────────
+  let html = `
+    <div class="fin-summary">
+      <div class="fin-stat" style="border-left:4px solid var(--success)">
+        <div class="fin-stat-icone">✅</div>
+        <div class="fin-stat-valor">${pagas.length}</div>
+        <div class="fin-stat-label">itens pagos</div>
+      </div>
+      <div class="fin-stat" style="border-left:4px solid var(--warning)">
+        <div class="fin-stat-icone">⏳</div>
+        <div class="fin-stat-valor">${pendentes.length}</div>
+        <div class="fin-stat-label">pendentes</div>
+      </div>
+      <div class="fin-stat" style="border-left:4px solid var(--primary)">
+        <div class="fin-stat-icone">📅</div>
+        <div class="fin-stat-valor">€ ${totalEstEur.toLocaleString('pt-BR')}</div>
+        <div class="fin-stat-label">orçamento diário total est.</div>
+        <div class="fin-stat-sub">≈ R$ ${totalEstBrl.toLocaleString('pt-BR')}</div>
+      </div>
+      <div class="fin-stat" style="border-left:4px solid var(--muted)">
+        <div class="fin-stat-icone">💱</div>
+        <div class="fin-stat-valor">€1 = R$ ${FINANCEIRO.cambio.toFixed(2)}</div>
+        <div class="fin-stat-label">câmbio de referência</div>
+      </div>
+    </div>`;
+
+  // ── Todas as Reservas ────────────────────────────────────────
+  const tipoIcone = {
+    'Voo':       '✈️',
+    'Trem AV':   '🚄',
+    'Hospedagem':'🏨',
+    'Ingresso':  '🎫',
+    'Seguro':    '🛡️',
+  };
+
+  html += `
+    <div class="fin-section">
+      <h3>📋 Todas as Reservas</h3>
+      <div class="fin-filtros">
+        <button class="fin-filtro-btn active" data-filtro="todos">Todos (${reservas.length})</button>
+        <button class="fin-filtro-btn" data-filtro="PAGO">✅ Pagos (${pagas.length})</button>
+        <button class="fin-filtro-btn" data-filtro="PENDENTE">⏳ Pendentes (${pendentes.length})</button>
+      </div>
+      <div class="fin-table-wrap">
+        <table class="fin-table" id="reservas-table">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Item</th>
+              <th>Data</th>
+              <th>Valor</th>
+              <th>Status</th>
+              <th>Código</th>
+              <th>Observação</th>
+            </tr>
+          </thead>
+          <tbody>`;
+
+  for (const r of reservas) {
+    const statusCls   = r.status === 'PAGO' ? 'badge-confirmado' : 'badge-pendente';
+    const statusLabel = r.status === 'PAGO' ? '✅ Pago' : '⏳ Pendente';
+    const icone = tipoIcone[r.tipo] || '📦';
+    html += `
+            <tr class="fin-row" data-status="${r.status}">
+              <td><span class="fin-tipo">${icone} ${r.tipo}</span></td>
+              <td class="fin-item-cell">${r.item}</td>
+              <td class="fin-data-cell">${r.data}</td>
+              <td class="fin-valor-cell">${r.valor}</td>
+              <td><span class="badge ${statusCls}">${statusLabel}</span></td>
+              <td class="fin-codigo-cell">${r.codigo}</td>
+              <td class="fin-obs-cell">${r.obs}</td>
+            </tr>`;
+  }
+
+  html += `
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+
+  // ── Orçamento Diário ─────────────────────────────────────────
+  html += `
+    <div class="fin-section">
+      <h3>📅 Orçamento Diário Estimado</h3>
+      <div class="fin-table-wrap">
+        <table class="fin-table">
+          <thead>
+            <tr>
+              <th style="text-align:center">Dia</th>
+              <th>Data</th>
+              <th>Cidade</th>
+              <th>Pernoite</th>
+              <th style="text-align:right">Est. €</th>
+              <th style="text-align:right">Est. R$</th>
+              <th>Âncoras do dia</th>
+            </tr>
+          </thead>
+          <tbody>`;
+
+  let totalEur = 0, totalBrl = 0;
+  FINANCEIRO.orcamentoDiario.forEach((d, i) => {
+    totalEur += d.eur_est;
+    totalBrl += d.brl_est;
+    const cor = corNomeCidade(d.cidade);
+    html += `
+            <tr>
+              <td style="text-align:center;font-weight:800;color:${cor}">${i + 1}</td>
+              <td style="white-space:nowrap">${d.data}</td>
+              <td>${d.cidade}</td>
+              <td>${d.pernoite}</td>
+              <td style="text-align:right;font-weight:600">€ ${d.eur_est}</td>
+              <td style="text-align:right;color:var(--muted)">R$ ${d.brl_est.toLocaleString('pt-BR')}</td>
+              <td class="fin-obs-cell">${d.ancoras}</td>
+            </tr>`;
+  });
+
+  html += `
+          </tbody>
+          <tfoot>
+            <tr class="fin-total-row">
+              <td colspan="4" style="text-align:right;font-weight:700">TOTAL ESTIMADO</td>
+              <td style="text-align:right;font-weight:700;color:var(--primary)">€ ${totalEur.toLocaleString('pt-BR')}</td>
+              <td style="text-align:right;font-weight:700;color:var(--primary)">R$ ${totalBrl.toLocaleString('pt-BR')}</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>`;
+
+  // ── Orçamento por Cidade ─────────────────────────────────────
+  const maxEur = Math.max(...FINANCEIRO.orcamentoPorCidade.map(c => c.eur_est));
+
+  html += `
+    <div class="fin-section">
+      <h3>🏙️ Orçamento por Cidade</h3>
+      <div class="fin-cidades-bars">`;
+
+  for (const c of FINANCEIRO.orcamentoPorCidade) {
+    const pct = Math.round((c.eur_est / maxEur) * 100);
+    const cor = corIdCidade(c.cidade);
+    html += `
+        <div class="fin-cidade-row">
+          <div class="fin-cidade-nome">${c.cidade}</div>
+          <div class="fin-bar-wrap">
+            <div class="fin-bar" style="width:${pct}%;background:${cor}"></div>
+          </div>
+          <div class="fin-cidade-eur" style="color:${cor}">€ ${c.eur_est}</div>
+          <div class="fin-cidade-brl">R$ ${(c.eur_est * FINANCEIRO.cambio).toLocaleString('pt-BR', { maximumFractionDigits: 0 })}</div>
+        </div>`;
+  }
+
+  html += `
+      </div>
+    </div>`;
+
+  // ── Já Paguei (detalhado) ────────────────────────────────────
+  html += `
+    <div class="fin-section">
+      <h3>💳 Pré-viagem — Já Paguei</h3>
+      <div class="fin-table-wrap">
+        <table class="fin-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Data pag.</th>
+              <th style="text-align:right">Valor €</th>
+              <th style="text-align:right">Valor R$</th>
+              <th>Cartão / Meio</th>
+              <th>Ref</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>`;
+
+  let totalJaPago = 0;
+  for (const p of FINANCEIRO.jaPagei) {
+    const statusCls   = p.status === 'PAGO' ? 'badge-confirmado' : 'badge-pendente';
+    const statusLabel = p.status === 'PAGO' ? '✅ Pago' : '⏳ Pendente';
+    if (p.status === 'PAGO') totalJaPago += p.valor_eur;
+    html += `
+            <tr>
+              <td>${p.descricao}</td>
+              <td>${p.data}</td>
+              <td style="text-align:right;font-weight:600">€ ${p.valor_eur.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
+              <td style="text-align:right;color:var(--muted)">R$ ${p.valor_brl.toLocaleString('pt-BR')}</td>
+              <td>${p.cartao}</td>
+              <td class="fin-codigo-cell">${p.ref}</td>
+              <td><span class="badge ${statusCls}">${statusLabel}</span></td>
+            </tr>`;
+  }
+
+  html += `
+          </tbody>
+          <tfoot>
+            <tr class="fin-total-row">
+              <td colspan="2" style="text-align:right;font-weight:700">TOTAL PAGO</td>
+              <td style="text-align:right;font-weight:700;color:var(--success)">€ ${totalJaPago.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</td>
+              <td colspan="4"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>`;
+
+  container.innerHTML = html;
+
+  // Filtros da tabela de reservas
+  container.querySelectorAll('.fin-filtro-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      container.querySelectorAll('.fin-filtro-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filtro = btn.dataset.filtro;
+      container.querySelectorAll('#reservas-table .fin-row').forEach(row => {
+        row.style.display = (filtro === 'todos' || row.dataset.status === filtro) ? '' : 'none';
+      });
+    });
+  });
 }
 
 // ── Inicialização ────────────────────────────────────────────

@@ -46,7 +46,7 @@ Quando um hotel muda (confirmado, substituído ou cancelado), há **5 lugares** 
 | 4 | `DIAS[n].pontos[]` (tipo `hotel`) | Array `DIAS[]` | **Mapa — era o que estava errado** |
 | 5 | `CIDADES.{cidade}.rotas` (nós `de`/`para`) | Objeto `CIDADES{}` | Rotas/distâncias |
 
-**Por que o mapa ficou desatualizado:** ao confirmar Hostal Fuentesol, os campos 1–3 foram atualizados mas os campos 4 (pontos do mapa) e 5 (rotas nas CIDADES) foram esquecidos — continuavam apontando para "Apartamento Numancia" com coordenadas erradas.
+**Por que o mapa ficou desatualizado:** ao confirmar Hostal Fuentesol, os campos 1–3 foram atualizados mas os campos 4 (pontos do mapa) e 5 (rotas nas CIDADES) foram esquecidos — continuavam apontando para o hotel antigo com coordenadas erradas.
 
 **Checklist ao confirmar hotel:**
 ```
@@ -78,7 +78,7 @@ Quando um hotel muda (confirmado, substituído ou cancelado), há **5 lugares** 
 | **4. HOSPEDAGEM SEM RESERVA FORMAL** | Lisboa (irmã) e Milão (sem hotel) | Bloco `# LISBOA E MILÃO` em `create_roteiro.py` |
 | **5. TRANSPORTE INTERCIDADES** | Lista `TRANSPORTE_IC` — todos os voos e trens com status/código | Variável `TRANSPORTE_IC` em `create_roteiro.py` |
 
-**Por que o primeiro `/sync-docs` não funcionou:** `data.js` foi atualizado mas o script ignorou esses dados — as seções hardcoded continuaram mostrando o hotel Numancia (errado), hospedagens pendentes (já confirmadas) e voos sem código (já pagos). Apenas editar `data.js` não basta para essas seções.
+**Por que o primeiro `/sync-docs` não funcionou:** `data.js` foi atualizado mas o script ignorou esses dados — as seções hardcoded continuaram mostrando o hotel antigo (errado), hospedagens pendentes (já confirmadas) e voos sem código (já pagos). Apenas editar `data.js` não basta para essas seções.
 
 **Regra:** ao confirmar hotel ou voo → atualizar `data.js` **E** `create_roteiro.py` (seção correspondente) → rodar `/sync-docs`.
 
