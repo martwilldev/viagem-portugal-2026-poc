@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diário de Bordo — Europa Abril 2026</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+<!-- ============================================================
+     CABEÇALHO
+     ============================================================ -->
+<header>
+  <div>
+    <h1>📖 Diário de Bordo — Europa Abril 2026</h1>
+    <p>Lisboa · Madrid · Roma · Florença · Veneza · Lisboa · 13 dias · 3 viajantes</p>
+  </div>
+</header>
+
+<!-- ============================================================
+     NAVEGAÇÃO
+     ============================================================ -->
+<nav class="tabs">
+  <button class="tab-btn active" data-tab="hoje">🌅 Hoje</button>
+  <button class="tab-btn"        data-tab="calendario">📆 Calendário</button>
+  <button class="tab-btn"        data-tab="timeline">📅 Timeline</button>
+  <button class="tab-btn"        data-tab="dia">📖 Dia</button>
+  <button class="tab-btn"        data-tab="mapa">🗺️ Mapa</button>
+  <button class="tab-btn"        data-tab="anotacoes">📝 Anotações</button>
+  <button class="tab-btn"        data-tab="hoteis">🏨 Hotéis</button>
+  <button class="tab-btn"        data-tab="financeiro">💶 Financeiro</button>
+</nav>
+
+<!-- ============================================================
+     CONTEÚDO PRINCIPAL
+     ============================================================ -->
+<main>
+
+  <!-- ── ABA 1: HOJE ── -->
+  <section id="tab-hoje" class="tab-section active">
+    <div id="hoje-content" class="hoje-container"></div>
+  </section>
+
+  <!-- ── ABA: CALENDÁRIO ── -->
+  <section id="tab-calendario" class="tab-section">
+    <div id="calendario-content"></div>
+  </section>
+
+  <!-- ── ABA 2: TIMELINE ── -->
+  <section id="tab-timeline" class="tab-section">
+    <div id="timeline-content"></div>
+  </section>
+
+  <!-- ── ABA 3: DIA ── -->
+  <section id="tab-dia" class="tab-section">
+    <div class="dia-nav">
+      <button class="btn btn-secondary btn-sm" id="btn-dia-prev">← Anterior</button>
+      <span class="dia-nav-title"></span>
+      <select id="dia-select" class="dia-select"></select>
+      <button class="btn btn-secondary btn-sm" id="btn-dia-next">Próximo →</button>
+    </div>
+    <div id="dia-content"></div>
+  </section>
+
+  <!-- ── ABA 4: MAPA ── -->
+  <section id="tab-mapa" class="tab-section">
+    <div class="mapa-header">
+      <h3>Mapa do dia</h3>
+      <select id="mapa-dia-sel"></select>
+      <div class="mapa-legenda">
+        <span>🏨 Hotel</span>
+        <span>🏛️ Atração</span>
+        <span style="background:#6a1b9a;color:white;padding:1px 6px;border-radius:3px;font-size:0.72rem;font-weight:700">M Metrô</span>
+        <span style="background:#2e7d32;color:white;padding:1px 6px;border-radius:3px;font-size:0.72rem;font-weight:700">R Rest.</span>
+      </div>
+    </div>
+    <div id="mapa-container"></div>
+    <div id="mapa-rota-status"></div>
+    <div id="mapa-transporte-panel"></div>
+  </section>
+
+  <!-- ── ABA 6: HOTÉIS ── -->
+  <section id="tab-hoteis" class="tab-section">
+    <div id="hoteis-content"></div>
+  </section>
+
+  <!-- ── ABA 7: FINANCEIRO ── -->
+  <section id="tab-financeiro" class="tab-section">
+    <div id="financeiro-content"></div>
+  </section>
+
+  <!-- ── ABA 5: ANOTAÇÕES ── -->
+  <section id="tab-anotacoes" class="tab-section">
+    <div class="sub-tabs">
+      <button class="sub-tab-btn active" data-sub-tab="notas">📝 Notas por dia</button>
+      <button class="sub-tab-btn"        data-sub-tab="gastos">💶 Gastos</button>
+      <button class="sub-tab-btn"        data-sub-tab="avaliacoes">⭐ Avaliações</button>
+    </div>
+
+    <!-- Sub-aba: Notas por dia -->
+    <div id="subTab-notas" class="sub-tab-content active">
+      <div class="nota-selector">
+        <label>Dia:</label>
+        <select id="nota-dia-sel"></select>
+      </div>
+      <textarea id="nota-textarea" placeholder="Suas anotações livres para este dia… Salvo automaticamente."></textarea>
+      <div class="nota-status" id="nota-status">Nenhuma anotação ainda.</div>
+    </div>
+
+    <!-- Sub-aba: Gastos -->
+    <div id="subTab-gastos" class="sub-tab-content">
+      <div class="gastos-form">
+        <select id="gasto-dia-sel"></select>
+        <input type="text"   id="gasto-desc"  placeholder="Descrição (ex: almoço Trastevere)">
+        <input type="number" id="gasto-valor" placeholder="Valor em €" step="0.01" min="0">
+        <select id="gasto-cat">
+          <option value="alimentação">🍽️ Alimentação</option>
+          <option value="transporte">🚇 Transporte</option>
+          <option value="ingresso">🎫 Ingresso</option>
+          <option value="hospedagem">🏨 Hospedagem</option>
+          <option value="compras">🛍️ Compras</option>
+          <option value="outro">📦 Outro</option>
+        </select>
+        <button class="btn btn-primary btn-sm" id="btn-add-gasto">+ Adicionar</button>
+      </div>
+      <div id="gastos-lista"></div>
+      <div class="gastos-total">
+        <span>Total registrado:</span>
+        <span id="gastos-total-val">€ 0,00</span>
+      </div>
+    </div>
+
+    <!-- Sub-aba: Avaliações -->
+    <div id="subTab-avaliacoes" class="sub-tab-content">
+      <div class="avaliacao-form">
+        <select id="avali-dia-sel"></select>
+        <input type="text" id="avali-nome"  placeholder="Nome do lugar visitado">
+        <input type="text" id="avali-texto" placeholder="Comentário (opcional)">
+        <div class="estrelas-input">
+          <button class="estrela-btn" type="button">★</button>
+          <button class="estrela-btn" type="button">★</button>
+          <button class="estrela-btn" type="button">★</button>
+          <button class="estrela-btn" type="button">★</button>
+          <button class="estrela-btn" type="button">★</button>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btn-add-avali">+ Avaliar</button>
+      </div>
+      <div id="avaliacoes-lista"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     TOAST
+     ============================================================ -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============================================================
+     SCRIPTS
+     ============================================================ -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
