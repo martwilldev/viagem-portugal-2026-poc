@@ -312,7 +312,6 @@ rows_h = [
     ("Milao  17–18/abr (1 noite)", "Centrale / Brera / Isola", "110–150",  "Locker disponivel dia 18"),
     ("Lisboa  18–20/abr (2n)",     "Campo Pequeno / Arroios",  "80–110",   "Check-out 08:00 dia 20; metro aeroporto"),
     ("Veneza  (se pernoitar)",     "Mestre ao lado da estacao","70–110",   "+15 min trem ate S. Lucia — so se mudar plano"),
-    ("Verona  (so stop)",          "Locker Porta Nuova",       "~EUR 5",   "Sem pernoite — locker na estacao"),
 ]
 
 for i, row_data in enumerate(rows_h, 1):
@@ -364,13 +363,7 @@ add_bullet(doc, "VALIDAR bilhete antes de embarcar — multa e alta (EUR 60+).")
 add_bullet(doc, "Linha 1: S. Lucia → San Marco (Grand Canal, todas as paradas, ~45 min).")
 add_bullet(doc, "Linha 2: mais rapido, menos paradas — usar para voltar a S. Lucia.")
 add_bullet(doc, "Traghetto: gondola publica para atravessar o Grande Canal — EUR 2.")
-add_alerta(doc, "Prioridade: nao perder trem VCE → VRN as 15:00!")
-
-# Verona
-add_heading(doc, "Verona", level=2, color=RGBColor(0x5B, 0x2C, 0x8D))
-add_bullet(doc, "Centro caminhavel — locker na estacao Porta Nuova (~EUR 3-5).")
-add_bullet(doc, "Deixar mala no locker e passear a pe: Piazza delle Erbe → Arena → Castelvecchio.")
-add_bullet(doc, "Trem VRN → MIL ~18:00 — chegar 20 min antes na estacao.")
+add_alerta(doc, "Prioridade: nao perder trem VCE → MIL (direto, ~15:00).")
 
 # Milao
 add_heading(doc, "Milao", level=2, color=CINZA)

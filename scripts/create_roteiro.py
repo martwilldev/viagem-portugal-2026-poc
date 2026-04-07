@@ -227,7 +227,7 @@ para("Documento principal de planejamento e referencia de campo. "
      "Contém todos os dados necessários — use offline.",
      italic=True, color=CINZA, size=9)
 
-para("Lisboa → Madrid → Roma → Florença → Veneza → Verona → Milão → Lisboa",
+para("Lisboa → Madrid → Roma → Florença → Veneza → Milão → Lisboa",
      bold=True, color=AZUL, size=10, align="center")
 
 
@@ -329,7 +329,7 @@ heading("3. HOSPEDAGEM CONFIRMADA", level=1)
 
 # MADRID
 heading("Madrid — Hostal Fuentesol  (09/abr a 12/abr)", level=2, color=LARANJA)
-ok("Reserva confirmada — Booking #5411031678 — pagar €497 no check-in")
+ok("Reserva confirmada — Booking #5411031678 — €497 JÁ PAGO (R$3.039,59 em 09/03/2026)")
 kv("Endereço",    "Calle de la Victoria 2, Centro, 28012 Madrid (Metro Sol)")
 kv("Booking #",   "5411031678", cv=AZUL, bold_v=True)
 kv("PIN",         "1204",       cv=AZUL, bold_v=True)
@@ -504,7 +504,6 @@ TRANS_LOCAL = [
     ("Florença", "A pé!",                    "Grátis",         "—",          "Completamente caminhável. Tram T1 do aeroporto se necessário."),
     ("Veneza",   "Vaporetto 24h",            "€25/p.p.",      "€75 (3p)",    "VALIDAR antes de embarcar — multa €60+. Linha 1 (Grand Canal)."),
     ("Veneza",   "Traghetto (atravessar)",   "€2/p.p.",       "—",           "Gôndola pública para atravessar o Grande Canal."),
-    ("Verona",   "A pé + locker",            "Grátis + €5",   "—",           "Centro caminhável. Locker Porta Nuova ~€3–5."),
     ("Milão",    "Metro",                    "€2,20/viagem",  "—",           "Contactless aceito. Para Duomo, Brera, Centrale."),
     ("Milão",    "Malpensa Express (MXP)",   "€13/p.p.",      "—",           "52 min até Milano Centrale. Aeroporto Linate (LIN): Metro M4."),
 ]
@@ -566,7 +565,7 @@ DIAS_DADOS = [
       ("05:30","Saída hotel → Aeroporto LIS (taxi/VTC OBRIGATÓRIO)","20 min","€18 (3p)","VTC/taxi","—","Metro só abre 06:30 — NÃO DÁ TEMPO!","Pago"),
       ("07:45","VOO CONFIRMADO TAP TP1010 LIS → MAD (cheg. 10:05) — YDYXDH","1h20","€270,88 (3p)","Voo","YDYXDH","Mala porão + Fast Track inclusos","PAGO"),
       ("10:20","MAD → Hostal Fuentesol (Sol) — Táxi gratuito Genius Booking.com (~16 min) | Alt: Metro L8→Sol (~35 min, ~€5)","16 min","€0 (Genius grátis)","Táxi Genius","Booking #5411031678","Solicitar antecipadamente na confirmação Booking.com","Grátis"),
-      ("12:30","Check-in Hostal Fuentesol — pagar €497 no balcão (quarto triplo) · informar horário de chegada com antecedência","30 min","€497","—","Booking 5411031678 / PIN 1204","Levar dinheiro/cartão para pagar no check-in","Obrigatório"),
+      ("12:30","Check-in Hostal Fuentesol — €497 JÁ PAGO · informar horário de chegada com antecedência","30 min","€0 (pago)","—","Booking 5411031678 / PIN 1204","Pagamento efetuado em 09/03/2026","PAGO"),
       ("13:30","Almoço próximo ao hotel (Sol/Gran Vía — no centro!)","1h","€42 (3p)","A pé","—","Hotel fica a 150m da Puerta del Sol","Pago"),
       ("16:00","Passeio Gran Vía / Sol","1h","Grátis","Metro","—","Descansar no apt. se cansaço","Grátis"),
       ("20:00","Tapas — Sol / Gran Vía","1h","€53 (3p)","A pé","Reserva?","—","Pago"),
@@ -703,11 +702,11 @@ DIAS_DADOS = [
     "planob": "Museo dell'Opera del Duomo",
   },
   {
-    "num": 10, "data": "17/abr/26 (Sex)", "cidade": "Florença → Veneza → Verona → Milão",
-    "obj": "DIA CRÍTICO: San Marco + 3 trens + parada Verona",
+    "num": 10, "data": "17/abr/26 (Sex)", "cidade": "Florença → Veneza → Milão",
+    "obj": "DIA CRÍTICO: San Marco + trens + chegada Milão",
     "dicas": "Prioridade absoluta: não perder os trens. Validar vaporetto antes de embarcar.",
-    "obrig": "3 bilhetes de trem, passe 24h vaporetto, QR Basílica San Marco, locker Verona.",
-    "pins": "Venezia S. Lucia 45.4410,12.3210 | San Marco 45.4340,12.3397 | Verona P.N. 45.4305,10.9830 | Milano Centrale 45.4845,9.2040",
+    "obrig": "Bilhetes de trem, passe 24h vaporetto, QR Basílica San Marco.",
+    "pins": "Venezia S. Lucia 45.4410,12.3210 | San Marco 45.4340,12.3397 | Milano Centrale 45.4845,9.2040",
     "cor": "Veneza",
     "ativ": [
       ("06:15","Saída hotel → SMN (a pé)","15 min","Grátis","A pé","—","—","Grátis"),
@@ -716,13 +715,11 @@ DIAS_DADOS = [
       ("10:00","Caminhada San Marco ↔ Rialto (+ free tour 11h opcional)","1h","Grátis (+gorjeta)","A pé","Reserva se tour","Cancelar se apertar trem 15h","Grátis/opcional"),
       ("10:30","Basílica de San Marco","1h","Grátis (fast-track €3)","A pé","Fast-track","Entrada base gratuita","Grátis"),
       ("12:30","Almoço próximo Rialto","1h","€65 (3p)","A pé","—","PRIORIDADE: não perder trem 15h","Pago"),
-      ("15:00","Trem Venezia → Verona P. Nuova (~15:00–16:40)","1h40","€83 (3p)","Trem","Bilhete","Validar bilhete — conferir plataforma!","Pago"),
-      ("17:00","Verona — Piazza delle Erbe / Arena (externa)","1h","Grátis","A pé","Locker estação","Deixar mala no locker (€3–5)","Grátis"),
-      ("18:30","Trem Verona → Milano Centrale (~18:00–19:20)","1h20","€90 (3p)","Trem AV","Bilhete AV","Chegar 20 min antes","Pago"),
+      ("15:00","Trem Venezia S. Lucia → Milano Centrale (~15:00–17:30)","2h30","€90 (3p)","Trem AV","Bilhete AV","Validar bilhete — conferir plataforma!","Pago"),
       ("21:00","Jantar — Brera / Isola","1h","€90 (3p)","A pé","Reserva?","—","Pago"),
     ],
     "total": "~€400 / R$ 2.428",
-    "planob": "Se atraso em Veneza: pular Verona e ir direto a Milão. Accademia VCE se sobrar tempo.",
+    "planob": "Se atraso: trem seguinte VCE→MIL. Accademia VCE se sobrar tempo.",
   },
   {
     "num": 11, "data": "18/abr/26 (Sáb)", "cidade": "Milão → Lisboa",
@@ -869,7 +866,6 @@ PASSEIOS = [
     ("17/abr","Veneza","Vaporetto 24h","Pago — oficial",25,75,"chegada","actv.avmspa.it","PENDENTE"),
     ("17/abr","Veneza","Basílica San Marco (fast-track opcional)","Grátis/fast-track",3,9,"10:30","venetoinside.com","OPCIONAL"),
     ("17/abr","Veneza","Free walking tour Veneza (Civitatis)","Grátis — gorjeta",12,36,"11:00","civitatis.com/venice","OPCIONAL"),
-    ("17/abr","Verona","Free tour Verona","Grátis — gorjeta",12,36,"17:00","freetourverona.org","OPCIONAL"),
     ("18/abr","Milão","Free walking tour Milão (Civitatis)","Grátis — gorjeta",12,36,"09:00","civitatis.com/milan","PENDENTE"),
     ("18/abr","Milão","Duomo + rooftop","Pago — oficial",15,45,"12:00","duomomilano.it","PENDENTE"),
     ("18/abr","Milão","Castello Sforzesco","Pago — oficial",5,15,"15:00","milanocastello.it","PENDENTE"),
@@ -915,7 +911,7 @@ CATS = [
     ("Alimentação",  1560, 9469, "~€40/p.p./dia × 3 × 13 dias"),
     ("Transporte",   1200, 7284, "Voos intra-Europa × 3 + trens AV × 3 + metro/vaporetto"),
     ("Passeios",      750, 4553, "Coliseu, Vaticano, Uffizi, Accademia, Prado, Flamenco, Duomo..."),
-    ("Gorjeta",        60,  364, "Free tours em Milão, Veneza, Verona (~€10–15/p.p. cada)"),
+    ("Gorjeta",        60,  364, "Free tours em Milão, Veneza (~€10–15/p.p. cada)"),
     ("Compras",       150,  910, "Souvenirs, supermercados, farmácia"),
     ("Reserva risco", 495, 3004, "~10% do subtotal — emergências e imprevistos"),
 ]
@@ -940,7 +936,6 @@ CIDADES_ORC = [
     ("Roma",     "12–15/abr",            820,  4977),
     ("Florença", "15–17/abr",            420,  2549),
     ("Veneza",   "manhã 17/abr",         150,   910),
-    ("Verona",   "tarde 17/abr",          60,   364),
     ("Milão",    "noite 17/abr + 18/abr",480,  2914),
 ]
 t8 = make_table(4, [3.0, 4.0, 3.0, 3.0],
@@ -957,7 +952,7 @@ heading("Já Pago (pré-viagem)", level=2, color=VERDE, sb=8)
 JA_PAGO = [
     ("Voo LIS→MAD TAP TP1010 (3 adultos)", "—", 270.88, 1644, "Mastercard *0330", "YDYXDH", "PAGO"),
     ("Hotel Roma Beauty Palace (3 noites)", "—", 375.30, 2272, "Booking.com", "6549088429", "PAGO"),
-    ("Hostal Fuentesol Madrid (3 noites)", "no check-in", 497.00, 3009, "Dinheiro/cartão", "5411031678", "PENDENTE"),
+    ("Hostal Fuentesol Madrid (3 noites)", "09/03/2026", 497.00, 3039.59, "Booking.com", "5411031678", "PAGO"),
     ("Taxa municipal Roma (na propriedade)", "12–15/abr", 45.00, 273, "Dinheiro/cartão", "—", "PENDENTE"),
 ]
 t9 = make_table(7, [4.5, 1.8, 1.8, 1.8, 2.5, 2.0, 2.0],
@@ -1067,7 +1062,6 @@ CLIMA = [
     ("Roma",     "10/19°C","~60mm","Chuvas curtas possíveis. Capa de chuva."),
     ("Florença", " 9/18°C","~70mm","Levar corta-vento. Mais úmido."),
     ("Veneza",   " 8/17°C","~60mm","Risco de acqua alta — checar app Hi!Tide."),
-    ("Verona",   " 8/18°C","~55mm","Similar a Florença."),
     ("Milão",    " 9/19°C","~70mm","Chuvas frequentes em abril."),
 ]
 

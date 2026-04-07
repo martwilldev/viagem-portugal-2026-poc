@@ -2,7 +2,7 @@
 
 ## Contexto
 - 3 adultos | 08/abr–20/abr/2026 | 13 dias
-- Rota: Lisboa → Madrid → Roma → Florença → Veneza → Milão → Lisboa
+- Rota: Lisboa → Madrid → Roma → Florença → Veneza → Lisboa
 - Câmbio referência: €1 = R$ 6,07
 - Datas sempre no formato `DD/MM/YYYY`
 
@@ -97,8 +97,8 @@ Quando um hotel muda (confirmado, substituído ou cancelado), há **5 lugares** 
 | Voo LIS→BEL | TAP TP51 · 20/abr 11:00→15:30 · Ref **YAJZAW** · (mesmo booking) · direto 8h30 |
 | Voo LIS→MAD | TAP TP1010 · 09/abr · 07:45→10:05 · Ref **YDYXDH** · €275,88 · check-in online abre 07/abr 19:45 |
 | Voo MAD→FCO | Air Europa UX1043 · 12/abr · 07:05→09:30 · Ref **8KO82L** · PIN **2648** · R$2.850,18 · direto 2h25 |
-| Voo MXP→LIS | TAP TP827 · 18/abr · 20:00→22:00 · Ref **YEE3HH** · €352,17 · direto 3h · check-in online abre 17/abr 08:00 |
-| Hotel Madrid | Hostal Fuentesol · Booking **#5411031678** · PIN **1204** · 09–12/abr · €497 · Pagar no check-in · Quarto Triplo |
+| Voo VCE→LIS | TAP TP0861 · 18/abr · 11:35→13:50 · Ref **XJ4JY8** · R$3.611,77 · direto 3h15 · check-in online abre 17/abr |
+| Hotel Madrid | Hostal Fuentesol · Booking **#5411031678** · PIN **1204** · 09–12/abr · €497 · **PAGO R$3.039,59 em 09/03/2026** · Quarto Triplo |
 | Hotel Roma | Beauty Palace · Booking **#6549088429** · PIN **4156** · 12–15/abr · €375,30 + €45 taxa municipal |
 | Hotel Florença | B&B Dante Alighieri · Booking **#5785284108** · PIN **4246** · 15–16/abr · €198 (€180 + €18 taxa) · Piazza della Repubblica 3 · check-in 14:00–21:00 · check-out 08:00–11:00 |
 | Hotel Veneza | Il giardino di Anna · Booking **#6553218442** · PIN **6321** · 16–18/abr · €392 (€360 + €32 taxa) · Calle de la Misericordia 386, Cannaregio · check-in 15:00–23:00 · check-out 08:00–10:00 |
@@ -116,14 +116,13 @@ Quando um hotel muda (confirmado, substituído ou cancelado), há **5 lugares** 
 
 - [x] Seguro viagem Schengen — Ciclic 250 VIP · 3 apólices confirmadas (R$272,62 total)
 - [x] Voo MXP→LIS (18/abr) — TAP TP827 confirmado
-- [ ] Trens AV: Roma→Florença (15/abr), Florença→Veneza (noite 16/abr), VCE→MIL (18/abr)
+- [ ] Trens AV: Roma→Florença (15/abr), Florença→Veneza (noite 16/abr)
 
 ## Alertas de Logística
 
 - **Lisboa 1ª noite**: confirmar saída antecipada ~05:30 (voo 09/abr 07:45; VTC obrigatório)
 - **Madrid Fuentesol**: check-in 12:30 · informar horário de chegada com antecedência · pagar €497 no check-in · check-out até 11:00 (sair ~06:00)
 - **Florença**: exigir check-out 06:00 ou guarda-volumes disponível de madrugada (trem 06:30 dia 17) · zona SMN
-- **Milão**: confirmar aeroporto MIL→LIS antes de reservar hotel (LIN = sair 17:30 / MXP = sair 17:00) · zona Centrale/Brera
 - **Lisboa 2ª estadia**: zona Campo Pequeno/Arroios (Linha Amarela) · saída 08:00 dia 20
 
 ## Comportamento Esperado

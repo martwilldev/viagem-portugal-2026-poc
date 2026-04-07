@@ -280,7 +280,7 @@ ws3.add_data_validation(dv_cat)
 
 dv_cid = DataValidation(
     type="list",
-    formula1='"Lisboa,Madrid,Roma,Florenca,Veneza,Verona,Milao,Outro"',
+    formula1='"Lisboa,Madrid,Roma,Florenca,Veneza,Milao,Outro"',
     allow_blank=True,
     showDropDown=False)
 dv_cid.sqref = f"B{G_INICIO}:B{G_FIM}"

@@ -42,14 +42,8 @@ function initState() {
     if (h.status === 'confirmado' || !AppState.hoteis[h.id]) AppState.hoteis[h.id] = { ...h };
   });
 
-  // Carrega roteiro
-  try {
-    const raw = localStorage.getItem(STORAGE_ROTEIRO);
-    if (raw) AppState.roteiro = JSON.parse(raw);
-    else AppState.roteiro = JSON.parse(JSON.stringify(ROTEIRO));
-  } catch (_) {
-    AppState.roteiro = JSON.parse(JSON.stringify(ROTEIRO));
-  }
+  // Roteiro sempre vem do data.js (fonte de verdade) — localStorage só guarda hotéis adicionados
+  AppState.roteiro = JSON.parse(JSON.stringify(ROTEIRO));
 
   saveState();
 }

@@ -70,6 +70,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     } else if (tab === 'mapa') {
       renderMapa(diaAtivo);
     }
+    if (tab === 'calendario') renderCalendario();
     if (tab === 'hoteis') renderHoteis();
     if (tab === 'financeiro') renderFinanceiro();
   });
@@ -177,10 +178,9 @@ function renderPendentes() {
   const pendentes = [
     'Trem AV Roma→Florença (15/abr) — trenitalia.com ou italotreno.it',
     'Trem Florença→Veneza (noite 16/abr) — trenitalia.com ou italotreno.it',
-    'Trem Veneza→Milão (18/abr ~13:30) — trenitalia.com ou italotreno.it',
   ];
   const confirmados = [
-    'Voos: BEL→LIS, LIS→MAD, MAD→FCO, MXP→LIS, LIS→BEL — todos confirmados ✅',
+    'Voos: BEL→LIS, LIS→MAD, MAD→FCO, VCE→LIS, LIS→BEL — todos confirmados ✅',
     'Hotéis: Madrid (Fuentesol), Roma (Beauty Palace), Florença (B&B Dante), Veneza (Il giardino di Anna) ✅',
     'Tours Civitatis: free tour noturno, Vaticano, Coliseu, Uffizi — todos confirmados ✅',
     'Seguro viagem Ciclic 250 VIP — 3 apólices confirmadas ✅',
@@ -265,6 +265,120 @@ function renderDiaCompleto(dia) {
   }
 
   return html;
+}
+
+// ── ABA CALENDÁRIO ──────────────────────────────────────────
+
+function renderCalendario() {
+  const container = document.getElementById('calendario-content');
+  const dataHoje = hoje();
+
+  // Abril 2026: 1 = quarta (0=dom, 1=seg, ..., 6=sáb)
+  // Vamos usar seg-dom (ISO)
+  const ano = 2026, mes = 3; // 0-indexed: 3 = abril
+  const primeiroDia = new Date(ano, mes, 1);
+  const diasNoMes = new Date(ano, mes + 1, 0).getDate();
+  // getDay: 0=dom → converter para seg=0
+  const offsetInicio = (primeiroDia.getDay() + 6) % 7; // seg=0, ter=1, ..., dom=6
+
+  // Mapa de data ISO → dia da viagem
+  const diasPorData = {};
+  DIAS.forEach(d => { diasPorData[d.data] = d; });
+
+  const MAX_ATIV = 4;
+
+  let html = `
+    <div class="cal-header">
+      <h3>Abril 2026</h3>
+      <p>08/abr (qua) a 20/abr (dom) — 13 dias de viagem</p>
+    </div>
+    <div class="cal-grid">`;
+
+  // Cabeçalho dias da semana
+  const semana = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+  semana.forEach(s => { html += `<div class="cal-weekday">${s}</div>`; });
+
+  // Células vazias antes do dia 1
+  for (let i = 0; i < offsetInicio; i++) {
+    html += '<div class="cal-cell empty"></div>';
+  }
+
+  // Dias do mês
+  for (let d = 1; d <= diasNoMes; d++) {
+    const iso = `2026-04-${String(d).padStart(2, '0')}`;
+    const dia = diasPorData[iso];
+    const eHoje = iso === dataHoje;
+
+    if (dia) {
+      const cor = corCidade(dia.cidadeId);
+      const ativs = (dia.atividades || []).filter(a => a.hora);
+      const mostrar = ativs.slice(0, MAX_ATIV);
+      const restante = ativs.length - MAX_ATIV;
+
+      html += `<div class="cal-cell viagem${eHoje ? ' cal-hoje' : ''}" style="--cal-cor:${cor}; border-color:${cor}40" onclick="calDetalhe(${dia.dia})">`;
+      html += `<div class="cal-dia-num">${d}</div>`;
+      html += `<div class="cal-cidade">${dia.bandeira} ${dia.cidade}</div>`;
+      html += '<div class="cal-atividades">';
+      mostrar.forEach(a => {
+        html += `<div class="cal-ativ ${a.tipo}">${a.hora} ${a.descricao}</div>`;
+      });
+      if (restante > 0) html += `<div class="cal-mais">+${restante} mais</div>`;
+      html += '</div></div>';
+    } else {
+      html += `<div class="cal-cell${eHoje ? ' cal-hoje' : ''}"><div class="cal-dia-num">${d}</div></div>`;
+    }
+  }
+
+  // Células vazias após o último dia
+  const totalCells = offsetInicio + diasNoMes;
+  const restante = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+  for (let i = 0; i < restante; i++) {
+    html += '<div class="cal-cell empty"></div>';
+  }
+
+  html += '</div>';
+  html += '<div id="cal-detalhe-panel"></div>';
+  container.innerHTML = html;
+}
+
+function calDetalhe(numeroDia) {
+  const panel = document.getElementById('cal-detalhe-panel');
+  const dia = DIAS.find(d => d.dia === numeroDia);
+  if (!dia) return;
+
+  const cor = corCidade(dia.cidadeId);
+  const ativs = dia.atividades || [];
+
+  let html = `
+    <div class="cal-detalhe">
+      <div class="cal-detalhe-header" style="background:${cor}">
+        <div>
+          <h3>Dia ${dia.dia} — ${dia.cidade} ${dia.bandeira}</h3>
+          <p>${fmtData(dia.data)} · ${dia.diaSemana}</p>
+        </div>
+      </div>
+      <div class="cal-detalhe-body">
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px">${dia.resumo || ''}</p>
+        <ul class="atividades-list">`;
+
+  ativs.forEach(a => {
+    html += `
+      <li class="atividade-item">
+        <span class="atividade-hora">${a.hora || ''}</span>
+        <span class="atividade-dot ${a.tipo}"></span>
+        <span class="atividade-desc">${a.descricao}${a.url ? ` <a href="${a.url}" target="_blank" class="atividade-link">link</a>` : ''}</span>
+      </li>`;
+  });
+
+  html += `</ul>
+        <div style="margin-top:14px">
+          <button class="btn btn-primary btn-sm" onclick="irParaDia(${dia.dia})">Ver dia completo</button>
+        </div>
+      </div>
+    </div>`;
+
+  panel.innerHTML = html;
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 // ── ABA TIMELINE ─────────────────────────────────────────────
@@ -1219,7 +1333,6 @@ function corIdCidade(id) {
     'Roma':     'var(--cor-roma)',
     'Florenca': 'var(--cor-florenca)',
     'Veneza':   'var(--cor-veneza)',
-    'Verona':   'var(--cor-veneza)',
     'Milao':    'var(--cor-milao)',
   };
   return map[id] || 'var(--muted)';
@@ -1260,6 +1373,110 @@ function renderFinanceiro() {
       </div>
     </div>`;
 
+  // ── Resumo por Categoria ─────────────────────────────────────
+  const cambioR = FINANCEIRO.cambio;
+  const todasR  = FINANCEIRO.todasReservas;
+
+  const brlDe = r => r.valor_brl ?? (r.valor_eur != null ? r.valor_eur * cambioR : 0);
+
+  const belLisBrl   = brlDe(todasR.find(r => r.tipo === 'Voo' && r.codigo === 'YAJZAW' && r.item.includes('BEL')) || {});
+  const voosEurBrl  = todasR.filter(r => r.tipo === 'Voo' && r.status === 'PAGO' && r.codigo !== 'YAJZAW' && (r.valor_eur > 0 || r.valor_brl > 0)).reduce((s, r) => s + brlDe(r), 0);
+  const hoteisBrl   = todasR.filter(r => r.tipo === 'Hospedagem' && r.status === 'PAGO' && (r.valor_eur > 0 || r.valor_brl > 0)).reduce((s, r) => s + brlDe(r), 0);
+  const toursBrl    = todasR.filter(r => r.tipo === 'Ingresso' && r.status === 'PAGO' && (r.valor_brl > 0 || r.valor_eur > 0)).reduce((s, r) => s + brlDe(r), 0);
+  const seguroBrl   = todasR.filter(r => r.tipo === 'Seguro'   && r.status === 'PAGO').reduce((s, r) => s + brlDe(r), 0);
+  const pendBrl     = todasR.filter(r => r.tipo === 'Ingresso' && r.status === 'PENDENTE' && (r.valor_eur > 0 || r.valor_brl > 0)).reduce((s, r) => s + brlDe(r), 0);
+
+  const comidaEur   = FINANCEIRO.orcamentoDiario.reduce((s, d) => s + (d.eur_comida || 0), 0);
+  const taxiEur     = FINANCEIRO.orcamentoDiario.reduce((s, d) => s + (d.eur_taxi   || 0), 0);
+  const comidaBrl   = comidaEur * cambioR;
+  const taxiBrl     = taxiEur   * cambioR;
+
+  const subEuropa   = voosEurBrl + hoteisBrl + toursBrl + seguroBrl;
+  const totalPago   = belLisBrl + subEuropa;
+  const totalEstim  = totalPago + comidaBrl + taxiBrl + pendBrl;
+
+  const fmtBrl = v => 'R$\u00a0' + v.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  const fmtEur = v => '€\u00a0'  + v.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+
+  html += `
+    <div class="fin-section">
+      <h3>💰 Resumo por Categoria</h3>
+      <table class="fin-table">
+        <thead>
+          <tr>
+            <th>Categoria</th>
+            <th style="text-align:right">R$</th>
+            <th style="text-align:right">€ ref.</th>
+            <th>Observação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:var(--bg-alt)">
+            <td>✈️ Passagem Belém ↔ Lisboa</td>
+            <td style="text-align:right;font-weight:700">${fmtBrl(belLisBrl)}</td>
+            <td style="text-align:right;color:var(--muted)">${fmtEur(belLisBrl / cambioR)}</td>
+            <td>TAP TP48 + TP51 (3p, ida+volta) — Ref YAJZAW</td>
+          </tr>
+          <tr>
+            <td>✈️ Voos internos Europa</td>
+            <td style="text-align:right;font-weight:700">${fmtBrl(voosEurBrl)}</td>
+            <td style="text-align:right;color:var(--muted)">${fmtEur(voosEurBrl / cambioR)}</td>
+            <td>LIS→MAD · MAD→FCO · MXP→LIS (3p)</td>
+          </tr>
+          <tr>
+            <td>🏨 Hotéis</td>
+            <td style="text-align:right;font-weight:700">${fmtBrl(hoteisBrl)}</td>
+            <td style="text-align:right;color:var(--muted)">${fmtEur(hoteisBrl / cambioR)}</td>
+            <td>Madrid · Roma · Florença · Veneza (confirmados)</td>
+          </tr>
+          <tr>
+            <td>🎫 Tours confirmados</td>
+            <td style="text-align:right;font-weight:700">${fmtBrl(toursBrl)}</td>
+            <td style="text-align:right;color:var(--muted)">${fmtEur(toursBrl / cambioR)}</td>
+            <td>Vaticano · Coliseu · Uffizi (Civitatis)</td>
+          </tr>
+          <tr>
+            <td>🛡️ Seguro viagem</td>
+            <td style="text-align:right;font-weight:700">${fmtBrl(seguroBrl)}</td>
+            <td style="text-align:right;color:var(--muted)">${fmtEur(seguroBrl / cambioR)}</td>
+            <td>Ciclic 250 VIP — 3 apólices</td>
+          </tr>
+          <tr style="background:var(--bg-alt);font-style:italic">
+            <td>🍕 Comida estimada (13 dias)</td>
+            <td style="text-align:right;font-weight:700">${fmtBrl(comidaBrl)}</td>
+            <td style="text-align:right;color:var(--muted)">${fmtEur(comidaEur)}</td>
+            <td>Café + almoço + jantar para 3 pessoas</td>
+          </tr>
+          <tr style="font-style:italic">
+            <td>🚕 Táxi + transporte local estimado</td>
+            <td style="text-align:right;font-weight:700">${fmtBrl(taxiBrl)}</td>
+            <td style="text-align:right;color:var(--muted)">${fmtEur(taxiEur)}</td>
+            <td>Metro · Uber · Leonardo Express · Vaporetto · Trens AV</td>
+          </tr>
+          <tr style="background:var(--bg-alt);font-style:italic">
+            <td>🎟️ Ingressos pendentes (estimado)</td>
+            <td style="text-align:right;font-weight:700">${fmtBrl(pendBrl)}</td>
+            <td style="text-align:right;color:var(--muted)">${fmtEur(pendBrl / cambioR)}</td>
+            <td>Prado · Palácio Real · Flamenco · Reina Sofia · Accademia</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr style="background:#e8f5e9;font-weight:800">
+            <td>✅ Subtotal Europa (sem passagem BEL↔LIS)</td>
+            <td style="text-align:right">${fmtBrl(subEuropa + comidaBrl + taxiBrl + pendBrl)}</td>
+            <td style="text-align:right;color:var(--muted)">${fmtEur((subEuropa + comidaBrl + taxiBrl + pendBrl) / cambioR)}</td>
+            <td style="color:var(--muted)">≈ ${fmtBrl((subEuropa + comidaBrl + taxiBrl + pendBrl) / 3)} por pessoa</td>
+          </tr>
+          <tr style="background:#1F4E79;color:#fff;font-weight:800;font-size:1.05em">
+            <td>🌍 TOTAL ESTIMADO DA VIAGEM</td>
+            <td style="text-align:right">${fmtBrl(totalEstim)}</td>
+            <td style="text-align:right;opacity:.8">${fmtEur(totalEstim / cambioR)}</td>
+            <td style="opacity:.8">≈ ${fmtBrl(totalEstim / 3)} por pessoa</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>`;
+
   // ── Todas as Reservas ────────────────────────────────────────
   const tipoIcone = {
     'Voo':       '✈️',
@@ -1284,7 +1501,8 @@ function renderFinanceiro() {
               <th>Tipo</th>
               <th>Item</th>
               <th>Data</th>
-              <th>Valor</th>
+              <th style="text-align:right">€</th>
+              <th style="text-align:right">R$</th>
               <th>Status</th>
               <th>Código</th>
               <th>Observação</th>
@@ -1295,13 +1513,29 @@ function renderFinanceiro() {
   for (const r of reservas) {
     const statusCls   = r.status === 'PAGO' ? 'badge-confirmado' : 'badge-pendente';
     const statusLabel = r.status === 'PAGO' ? '✅ Pago' : '⏳ Pendente';
-    const icone = tipoIcone[r.tipo] || '📦';
+    const icone  = tipoIcone[r.tipo] || '📦';
+    const cambio = FINANCEIRO.cambio;
+    const eur    = r.valor_eur;
+    const brl    = r.valor_brl;
+    const fmt2   = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+    let eurDisp, brlDisp;
+    if (eur === 0 && brl === 0) {
+      eurDisp = brlDisp = 'Grátis';
+    } else if (eur === null && brl === null) {
+      eurDisp = brlDisp = '—';
+    } else {
+      const eurVal = eur != null ? eur : brl / cambio;
+      const brlVal = brl != null ? brl : eur * cambio;
+      eurDisp = '€\u00a0' + eurVal.toLocaleString('pt-BR', fmt2);
+      brlDisp = 'R$\u00a0' + brlVal.toLocaleString('pt-BR', fmt2);
+    }
     html += `
             <tr class="fin-row" data-status="${r.status}">
               <td><span class="fin-tipo">${icone} ${r.tipo}</span></td>
               <td class="fin-item-cell">${r.item}</td>
               <td class="fin-data-cell">${r.data}</td>
-              <td class="fin-valor-cell">${r.valor}</td>
+              <td class="fin-valor-cell" style="text-align:right;font-weight:600">${eurDisp}</td>
+              <td class="fin-valor-cell" style="text-align:right;color:var(--muted)">${brlDisp}</td>
               <td><span class="badge ${statusCls}">${statusLabel}</span></td>
               <td class="fin-codigo-cell">${r.codigo}</td>
               <td class="fin-obs-cell">${r.obs}</td>

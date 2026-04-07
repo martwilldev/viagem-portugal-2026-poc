@@ -181,43 +181,6 @@ const ROTEIRO = [
     ],
   },
   {
-    id: 'milao',
-    cidade: 'Milão',
-    pais: 'Itália',
-    chegada: '2026-04-18',
-    partida: '2026-04-18',
-    noites: 0,
-    status: 'sem_hotel',
-    hotelConfirmadoId: null,
-    centroLat: 45.4641,
-    centroLng: 9.1919,
-    mapZoom: 14,
-    aeroporto: {
-      nome: 'Aeroporto Linate (LIN)',
-      lat: 45.4491, lng: 9.2778,
-      info: 'Metro M4 · ~25 min ao centro · €4',
-    },
-    metroStations: [
-      { nome: 'Duomo', lat: 45.4641, lng: 9.1890, linha: 'M1 / M3' },
-      { nome: 'Cordusio', lat: 45.4653, lng: 9.1845, linha: 'M1' },
-      { nome: 'Cairoli (Castello)', lat: 45.4685, lng: 9.1795, linha: 'M1' },
-      { nome: 'Cadorna', lat: 45.4663, lng: 9.1756, linha: 'M1 / M2' },
-      { nome: 'S. Ambrogio', lat: 45.4619, lng: 9.1749, linha: 'M2' },
-      { nome: 'Porto Genova (Navigli)', lat: 45.4516, lng: 9.1706, linha: 'M2' },
-      { nome: 'Missori', lat: 45.4598, lng: 9.1919, linha: 'M3' },
-      { nome: 'Centrale FS', lat: 45.4855, lng: 9.2052, linha: 'M2 / M3' },
-      { nome: 'Porta Venezia', lat: 45.4733, lng: 9.2084, linha: 'M1' },
-    ],
-    onibusCorredores: [],
-    pontosTuristicos: [
-      { nome: 'Duomo di Milano', lat: 45.4641, lng: 9.1919 },
-      { nome: 'Última Ceia (Santa Maria delle Grazie)', lat: 45.4659, lng: 9.1706 },
-      { nome: 'Castello Sforzesco', lat: 45.4705, lng: 9.1789 },
-      { nome: 'Galleria Vittorio Emanuele II', lat: 45.4654, lng: 9.1897 },
-      { nome: 'Navigli (canais)', lat: 45.4517, lng: 9.1758 },
-    ],
-  },
-  {
     id: 'lisboa-volta',
     cidade: 'Lisboa (retorno)',
     pais: 'Portugal',
@@ -484,7 +447,7 @@ const HOTEIS_SEED = [
     checkInInfo: 'Check-in 15:00–23:00 · combinar horário com anfitrião',
     idiomasStaff: 'Italiano',
     segurancaBairro: { nota: null, descricao: 'Cannaregio — bairro local de Veneza, menos turístico que San Marco, seguro e autêntico' },
-    transporteProxCidade: { modo: 'trem', info: 'Trem VCE→MIL (18/abr) — Venezia SL ~10 min a pé', estacaoKm: 0.9 },
+    transporteProxCidade: { modo: 'aviao', info: 'Voo VCE→LIS TAP TP0861 (18/abr 11:35) — Aeroporto Marco Polo ~12 km', estacaoKm: 12 },
     dataAdicionado: '2026-03-03'
   }
 ];
